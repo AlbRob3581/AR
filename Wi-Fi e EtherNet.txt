@@ -1,0 +1,266 @@
+:Primo
+cls
+@echo off
+color C
+echo.
+echo              COSA VUOI CONFIGURARE
+echo                WI-FI o Ethernet ?
+echo.
+echo.
+echo.
+echo.
+color 7
+echo       Digita il numero scelto e premi Enter:
+echo.
+powershell -Command "Write-Host '     A) RESET delle porte di comunicazione' -ForegroundColor Red"
+powershell -Command "Write-Host '           in caso problemi di connessione' -ForegroundColor Red"
+echo.
+echo     1) Ethernet LAN [Porta1]
+echo.
+echo     2) Ethernet LAN [Porta2]
+echo.
+echo     3) Wifi
+echo.
+set /p menunra=
+if /I "%menunra%" EQU "3" GOTO WIFI
+if /I "%menunra%" EQU "1" GOTO LAN
+if /I "%menunra%" EQU "2" GOTO LAN
+if /I "%menunra%" EQU "A" GOTO RESET-GLOBALE
+if /I "%menunra%" EQU "info" GOTO info
+if /I "%menunra%" EQU "?" GOTO info
+
+
+GOTO END
+
+
+
+:RESET-GLOBALE
+@echo off
+color D
+echo.
+echo              RESET-GLOBALE in corso.....
+echo     Ci vorrà qualche minuto e il PC poi verrà spento.
+echo.
+ipconfig /flushdns
+ipconfig /release
+ipconfig /renew
+netsh winsock reset
+netsh int ip reset
+echo.
+powershell -Command "Write-Host '     ATTENZIONE     ATTENZIONE     ATTENZIONE     ATTENZIONE     ATTENZIONE' -ForegroundColor Red"
+powershell -Command "Write-Host 'Il PC viene riavviato.     Il PC viene riavviato.     Il PC viene riavviato.     Il PC viene riavviato.     Il PC viene riavviato.' -ForegroundColor Green"
+echo.
+shutdown /r /t 10
+GOTO Esci
+
+
+
+:WIFI
+cls
+rem _____________________________________________________________________________________________
+rem P3$OT)(!@#123 password rete wifi PGSNET
+rem sra-oem-pwd password rete wifi......
+@echo off
+color C
+echo.
+echo              CONFIGURAZIONE CONNESSIONE WI-FI
+echo.
+echo.
+echo.
+echo.
+color 2
+echo           Digita il numero scelto e premi Enter:
+echo         1) Wifi statico
+echo.
+echo         2) Wifi reset Internet
+echo.
+rem          3) Wifi collegamento macchine
+echo.
+set /p menunr=
+if /I "%menunr%" EQU "1" GOTO goup
+if /I "%menunr%" EQU "2" GOTO internet
+rem if /I "%menunr%" EQU "3" GOTO internet
+if /I "%menunr%" EQU "info" GOTO info
+GOTO END
+
+:goup
+echo.
+color 3
+echo    1) Wi-fi statico
+echo.
+netsh interface ipv4 set address name="Wi-Fi" static 10.243.5.119 255.255.255.240 10.243.5.113
+netsh interface ip set dns "Wi-Fi" static 8.8.8.8
+netsh interface ip add dns "Wi-Fi" 8.8.4.4
+netsh wlan connect name="PGSNET"
+GOTO END
+
+:info
+echo.
+color 7
+echo    Progettato da Albiero Roberto
+echo    roberto.albiero@cchellenic.com
+echo.
+pause
+cls
+GOTO Primo
+
+:internet
+echo.
+color F
+echo    2) Wi-Fi reset Internet
+echo.
+netsh interface ipv4 set address name="Wi-Fi" source=dhcp
+netsh interface ipv4 set dns "Wi-Fi" source=dhcp
+netsh interface ip set dns "Wi-Fi" static 94.140.14.15
+netsh interface ip add dns "Wi-Fi" 94.140.14.16
+netsh wlan connect name="GuestNET"
+GOTO END
+
+rem ____________________________________________________________________________________________________________________________
+:LAN
+cls
+@echo off
+color C
+echo.
+echo        		      CONFIGURAZIONE CONNESSIONE
+echo                 		ETHERNET su PORTA ( %menunra% )
+echo.
+echo.
+echo.
+echo.
+
+if /I "%menunra%" EQU "1" color 1
+if /I "%menunra%" EQU "2" color 4
+echo            Seleziona il NUMERO della tua scelta e premi Enter:
+echo   		1) LAN [P%menunra%] - A3 New VLAN 1247
+echo.
+echo   		2) LAN [P%menunra%] - Zucchero Govoni
+echo.
+echo   		3) LAN [P%menunra%] - L10
+echo.
+echo   		4) LAN [P%menunra%] - LaserL10
+echo.
+echo   		5) LAN [P%menunra%] - MOXA
+echo.
+echo   		6) LAN [P%menunra%] - RESET - RIPRISTINO DHCP - IP -SUBNET - GATEWAY 
+echo.
+echo   		7) LAN [P%menunra%] - IFM I/O
+echo.
+set /p menunr=
+if /I "%menunr%" EQU "1" GOTO uno
+if /I "%menunr%" EQU "2" GOTO due
+if /I "%menunr%" EQU "3" GOTO tre
+if /I "%menunr%" EQU "4" GOTO quattro
+if /I "%menunr%" EQU "5" GOTO cinque
+if /I "%menunr%" EQU "6" GOTO sei
+if /I "%menunr%" EQU "7" GOTO sette
+if /I "%menunr%" EQU "info" GOTO info
+GOTO END
+
+:uno
+echo.
+color 1
+echo    1) LAN [P%menunra%] - A3 New VLAN 1247
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 10.243.7.246 255.255.255.0 10.243.7.1
+GOTO END
+
+:due
+echo.
+color 2
+echo    2) LAN [P%menunra%] - Zucchero Govoni
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 192.168.2.101 255.255.255.0
+GOTO END
+
+:tre
+echo.
+color 3
+echo    3) LAN [P%menunra%] - L10
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 10.202.157.245 255.255.255.128
+GOTO END
+
+:quattro
+echo.
+color 4
+echo    4) LAN [P%menunra%] - LaserL10
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 192.168.1.5 255.255.255.0
+GOTO END
+
+:cinque
+echo.
+color 5
+echo    5) LAN [P%menunra%] - MOXA
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 10.1.92.161 255.0.0.0
+GOTO END
+
+:sei
+echo.
+color 6
+echo    6) LAN [P%menunra%] - RESET - RIPRISTINO DHCP - IP -SUBNET - GATEWAY
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" source=dhcp
+netsh interface ipv4 set dns name="LAN [P%menunra%]" source=dhcp
+ipconfig /flushdns
+GOTO END
+
+:sette
+echo.
+color 7
+echo    7) LAN [P%menunra%] - IFM I/O
+echo.
+netsh interface ipv4 set address name="LAN [P%menunra%]" static 192.168.1.50 255.255.255.0
+GOTO END
+
+rem ____________________________________________________________________________________________________________________________
+
+:info
+echo.
+color 8
+echo    Progettato da Albiero Roberto
+echo    roberto.albiero@cchellenic.com
+echo.
+pause
+cls
+GOTO return
+
+:END
+pause
+cls
+color F
+echo.
+echo              Vuoi uscire?
+echo.
+echo.
+echo.
+color 7
+echo      Digita il numero scelto e premi Enter:
+echo.
+echo    1) Esci
+echo.
+echo    2) Menu' principale
+echo.
+echo    3) Spegni PC
+echo.
+echo    4) Controlla le connessioni di rete
+echo.
+set /p menunra=
+if /I "%menunra%" EQU "1" GOTO Esci
+if /I "%menunra%" EQU "2" GOTO Primo
+if /I "%menunra%" EQU "3" GOTO Spegni
+if /I "%menunra%" EQU "4" GOTO Connessione
+pause
+cls
+:Esci
+echo           Progettato da Albiero Roberto
+echo          roberto.albiero@cchellenic.com
+timeout 5
+Exit
+:Connessione
+control.exe netconnections
+GOTO Primo
+:Spegni
+shutdown /s /t 10
