@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Completa alla Norma CEI 11-27 e Sicurezza Elettrica (PES - PAV - IDONEO)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tech: {
+                            900: '#0B132B',
+                            800: '#1C2541',
+                            700: '#2A365C',
+                        },
+                        volt: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .zone-circle {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .zone-circle:hover {
+            filter: brightness(1.07);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- Barra di Navigazione Rapida -->
+    <nav class="sticky top-0 z-50 bg-tech-900/95 backdrop-blur-md text-white border-b border-slate-700/80 shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-400 text-tech-900 p-1.5 rounded-lg shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold tracking-tight text-sm sm:text-base">CEI 11-27 <span class="text-amber-400 font-mono text-xs ml-1 px-1.5 py-0.5 bg-amber-400/10 rounded border border-amber-400/30">PES · PAV · IDONEO</span></span>
+                </div>
+                
+                <!-- Link Desktop -->
+                <div class="hidden lg:flex items-center space-x-1 text-xs font-medium">
+                    <a href="#tensioni" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-tech-800 transition">1. Tensioni</a>
+                    <a href="#qualifiche" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-tech-800 transition">2. Qualifiche</a>
+                    <a href="#normativa" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-tech-800 transition">3. Leggi &amp; Rischi</a>
+                    <a href="#distanze" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-tech-800 transition">4. Zone &amp; Distanze</a>
+                    <a href="#dpi" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-tech-800 transition">5. DPI</a>
+                    <a href="#quiz" class="px-2.5 py-2 rounded-lg text-amber-300 hover:text-amber-200 hover:bg-tech-800 transition font-semibold">6. Quiz Verifica</a>
+                </div>
+
+                <!-- Bottone Stampa / Salva PDF -->
+                <button onclick="window.print()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-tech-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    <span>Stampa / Salva PDF</span>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Mobile Orizzontale -->
+        <div class="lg:hidden flex overflow-x-auto px-4 py-2 gap-2 bg-tech-800/90 border-t border-slate-700/60 text-xs font-medium whitespace-nowrap">
+            <a href="#tensioni" class="px-2.5 py-1 rounded bg-tech-900/60 text-slate-200">1. Tensioni</a>
+            <a href="#qualifiche" class="px-2.5 py-1 rounded bg-tech-900/60 text-slate-200">2. Qualifiche</a>
+            <a href="#normativa" class="px-2.5 py-1 rounded bg-tech-900/60 text-slate-200">3. Leggi &amp; Rischi</a>
+            <a href="#distanze" class="px-2.5 py-1 rounded bg-tech-900/60 text-slate-200">4. Zone &amp; Distanze</a>
+            <a href="#dpi" class="px-2.5 py-1 rounded bg-tech-900/60 text-slate-200">5. DPI</a>
+            <a href="#quiz" class="px-2.5 py-1 rounded bg-amber-400/20 text-amber-300 font-semibold">6. Quiz</a>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="bg-gradient-to-br from-tech-900 via-tech-800 to-slate-900 text-white relative overflow-hidden border-b-4 border-amber-400">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FACC15 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-tech-900 shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                    D.Lgs. 81/08 - Titolo III, Capo III
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-700/80 text-amber-300 border border-slate-600">
+                    Norma Tecnica CEI 11-27
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-700/80 text-sky-300 border border-slate-600">
+                    Formazione Lavori Elettrici
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                Guida Completa alla Norma CEI 11-27 e Sicurezza Elettrica <br class="hidden sm:inline">
+                <span class="text-amber-400">(PES - PAV - IDONEO)</span>
+            </h1>
+            
+            <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
+                Sintesi tecnica completa e interattiva degli appunti del corso di formazione per addetti ai lavori elettrici: quadro legislativo, classificazione delle tensioni, profili professionali, zone di lavoro ($D_L$, $D_V$, $DA9$), doppia protezione isolante e DPI di 3ª Categoria.
+            </p>
+
+            <div class="flex flex-wrap gap-4 no-print">
+                <a href="#tensioni" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-tech-900 font-bold px-5 py-3 rounded-xl transition shadow-lg shadow-amber-400/20 text-sm">
+                    Inizia la Consultazione
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#quiz" class="inline-flex items-center gap-2 bg-tech-700/80 hover:bg-tech-700 text-white font-semibold px-5 py-3 rounded-xl border border-slate-600 transition text-sm">
+                    Metti alla prova le tue conoscenze (Quiz)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- SEZIONE 1: QUADRO NORMATIVO E CLASSIFICAZIONE DELLE TENSIONI -->
+        <section id="tensioni" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-tech-900 text-amber-400 font-mono font-bold text-sm">01</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Quadro Normativo e Classificazione delle Tensioni</h2>
+            </div>
+
+            <!-- Rapporto D.Lgs 81/08 vs CEI 11-27 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="border-l-4 border-tech-900 pl-4">
+                        <span class="text-xs font-mono font-bold uppercase text-slate-500">La Legge dello Stato</span>
+                        <h3 class="text-lg font-extrabold text-tech-900 mt-0.5">D.Lgs. 81/08 (Titolo III, Capo III)</h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Stabilisce gli <strong>obblighi giuridici</strong> generali per tutelare i lavoratori dal rischio elettrico (artt. 80–87), imponendo al datore di lavoro di valutare i rischi e affidare i lavori elettrici solo a personale formato e riconosciuto idoneo.
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-amber-400 pl-4">
+                        <span class="text-xs font-mono font-bold uppercase text-amber-600">La Regola dell'Arte</span>
+                        <h3 class="text-lg font-extrabold text-tech-900 mt-0.5">Norma Tecnica CEI 11-27</h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Fornisce le <strong>prescrizioni operative e tecniche</strong> dettagliate per eseguire in sicurezza i lavori elettrici (fuori tensione, in prossimità e sotto tensione fino a 1000 V AC / 1500 V DC), definendo ruoli, distanze e procedure.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Categorie di Tensione -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Card Bassa Tensione -->
+                <div class="bg-white rounded-2xl border-2 border-emerald-500/30 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                    <div class="bg-emerald-50 px-6 py-4 border-b border-emerald-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Categorie 0 e 1</span>
+                            <h3 class="text-xl font-extrabold text-tech-900">Bassa Tensione (BT)</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-mono font-bold text-sm">BT</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1">
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase mb-1">Corrente Alternata ($V_{AC}$)</div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm text-slate-600">Min: <strong class="font-mono text-tech-900">50 V</strong></span>
+                                <span class="text-slate-400">→</span>
+                                <span class="text-sm text-slate-600">Max: <strong class="font-mono text-emerald-700 text-base">1.000 V</strong></span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase mb-1">Corrente Continua ($V_{DC}$)</div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm text-slate-600">Min: <strong class="font-mono text-tech-900">120 V</strong></span>
+                                <span class="text-slate-400">→</span>
+                                <span class="text-sm text-slate-600">Max: <strong class="font-mono text-emerald-700 text-base">1.500 V</strong></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Sotto i 50 $V_{AC}$ e 120 $V_{DC}$ si ricade nella <strong>Categoria 0</strong> (bassissima tensione). La BT (Cat. 1) è l'unico ambito in cui la CEI 11-27 consente lavori sotto tensione a personale PES/PAV Idoneo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Media Tensione -->
+                <div class="bg-white rounded-2xl border-2 border-amber-500/40 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                    <div class="bg-amber-50 px-6 py-4 border-b border-amber-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Categoria 2</span>
+                            <h3 class="text-xl font-extrabold text-tech-900">Media Tensione (MT)</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-amber-500 text-tech-900 font-mono font-bold text-sm">MT</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase mb-1">Limite Superiore ($V_{AC}$)</div>
+                            <div class="text-2xl font-extrabold font-mono text-amber-600">
+                                Fino a 36.000 V<span class="text-sm font-normal text-slate-600"> (36 kV)</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Oltre 1.000 $V_{AC}$ e fino a 36.000 $V_{AC}$</div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Tipica delle cabine di trasformazione MT/BT e delle reti di distribuzione primaria (es. 15 kV, 20 kV). I lavori sotto tensione sono vietati dalla CEI 11-27 (regolati dalla norma CEI 11-15).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Alta Tensione -->
+                <div class="bg-white rounded-2xl border-2 border-rose-500/30 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                    <div class="bg-rose-50 px-6 py-4 border-b border-rose-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Categoria 3</span>
+                            <h3 class="text-xl font-extrabold text-tech-900">Alta Tensione (AT)</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-rose-600 text-white font-mono font-bold text-sm">AT</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase mb-1">Soglia di Tensione</div>
+                            <div class="text-2xl font-extrabold font-mono text-rose-600">
+                                Oltre 36 kV<span class="text-sm font-normal text-slate-600"> (&gt; 36.000 V)</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Include anche Altissima Tensione (AAT &gt; 132 kV)</div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Reti di trasmissione nazionale, grandi elettrodotti e sottostazioni elettriche. Richiede distanze di sicurezza elevate ($DA9$ fino a 7 metri) e rigorose procedure di messa fuori tensione.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convertitore / Verificatore Interattivo di Tensione -->
+            <div class="bg-tech-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-700 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-xl">
+                        <span class="text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">Strumento Interattivo</span>
+                        <h3 class="text-xl font-bold mt-1">Verificatore Categoria di Tensione</h3>
+                        <p class="text-slate-300 text-sm mt-1">
+                            Inserisci un valore di tensione, scegli l'unità (V o kV) e il tipo di corrente (AC o DC) per identificare subito la categoria normativa e le regole applicabili.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap sm:flex-nowrap items-end gap-3 bg-tech-800 p-4 rounded-xl border border-slate-700">
+                        <div class="w-full sm:w-36">
+                            <label for="calcVoltVal" class="block text-xs font-semibold text-slate-400 mb-1">Valore Tensione</label>
+                            <input type="number" id="calcVoltVal" min="0" step="any" value="400" oninput="verifyVoltageCategory()" class="w-full bg-tech-900 border border-slate-600 rounded-lg px-3 py-2 text-white font-mono text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                        </div>
+                        <div class="w-1/2 sm:w-24">
+                            <label for="calcVoltUnit" class="block text-xs font-semibold text-slate-400 mb-1">Unità</label>
+                            <select id="calcVoltUnit" onchange="verifyVoltageCategory()" class="w-full bg-tech-900 border border-slate-600 rounded-lg px-2.5 py-2 text-white font-mono text-sm focus:ring-2 focus:ring-amber-400 outline-none cursor-pointer">
+                                <option value="V" selected>V</option>
+                                <option value="kV">kV</option>
+                            </select>
+                        </div>
+                        <div class="w-1/2 sm:w-28">
+                            <label for="calcVoltType" class="block text-xs font-semibold text-slate-400 mb-1">Corrente</label>
+                            <select id="calcVoltType" onchange="verifyVoltageCategory()" class="w-full bg-tech-900 border border-slate-600 rounded-lg px-2.5 py-2 text-white font-mono text-sm focus:ring-2 focus:ring-amber-400 outline-none cursor-pointer">
+                                <option value="AC" selected>AC (Alt.)</option>
+                                <option value="DC">DC (Cont.)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risultato Verificatore -->
+                <div id="voltVerifyResult" class="mt-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span id="voltCatBadge" class="inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-emerald-500 text-tech-900 mb-1">BASSA TENSIONE (BT - CATEGORIA 1)</span>
+                        <p id="voltCatDesc" class="text-sm text-slate-200">
+                            <strong>400 V AC</strong> rientra nella Bassa Tensione (50 V – 1.000 V AC). Lavori sotto tensione consentiti solo a personale <strong>PES/PAV Idoneo</strong> con doppia protezione isolante. Distanza $D_V = 30\text{ cm}$, distanza $DA9 = 3\text{ m}$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: QUALIFICHE DEL PERSONALE E MATRICE ABILITAZIONI -->
+        <section id="qualifiche" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-tech-900 text-amber-400 font-mono font-bold text-sm">02</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Qualifiche del Personale (E.Q. vs N.Q.) e Matrice Abilitazioni</h2>
+            </div>
+            <p class="text-slate-600 mb-6 max-w-4xl">
+                Il datore di lavoro attribuisce per iscritto la qualifica professionale in base a istruzione, esperienza lavorativa e caratteristiche personali.
+            </p>
+
+            <!-- Schede Qualifiche E.Q. e N.Q. -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+                <!-- Personale Qualificato (E.Q.) -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                        <h3 class="font-bold text-lg text-tech-900 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            Personale Qualificato (E.Q. - Electrical Qualification)
+                        </h3>
+                        <span class="text-xs font-mono bg-tech-900 text-amber-400 px-2.5 py-1 rounded">ABILITATO</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="inline-block font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-tech-900 text-white mb-2">PES</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Persona Esperta</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Possiede istruzione, conoscenza ed esperienza tali da consentirle di analizzare i rischi ed evitare i pericoli che l'elettricità può creare. Può pianificare, dirigere lavori e sorvegliare PAV o PEC.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="inline-block font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-tech-700 text-white mb-2">PAV</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Persona Avvertita</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Adeguatamente avvisata da persone esperte (PES) per metterla in grado di evitare i pericoli che l'elettricità può creare durante l'esecuzione dei compiti specifici affidati.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-300">
+                            <div class="inline-block font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-amber-400 text-tech-900 mb-2">IDONEO</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Autorizzazione Lavori Sotto Tensione</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Riconoscimento formale aggiuntivo (a PES o PAV) indispensabile per poter eseguire <strong>lavori sotto tensione in Bassa Tensione (BT)</strong> ai sensi dell'Art. 82 D.Lgs. 81/08.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personale Non Qualificato (N.Q.) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="font-bold text-lg text-tech-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                                Non Qualificato (N.Q.)
+                            </h3>
+                            <span class="text-xs font-mono bg-slate-200 text-slate-700 px-2.5 py-1 rounded">NO LAVORI ELETTRICI</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="inline-block font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-slate-600 text-white mb-2">PEC</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Persona Comune</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Persona non esperta e non avvertita. <strong>Non può eseguire lavori elettrici</strong> autonomamente: può operare solo sotto sorveglianza di PES/PAV o al di fuori delle zone di rischio elettrico ($DA9$).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 italic bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        Nota: La qualifica PES/PAV riguarda i lavori elettrici; i lavori non elettrici seguono le distanze dell'Allegato IX ($DA9$).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matrice Interattiva -->
+            <div class="bg-tech-900 text-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-700">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-700/80">
+                    <div>
+                        <span class="text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">Matrice Operativa CEI 11-27</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Abilitazione ai Lavori Elettrici per Profilo e Tensione</h3>
+                        <p class="text-slate-300 text-sm mt-1">Filtra per qualifica e livello di tensione per evidenziare cosa è consentito e il motivo normativo dei divieti.</p>
+                    </div>
+
+                    <!-- Selettori Interattivi -->
+                    <div class="flex flex-wrap gap-3 no-print">
+                        <div>
+                            <label for="selectQualifica" class="block text-xs font-semibold text-slate-400 mb-1">1. Qualifica Operatore</label>
+                            <select id="selectQualifica" onchange="updateMatrix()" class="bg-tech-800 border border-slate-600 text-white text-sm rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none cursor-pointer">
+                                <option value="ALL">Mostra tutte le qualifiche</option>
+                                <option value="PES">PES (Persona Esperta)</option>
+                                <option value="PAV">PAV (Persona Avvertita)</option>
+                                <option value="IDONEO">PES / PAV + IDONEO</option>
+                                <option value="PEC">PEC (Persona Comune)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="selectTensione" class="block text-xs font-semibold text-slate-400 mb-1">2. Livello Tensione</label>
+                            <select id="selectTensione" onchange="updateMatrix()" class="bg-tech-800 border border-slate-600 text-white text-sm rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none cursor-pointer">
+                                <option value="ALL">Tutte le tensioni (BT, MT, AT)</option>
+                                <option value="BT">Bassa Tensione (BT)</option>
+                                <option value="MT">Media Tensione (MT)</option>
+                                <option value="AT">Alta Tensione (AT)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risultato dinamico sintetico -->
+                <div id="matrixFeedback" class="mt-5 p-4 rounded-xl bg-tech-800/90 border border-slate-600/80 text-sm text-slate-200 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="feedbackText">Stai visualizzando la matrice completa CEI 11-27. Usa i filtri in alto per simulare uno specifico profilo operativo.</span>
+                </div>
+
+                <!-- Tabella Matrice -->
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full text-left border-collapse rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-tech-800 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-700">
+                                <th class="py-4 px-4 font-bold">Tipologia di Lavoro</th>
+                                <th id="th-BT" class="py-4 px-4 font-bold text-center transition-colors">Bassa Tensione (BT)</th>
+                                <th id="th-MT" class="py-4 px-4 font-bold text-center transition-colors">Media Tensione (MT)</th>
+                                <th id="th-AT" class="py-4 px-4 font-bold text-center transition-colors">Alta Tensione (AT)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700/80 text-sm">
+                            <!-- Riga Fuori Tensione -->
+                            <tr class="hover:bg-tech-800/40 transition">
+                                <td class="py-4 px-4 font-semibold">
+                                    <div class="text-white">Fuori Tensione (FT)</div>
+                                    <div class="text-xs text-slate-400 font-normal">Impianto sezionato, verificato e messo in sicurezza</div>
+                                </td>
+                                <td id="cell-FT-BT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-FT-MT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-FT-AT" class="py-4 px-4 text-center transition-all"></td>
+                            </tr>
+                            <!-- Riga In Prossimità -->
+                            <tr class="hover:bg-tech-800/40 transition">
+                                <td class="py-4 px-4 font-semibold">
+                                    <div class="text-white">In Prossimità (P)</div>
+                                    <div class="text-xs text-slate-400 font-normal">Entro la distanza $D_V$ (30 cm in BT) senza contatto</div>
+                                </td>
+                                <td id="cell-P-BT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-P-MT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-P-AT" class="py-4 px-4 text-center transition-all"></td>
+                            </tr>
+                            <!-- Riga Sotto Tensione -->
+                            <tr class="hover:bg-tech-800/40 transition">
+                                <td class="py-4 px-4 font-semibold">
+                                    <div class="text-amber-400">Sotto Tensione</div>
+                                    <div class="text-xs text-slate-400 font-normal">Contatto diretto con parti attive (entro $D_L$)</div>
+                                </td>
+                                <td id="cell-ST-BT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-ST-MT" class="py-4 px-4 text-center transition-all"></td>
+                                <td id="cell-ST-AT" class="py-4 px-4 text-center transition-all"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 leading-relaxed">
+                    <strong>Perché in MT e AT i lavori sotto tensione sono vietati (✕)?</strong> La norma CEI 11-27 disciplina i lavori sotto tensione esclusivamente fino a 1.000 V AC / 1.500 V DC (BT). In Media e Alta Tensione (oltre 1.000 V AC), l'energia dell'arco elettrico e il rischio di scarica a distanza richiedono tecnologie speciali (lavoro a distanza con fioretti isolanti, a contatto con bracci isolati o a potenziale) regolamentate dalla norma <strong>CEI 11-15</strong> e riservate esclusivamente ad aziende espressamente autorizzate dal Ministero del Lavoro.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: LEGISLAZIONE (D.LGS. 81/08) E TIPOLOGIE DI RISCHIO ELETTRICO -->
+        <section id="normativa" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-tech-900 text-amber-400 font-mono font-bold text-sm">03</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Legislazione (D.Lgs. 81/08) e Tipologie di Rischio Elettrico</h2>
+            </div>
+            <p class="text-slate-600 mb-6 max-w-4xl">
+                Il Capo III del Titolo III del D.Lgs. 81/08 stabilisce gli obblighi legali per la prevenzione del rischio elettrico nei luoghi di lavoro.
+            </p>
+
+            <!-- Articoli 82 e 83 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 border-l-4 border-l-amber-500 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 font-mono font-bold text-xs">D.Lgs. 81/08</span>
+                        <h3 class="text-lg font-extrabold text-tech-900">Art. 82 – Lavori sotto tensione</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Vieta l'esecuzione di lavori su parti in tensione</strong>, salvo specifiche eccezioni: per tensioni fino a 1.000 V in c.a. e 1.500 V in c.c. (Bassa Tensione), i lavori sono consentiti purché l'esecuzione sia affidata a lavoratori riconosciuti <strong>idonei</strong> dal datore di lavoro e siano adottate procedure codificate, attrezzature isolate e DPI adeguati.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-l-4 border-l-tech-800 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-200 text-tech-900 font-mono font-bold text-xs">D.Lgs. 81/08</span>
+                        <h3 class="text-lg font-extrabold text-tech-900">Art. 83 – Lavori in prossimità di parti attive</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Impone che non possano essere eseguiti lavori non elettrici in vicinanza di linee elettriche o di impianti elettrici con parti attive non protette, a distanze inferiori ai limiti consentiti (<strong>distanza $DA9$</strong> dell'Allegato IX), salvo che vengano adottate disposizioni organizzative e procedurali idonee (es. segregazioni, barriere, sorveglianza) a proteggere i lavoratori.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Principali Rischi Elettrici -->
+            <h3 class="text-lg font-bold text-tech-900 mb-4">I 3 Principali Rischi Elettrici: Cause, Effetti e Prevenzione</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Contatto Diretto -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-tech-900 text-base mb-2">1. Contatto Diretto</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Causa:</strong> Contatto accidentale con una parte attiva <em>normalmente in tensione</em> (conduttore nudo, barra collettrice, morsetto).
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Effetti:</strong> Elettrocuzione (folgorazione), tetanizzazione muscolare, arresto respiratorio, fibrillazione ventricolare, ustioni interne.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium">
+                        <strong>Prevenzione:</strong> Isolamento delle parti attive, involucri/barriere (IP2X), distanze di sicurezza ($D_L$, $D_V$), DPI isolanti.
+                    </div>
+                </div>
+
+                <!-- Contatto Indiretto -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-tech-900 text-base mb-2">2. Contatto Indiretto</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Causa:</strong> Contatto con una <em>massa metallica</em> (carcassa motore, quadro metallico) andata in tensione per un guasto all'isolamento.
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Effetti:</strong> Passaggio di corrente di guasto attraverso il corpo umano verso terra con rischio di folgorazione.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium">
+                        <strong>Prevenzione:</strong> Impianto di messa a terra coordinato con interruttori differenziali (salvavita), doppio isolamento (Classe II).
+                    </div>
+                </div>
+
+                <!-- Arco Elettrico -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                        </div>
+                        <h4 class="font-bold text-tech-900 text-base mb-2">3. Arco Elettrico</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Causa:</strong> Cortocircuito franco tra fasi o verso terra durante manovre o caduta di utensili non isolati, anche senza contatto fisico diretto.
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            <strong>Effetti:</strong> Onda termica (&gt; 10.000 °C), ustioni gravi, abbagliamento UV/IR, onda d'urto e proiezione di metallo fuso.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium">
+                        <strong>Prevenzione:</strong> Utensili isolati (IEC 60900), elmetto con visiera anti-arco, abbigliamento ignifugo, procedure di manovra sicure.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 4: ZONE DI LAVORO, DISTANZE DI SICUREZZA (DL, DV, DA9) E SIMBOLOGIA -->
+        <section id="distanze" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-tech-900 text-amber-400 font-mono font-bold text-sm">04</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Zone di Lavoro, Distanze di Sicurezza ($D_L$, $D_V$, $DA9$) e Simbologia</h2>
+            </div>
+            <p class="text-slate-600 mb-6 max-w-4xl">
+                Attorno a qualsiasi parte attiva in tensione non protetta la normativa individua tre fasce concentriche delimitate da distanze precise. Clicca o passa sulle fasce del grafico per esplorarne i dettagli.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Colonna Sinistra: Diagramma SVG Interattivo -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-tech-900 text-base">Diagramma Zone Concentriche</h3>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full no-print">Clicca o passa sulle fasce</span>
+                    </div>
+
+                    <!-- SVG Responsive -->
+                    <div class="w-full max-w-md mx-auto">
+                        <svg viewBox="0 0 400 400" class="w-full h-auto select-none">
+                            <!-- Sfondo Zona Non Elettrica (oltre DA9) -->
+                            <rect x="4" y="4" width="392" height="392" rx="24" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4" class="zone-circle" onclick="selectZone('non-elettrica')" onmouseenter="selectZone('non-elettrica')"/>
+                            <text x="200" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="Inter, sans-serif">ZONA LAVORO NON ELETTRICO (Oltre DA9)</text>
+
+                            <!-- Cerchio DA9 (Confine lavoro elettrico / non elettrico) -->
+                            <circle cx="200" cy="205" r="155" fill="#FEF9C3" stroke="#EAB308" stroke-width="3" class="zone-circle" onclick="selectZone('prossima')" onmouseenter="selectZone('prossima')"/>
+                            <text x="200" y="72" text-anchor="middle" fill="#854D0E" font-size="11" font-weight="700" font-family="Inter, sans-serif">ZONA PROSSIMA (Tra DV e DA9)</text>
+
+                            <!-- Cerchio DV (Distanza di Prossimità - 30 cm in BT) -->
+                            <circle cx="200" cy="205" r="95" fill="#FFEDD5" stroke="#F97316" stroke-width="3" class="zone-circle" onclick="selectZone('prossima')" onmouseenter="selectZone('prossima')"/>
+                            <text x="200" y="132" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="800" font-family="Inter, sans-serif">ZONA PROSSIMA (DV)</text>
+                            <text x="200" y="146" text-anchor="middle" fill="#C2410C" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">DV = 30 cm (in BT)</text>
+
+                            <!-- Cerchio DL (Zona Sotto Tensione) -->
+                            <circle cx="200" cy="205" r="45" fill="#FEE2E2" stroke="#DC2626" stroke-width="3" class="zone-circle" onclick="selectZone('sotto-tensione')" onmouseenter="selectZone('sotto-tensione')"/>
+                            
+                            <!-- Nucleo Centrale: Parte Attiva -->
+                            <circle cx="200" cy="205" r="22" fill="#DC2626" class="zone-circle" onclick="selectZone('sotto-tensione')" onmouseenter="selectZone('sotto-tensione')"/>
+                            <path d="M202 193 L194 206 H200 L198 217 L206 204 H200 Z" fill="#FACC15"/>
+
+                            <!-- Etichette Raggi -->
+                            <line x1="200" y1="205" x2="245" y2="205" stroke="#991B1B" stroke-width="2"/>
+                            <text x="200" y="242" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">DL = No contatto</text>
+
+                            <!-- Freccia Raggio DV -->
+                            <line x1="200" y1="205" x2="133" y2="272" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="3 2"/>
+                            <circle cx="133" cy="272" r="3" fill="#C2410C"/>
+                            <text x="115" y="286" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">DV</text>
+
+                            <!-- Freccia Raggio DA9 -->
+                            <line x1="200" y1="205" x2="310" y2="315" stroke="#A16207" stroke-width="1.5" stroke-dasharray="3 2"/>
+                            <circle cx="310" cy="315" r="3" fill="#A16207"/>
+                            <text x="326" y="330" text-anchor="middle" fill="#854D0E" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">DA9</text>
+                        </svg>
+                    </div>
+
+                    <!-- Box Dettaglio Zona Selezionata -->
+                    <div id="zoneDetailBox" class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span id="zoneBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-400 text-tech-900">DISTANZA DV</span>
+                            <span class="text-xs text-slate-500">Dettaglio Zona</span>
+                        </div>
+                        <h4 id="zoneTitle" class="font-bold text-tech-900 text-base">Zona Prossima (delimitata da DV = 30 cm in BT)</h4>
+                        <p id="zoneDesc" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                            Operare all'interno della distanza di prossimità ($D_V = 30\text{ cm}$ in Bassa Tensione) configura un <strong>lavoro elettrico in prossimità</strong>. Richiede personale PES o PAV e barriere/schermi o distanza controllata per evitare l'ingresso nella zona sotto tensione ($D_L$).
+                        </p>
+                    </div>
+
+                    <!-- Pulsanti rapidi selezione zona -->
+                    <div class="grid grid-cols-3 gap-2 mt-3 no-print">
+                        <button onclick="selectZone('sotto-tensione')" class="py-2 px-2 text-xs font-bold rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 transition cursor-pointer">1. Zona DL</button>
+                        <button onclick="selectZone('prossima')" class="py-2 px-2 text-xs font-bold rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 transition cursor-pointer">2. Zona DV</button>
+                        <button onclick="selectZone('non-elettrica')" class="py-2 px-2 text-xs font-bold rounded-lg bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer">3. Oltre DA9</button>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Tabella DA9 + Calcolatore Rapido + Simboli -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Calcolatore e Tabella DA9 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-amber-600">Allegato IX – D.Lgs. 81/08</span>
+                                <h3 class="text-lg font-bold text-tech-900">Distanze $DA9$ per Lavori Non Elettrici</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            Distanze minime di sicurezza da mantenere durante lavori non elettrici (es. edilizia, gru, potature) in vicinanza di linee aeree o parti attive non protette:
+                        </p>
+
+                        <!-- Calcolatore Rapido Tensione -> DA9 -->
+                        <div class="bg-tech-900 text-white p-4 rounded-xl mb-5 no-print">
+                            <label for="voltageInput" class="block text-xs font-semibold text-amber-400 mb-1.5">Calcolatore Distanza $DA9$: inserisci tensione nominale $U_n$ (in kV)</label>
+                            <div class="flex items-center gap-3">
+                                <div class="relative flex-1">
+                                    <input type="number" id="voltageInput" min="0" step="0.1" value="0.4" oninput="calculateDA9()" class="w-full bg-tech-800 border border-slate-600 rounded-lg px-3 py-2 text-white font-mono text-sm focus:ring-2 focus:ring-amber-400 outline-none" placeholder="Es. 0.4 per 400V, 20 per 20kV">
+                                    <span class="absolute right-3 top-2 text-xs font-mono text-slate-400">kV</span>
+                                </div>
+                                <div class="bg-amber-400 text-tech-900 px-4 py-2 rounded-lg font-mono font-extrabold text-base shrink-0" id="da9Result">
+                                    DA9 = 3 m
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1.5" id="da9CategoryLabel">Fascia: Un ≤ 1 kV (Bassa Tensione - es. 230V / 400V)</p>
+                        </div>
+
+                        <!-- Tabella Ufficiale DA9 -->
+                        <div class="overflow-hidden rounded-xl border border-slate-200">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
+                                    <tr>
+                                        <th class="py-3 px-4">Tensione Nominale $U_n$ ($\text{kV}$)</th>
+                                        <th class="py-3 px-4 text-right">Distanza $DA9$ ($\text{m}$)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 font-mono text-xs sm:text-sm">
+                                    <tr id="row-da9-1" class="bg-amber-50/70 transition-colors">
+                                        <td class="py-3 px-4 font-semibold text-tech-900">$U_n \le 1\text{ kV}$ <span class="font-sans text-xs font-normal text-slate-500">(BT)</span></td>
+                                        <td class="py-3 px-4 text-right font-extrabold text-tech-900">3 m</td>
+                                    </tr>
+                                    <tr id="row-da9-2" class="transition-colors">
+                                        <td class="py-3 px-4 font-semibold text-tech-900">$1\text{ kV} &lt; U_n \le 30\text{ kV}$ <span class="font-sans text-xs font-normal text-slate-500">(MT)</span></td>
+                                        <td class="py-3 px-4 text-right font-extrabold text-tech-900">3,5 m</td>
+                                    </tr>
+                                    <tr id="row-da9-3" class="transition-colors">
+                                        <td class="py-3 px-4 font-semibold text-tech-900">$30\text{ kV} &lt; U_n \le 132\text{ kV}$ <span class="font-sans text-xs font-normal text-slate-500">(AT)</span></td>
+                                        <td class="py-3 px-4 text-right font-extrabold text-tech-900">5 m</td>
+                                    </tr>
+                                    <tr id="row-da9-4" class="transition-colors">
+                                        <td class="py-3 px-4 font-semibold text-tech-900">$U_n &gt; 132\text{ kV}$ <span class="font-sans text-xs font-normal text-slate-500">(AAT)</span></td>
+                                        <td class="py-3 px-4 text-right font-extrabold text-tech-900">7 m</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Segnaletica e Simboli Triangolari presenti nell'appunto -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <h3 class="text-base font-bold text-tech-900 mb-4">Simbologia Tecnica Presente nell'Appunto</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Simbolo Pericolo Elettrico -->
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64">
+                                    <polygon points="32,6 60,56 4,56" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M34 22 L25 36 H32 L29 48 L39 33 H32 Z" fill="#0F172A"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-bold text-xs text-tech-900 uppercase">Pericolo Elettrico</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5 leading-snug">Segnale triangolare giallo di avvertimento presenza di tensione pericolosa (ISO 7010).</p>
+                                </div>
+                            </div>
+
+                            <!-- Simbolo Doppio Triangolo Utensili Isolati -->
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64">
+                                    <polygon points="32,6 60,56 4,56" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                                    <polygon points="32,16 51,50 13,50" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <text x="32" y="45" text-anchor="middle" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0F172A">1000V</text>
+                                </svg>
+                                <div>
+                                    <h4 class="font-bold text-xs text-tech-900 uppercase">Doppio Triangolo (IEC 60900)</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5 leading-snug">Identifica gli utensili isolati omologati per lavori sotto tensione fino a <strong>1.000 V AC / 1.500 V DC</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 5: DOPPIA PROTEZIONE ISOLANTE E DPI DI 3ª CATEGORIA -->
+        <section id="dpi" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-tech-900 text-amber-400 font-mono font-bold text-sm">05</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Doppia Protezione Isolante e DPI di 3ª Categoria</h2>
+            </div>
+            <p class="text-slate-600 mb-6 max-w-4xl">
+                Durante i lavori sotto tensione in Bassa Tensione (BT) è obbligatorio garantire l'isolamento dell'operatore tramite il principio della <strong>doppia protezione isolante</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Principio Doppia Protezione Isolante -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="px-2.5 py-1 rounded bg-amber-400 text-tech-900 font-bold text-xs uppercase">Regola Fondamentale BT</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-tech-900 mb-2">Le 3 Combinazioni della Doppia Protezione Isolante</h3>
+                    <p class="text-sm text-slate-600 mb-6">
+                        Devono essere sempre presenti <strong>due barriere isolanti distinte</strong> tra l'operatore e le parti attive (o tra l'operatore e la terra/masse):
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Combinazione 1 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-amber-600 mb-1">COMBINAZIONE 01</div>
+                                <h4 class="font-bold text-tech-900 text-sm mb-2">Guanti Isolanti + Utensile Isolato</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Utilizzo combinato di guanti dielettrici (EN 60903) e utensili isolati certificati a norma <strong>IEC 60900</strong> (marchio doppio triangolo 1000V).
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 text-xs font-bold text-tech-800">
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Guanti</span>
+                                <span class="text-amber-500">+</span>
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Utensile Isol.</span>
+                            </div>
+                        </div>
+
+                        <!-- Combinazione 2 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-amber-600 mb-1">COMBINAZIONE 02</div>
+                                <h4 class="font-bold text-tech-900 text-sm mb-2">Guanti Isolanti + Tappeto Isolante</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Guanti dielettrici abbinati a un <strong>tappeto o pedana isolante</strong> (IEC 61111) posizionato sotto i piedi dell'operatore per isolarlo verso terra.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 text-xs font-bold text-tech-800">
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Guanti</span>
+                                <span class="text-amber-500">+</span>
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Tappeto Isol.</span>
+                            </div>
+                        </div>
+
+                        <!-- Combinazione 3 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-amber-600 mb-1">COMBINAZIONE 03</div>
+                                <h4 class="font-bold text-tech-900 text-sm mb-2">Guanti Isolanti + Scarpe Isolanti</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Guanti dielettrici abbinati a <strong>scarpe o tronchetti isolanti</strong> (EN 50321) privi di parti metalliche passanti, per isolamento verso il suolo.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 text-xs font-bold text-tech-800">
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Guanti</span>
+                                <span class="text-amber-500">+</span>
+                                <span class="px-2 py-1 bg-white rounded border border-slate-300">Tronchetti Isol.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marcatura CE 0000 - DPI 3a Categoria -->
+                <div class="lg:col-span-4 bg-tech-900 text-white rounded-2xl border border-slate-700 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono text-xs font-bold mb-3">
+                            DPI 3ª CATEGORIA
+                        </span>
+                        <h3 class="text-xl font-bold text-white mb-2">Marcatura <span class="text-amber-400 font-mono">CE 0000</span></h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                            I DPI contro il rischio elettrico (guanti dielettrici, elmetti isolanti con visiera anti-arco, calzature isolanti) proteggono da <strong>rischi mortali o danni irreversibili</strong> e appartengono pertanto alla <strong>3ª Categoria</strong>.
+                        </p>
+
+                        <!-- Box Visivo Marcatura -->
+                        <div class="bg-tech-800 border-2 border-dashed border-amber-400/60 rounded-xl p-5 text-center mb-4">
+                            <div class="font-mono text-3xl sm:text-4xl font-extrabold tracking-widest text-white">
+                                CE <span class="text-amber-400 underline decoration-2 underline-offset-4">0000</span>
+                            </div>
+                            <div class="text-xs text-slate-400 mt-2 font-mono">
+                                [Simbolo CE] + [Codice a 4 cifre]
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-tech-800/70 p-3.5 rounded-xl border border-slate-700 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-amber-400">Significato delle 4 cifre:</strong> identificano il numero dell'<strong>Organismo Notificato</strong> incaricato di effettuare il controllo annuale di qualità e conformità sul prodotto.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 6: MINI-QUIZ DI AUTOVALUTAZIONE (5 DOMANDE) -->
+        <section id="quiz" class="scroll-mt-24 no-print">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-400 text-tech-900 font-mono font-bold text-sm">06</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-tech-900">Mini-Quiz di Autovalutazione</h2>
+            </div>
+            <p class="text-slate-600 mb-6 max-w-4xl">
+                Verifica subito la tua preparazione sui concetti chiave dell'appunto PES-PAV rispondendo alle 5 domande seguenti. Riceverai un riscontro immediato per ogni risposta.
+            </p>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6" id="quizContainer">
+                <!-- Le domande vengono renderizzate via JavaScript -->
+            </div>
+
+            <!-- Barra Punteggio Finale -->
+            <div class="mt-6 bg-tech-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-700">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-tech-900 flex items-center justify-center font-mono font-extrabold text-xl" id="quizScoreBadge">
+                        0/5
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base" id="quizScoreTitle">Risultato Test di Autovalutazione</h3>
+                        <p class="text-xs text-slate-300" id="quizScoreSubtitle">Rispondi a tutte le 5 domande per completare la verifica.</p>
+                    </div>
+                </div>
+                <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-tech-700 hover:bg-tech-800 text-white text-xs font-bold border border-slate-600 transition cursor-pointer">
+                    Ricomincia Quiz
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-tech-900 text-slate-400 border-t border-slate-800 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <strong class="text-white">Guida Completa Sicurezza Elettrica</strong> – Riferimenti: Norma <strong>CEI 11-27</strong> &amp; <strong>D.Lgs. 81/08</strong> (Titolo III, Capo III, Art. 82, Art. 83, Allegato IX).
+            </div>
+            <div class="text-slate-500">
+                Scheda didattica riassuntiva • Formazione PES / PAV / IDONEO
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logica JavaScript Interattiva -->
+    <script>
+        // 1. Verificatore Interattivo di Tensione
+        function verifyVoltageCategory() {
+            const val = parseFloat(document.getElementById('calcVoltVal').value);
+            const unit = document.getElementById('calcVoltUnit').value;
+            const type = document.getElementById('calcVoltType').value;
+            const resultBox = document.getElementById('voltVerifyResult');
+            const badge = document.getElementById('voltCatBadge');
+            const desc = document.getElementById('voltCatDesc');
+
+            if (isNaN(val) || val < 0) {
+                resultBox.className = 'mt-5 p-4 rounded-xl bg-slate-800 border border-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-slate-500 text-white mb-1';
+                badge.textContent = 'VALORE NON VALIDO';
+                desc.textContent = 'Inserisci un numero positivo per verificare la categoria di tensione.';
+                return;
+            }
+
+            const volts = unit === 'kV' ? val * 1000 : val;
+            const formattedInput = `${val} ${unit} ${type}`;
+
+            if (type === 'AC') {
+                if (volts <= 50) {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-sky-500/15 border border-sky-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-sky-400 text-tech-900 mb-1';
+                    badge.textContent = 'BASSISSIMA TENSIONE (CATEGORIA 0)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> è ≤ 50 V AC (Categoria 0). Rischio di folgorazione ridotto, ma permane il rischio di arco elettrico/cortocircuito in caso di elevate correnti (es. batterie/trasformatori).`;
+                } else if (volts <= 1000) {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-emerald-500 text-tech-900 mb-1';
+                    badge.textContent = 'BASSA TENSIONE (BT - CATEGORIA 1)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> rientra nella Bassa Tensione (50 V – 1.000 V AC). Lavori sotto tensione consentiti solo a personale <strong>PES/PAV Idoneo</strong> con doppia protezione isolante. Distanza D<sub>V</sub> = 30 cm, distanza DA9 = 3 m.`;
+                } else if (volts <= 36000) {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-amber-400 text-tech-900 mb-1';
+                    badge.textContent = 'MEDIA TENSIONE (MT - CATEGORIA 2)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> rientra nella Media Tensione (1.000 V – 36.000 V AC). <strong>Vietati i lavori sotto tensione</strong> secondo CEI 11-27. Lavori Fuori Tensione e In Prossimità consentiti a PES/PAV. Distanza DA9 = ${volts <= 30000 ? '3,5 m' : '5 m'}.`;
+                } else {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-rose-500 text-white mb-1';
+                    badge.textContent = 'ALTA TENSIONE (AT - CATEGORIA 3)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> supera i 36 kV e rientra nell'Alta Tensione. <strong>Vietati i lavori sotto tensione</strong> secondo CEI 11-27. Distanza DA9 per lavori non elettrici = ${volts <= 132000 ? '5 m' : '7 m (Altissima Tensione)'}.`;
+                }
+            } else {
+                // Corrente Continua (DC)
+                if (volts <= 120) {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-sky-500/15 border border-sky-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-sky-400 text-tech-900 mb-1';
+                    badge.textContent = 'BASSISSIMA TENSIONE DC (CATEGORIA 0)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> è ≤ 120 V DC (Categoria 0). Soglia di sicurezza in corrente continua.`;
+                } else if (volts <= 1500) {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-emerald-500 text-tech-900 mb-1';
+                    badge.textContent = 'BASSA TENSIONE DC (BT - CATEGORIA 1)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> rientra nella Bassa Tensione DC (120 V – 1.500 V DC, tipica di impianti fotovoltaici e trazione). Lavori sotto tensione consentiti solo a personale <strong>PES/PAV Idoneo</strong> con doppia protezione isolante.`;
+                } else {
+                    resultBox.className = 'mt-5 p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    badge.className = 'inline-block font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-amber-400 text-tech-900 mb-1';
+                    badge.textContent = 'OLTRE BASSA TENSIONE DC (> 1.500 V DC)';
+                    desc.innerHTML = `<strong>${formattedInput}</strong> supera il limite della Bassa Tensione DC (1.500 V DC). Non si applicano le procedure di lavoro sotto tensione della CEI 11-27.`;
+                }
+            }
+        }
+
+        // 2. Dati e Logica Matrice CEI 11-27
+        const matrixData = {
+            'FT-BT': { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'FT-MT': { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'FT-AT': { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'P-BT':  { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'P-MT':  { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'P-AT':  { allowed: ['PES', 'PAV', 'IDONEO'], label: 'SÌ (PES / PAV)', status: 'ok' },
+            'ST-BT': { allowed: ['IDONEO'], label: 'SÌ (solo PES/PAV Idoneo)', status: 'warn' },
+            'ST-MT': { allowed: [], label: 'NO (Vietato CEI 11-27)', status: 'no' },
+            'ST-AT': { allowed: [], label: 'NO (Vietato CEI 11-27)', status: 'no' }
+        };
+
+        function updateMatrix() {
+            const qualifica = document.getElementById('selectQualifica').value;
+            const tensione = document.getElementById('selectTensione').value;
+            const feedbackText = document.getElementById('feedbackText');
+
+            ['BT', 'MT', 'AT'].forEach(t => {
+                const th = document.getElementById(`th-${t}`);
+                if (tensione === t) {
+                    th.classList.add('bg-amber-400', 'text-tech-900');
+                    th.classList.remove('text-slate-300');
+                } else {
+                    th.classList.remove('bg-amber-400', 'text-tech-900');
+                    th.classList.add('text-slate-300');
+                }
+            });
+
+            Object.keys(matrixData).forEach(key => {
+                const [, voltLevel] = key.split('-');
+                const cell = document.getElementById(`cell-${key}`);
+                const item = matrixData[key];
+                const matchesVoltage = (tensione === 'ALL' || tensione === voltLevel);
+
+                let isAuthorized = false;
+                if (qualifica === 'ALL') {
+                    isAuthorized = item.status !== 'no';
+                } else if (qualifica === 'PEC') {
+                    isAuthorized = false;
+                } else {
+                    isAuthorized = item.allowed.includes(qualifica);
+                }
+
+                if (qualifica === 'ALL') {
+                    if (item.status === 'ok') {
+                        cell.innerHTML = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ ${item.label}</span>`;
+                    } else if (item.status === 'warn') {
+                        cell.innerHTML = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">⚡ ${item.label}</span>`;
+                    } else {
+                        cell.innerHTML = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">✕ NO</span>`;
+                    }
+                } else {
+                    if (isAuthorized) {
+                        cell.innerHTML = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-tech-900 shadow-sm">✓ AUTORIZZATO</span>`;
+                    } else {
+                        cell.innerHTML = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">✕ NON AUTORIZZATO</span>`;
+                    }
+                }
+
+                if (!matchesVoltage) {
+                    cell.classList.add('opacity-25');
+                } else {
+                    cell.classList.remove('opacity-25');
+                }
+            });
+
+            const messages = {
+                'ALL': 'Stai visualizzando la matrice completa CEI 11-27. Usa i filtri in alto per simulare uno specifico profilo operativo.',
+                'PES': 'La Persona Esperta (PES) può pianificare ed eseguire lavori Fuori Tensione e In Prossimità su BT, MT e AT, ma NON può eseguire lavori sotto tensione senza l\'attestazione specifica di IDONEITÀ.',
+                'PAV': 'La Persona Avvertita (PAV) può eseguire lavori Fuori Tensione e In Prossimità (secondo le istruzioni ricevute da una PES), ma NON può eseguire lavori sotto tensione senza l\'attestazione specifica di IDONEITÀ.',
+                'IDONEO': 'Un operatore PES o PAV con IDONEITÀ può eseguire qualsiasi lavoro Fuori Tensione e In Prossimità, ed è l\'unico abilitato ai lavori Sotto Tensione in Bassa Tensione (BT) con doppia protezione isolante.',
+                'PEC': 'La Persona Comune (PEC - Non Qualificata) NON può eseguire alcun lavoro elettrico. Può operare solo oltre la distanza DA9 (lavori non elettrici) o sotto costante sorveglianza di una PES/PAV.'
+            };
+            feedbackText.textContent = messages[qualifica];
+        }
+
+        // 3. Diagramma Zone Concentriche SVG
+        const zonesInfo = {
+            'sotto-tensione': {
+                badge: 'DISTANZA DL (NO CONTATTO)',
+                badgeClass: 'bg-rose-600 text-white',
+                boxClass: 'bg-rose-50 border-rose-300',
+                title: 'Zona di Lavoro Sotto Tensione (delimitata da DL)',
+                desc: 'DL è la distanza limite dei lavori sotto tensione. In Bassa Tensione corrisponde al non contatto (DL = 0, confine fisico della parte attiva). Entrare in questa zona costituisce un lavoro sotto tensione, consentito in BT solo a personale PES/PAV Idoneo con doppia protezione isolante.'
+            },
+            'prossima': {
+                badge: 'DISTANZA DV (30 CM IN BT)',
+                badgeClass: 'bg-amber-400 text-tech-900',
+                boxClass: 'bg-amber-50 border-amber-300',
+                title: 'Zona Prossima (delimitata da DV = 30 cm in BT)',
+                desc: 'DV è la distanza di prossimità (fissata a 30 cm dalla parte attiva in Bassa Tensione). Operare all\'interno della fascia prossima (senza invadere DL) configura un lavoro elettrico in prossimità: richiede personale PES o PAV e misure/schermi per impedire il contatto accidentale.'
+            },
+            'non-elettrica': {
+                badge: 'OLTRE DISTANZA DA9',
+                badgeClass: 'bg-tech-900 text-white',
+                boxClass: 'bg-slate-100 border-slate-300',
+                title: 'Zona di Lavoro Non Elettrico (oltre la distanza DA9)',
+                desc: 'DA9 è la distanza limite per lavori non elettrici (es. edilizia, manutenzione meccanica, potature vicino a linee aeree), stabilita dall\'Allegato IX del D.Lgs. 81/08 (da 3 m fino a 7 m in base alla tensione). Al di fuori di DA9 non sussiste rischio elettrico diretto.'
+            }
+        };
+
+        function selectZone(zoneKey) {
+            const data = zonesInfo[zoneKey];
+            const box = document.getElementById('zoneDetailBox');
+            const badge = document.getElementById('zoneBadge');
+            const title = document.getElementById('zoneTitle');
+            const desc = document.getElementById('zoneDesc');
+
+            box.className = `mt-4 p-4 rounded-xl border transition-all ${data.boxClass}`;
+            badge.className = `text-xs font-mono font-bold px-2 py-0.5 rounded ${data.badgeClass}`;
+            badge.textContent = data.badge;
+            title.textContent = data.title;
+            desc.textContent = data.desc;
+        }
+
+        // 4. Calcolatore Rapido Distanze DA9
+        function calculateDA9() {
+            const val = parseFloat(document.getElementById('voltageInput').value);
+            const resultEl = document.getElementById('da9Result');
+            const catEl = document.getElementById('da9CategoryLabel');
+
+            [1, 2, 3, 4].forEach(i => {
+                document.getElementById(`row-da9-${i}`).classList.remove('bg-amber-50/70');
+            });
+
+            if (isNaN(val) || val < 0) {
+                resultEl.textContent = 'DA9 = --';
+                catEl.textContent = 'Inserisci un valore di tensione valido in kV.';
+                return;
+            }
+
+            if (val <= 1) {
+                resultEl.textContent = 'DA9 = 3 m';
+                catEl.textContent = 'Fascia: Un ≤ 1 kV (Bassa Tensione - es. 0,23 kV o 0,4 kV)';
+                document.getElementById('row-da9-1').classList.add('bg-amber-50/70');
+            } else if (val <= 30) {
+                resultEl.textContent = 'DA9 = 3,5 m';
+                catEl.textContent = 'Fascia: 1 kV < Un ≤ 30 kV (Media Tensione)';
+                document.getElementById('row-da9-2').classList.add('bg-amber-50/70');
+            } else if (val <= 132) {
+                resultEl.textContent = 'DA9 = 5 m';
+                catEl.textContent = 'Fascia: 30 kV < Un ≤ 132 kV (Alta Tensione)';
+                document.getElementById('row-da9-3').classList.add('bg-amber-50/70');
+            } else {
+                resultEl.textContent = 'DA9 = 7 m';
+                catEl.textContent = 'Fascia: Un > 132 kV (Altissima Tensione)';
+                document.getElementById('row-da9-4').classList.add('bg-amber-50/70');
+            }
+        }
+
+        // 5. Mini-Quiz di Autovalutazione (5 domande)
+        const quizQuestions = [
+            {
+                q: "1. Quali sono i limiti superiori della Bassa Tensione (BT - Categoria 1) secondo la norma CEI 11-27?",
+                options: [
+                    "500 V AC e 1.000 V DC",
+                    "1.000 V AC e 1.500 V DC",
+                    "36.000 V AC e 1.500 V DC"
+                ],
+                correct: 1,
+                explanation: "Corretto! La Bassa Tensione (BT) va da 50 V a 1.000 V in corrente alternata (AC) e da 120 V a 1.500 V in corrente continua (DC)."
+            },
+            {
+                q: "2. Chi può eseguire lavori elettrici SOTTO TENSIONE in Bassa Tensione (BT)?",
+                options: [
+                    "Qualsiasi operatore con qualifica PES o PAV",
+                    "Solo un operatore PES o PAV riconosciuto anche IDONEO dal datore di lavoro",
+                    "Anche una PEC se utilizza guanti isolanti"
+                ],
+                correct: 1,
+                explanation: "Esatto! Ai sensi dell'Art. 82 del D.Lgs. 81/08 e della CEI 11-27, oltre alla qualifica PES o PAV è indispensabile la specifica attestazione di IDONEITÀ."
+            },
+            {
+                q: "3. Quanto vale la distanza di prossimità (DV) in Bassa Tensione (BT)?",
+                options: [
+                    "30 cm dalla parte attiva",
+                    "3 metri dalla parte attiva",
+                    "0 cm (corrisponde al non contatto)"
+                ],
+                correct: 0,
+                explanation: "Corretto! In Bassa Tensione DV = 30 cm (delimita la zona prossima), mentre DL = non contatto (0 cm) e DA9 = 3 m."
+            },
+            {
+                q: "4. Quale distanza minima DA9 bisogna mantenere per eseguire un lavoro NON ELETTRICO vicino a una linea a 20 kV (Media Tensione)?",
+                options: [
+                    "3 metri",
+                    "3,5 metri",
+                    "5 metri"
+                ],
+                correct: 1,
+                explanation: "Esatto! Secondo l'Allegato IX del D.Lgs. 81/08, per tensioni comprese tra 1 kV e 30 kV (1 < Un ≤ 30 kV) la distanza DA9 è pari a 3,5 metri."
+            },
+            {
+                q: "5. Cosa indica la marcatura 'CE 0000' (simbolo CE seguito da 4 cifre) su un paio di guanti dielettrici?",
+                options: [
+                    "Che i guanti resistono fino a 0000 Volt",
+                    "Che si tratta di un DPI di 3ª Categoria (rischi mortali) controllato da un Organismo Notificato",
+                    "Che sono utensili isolati secondo la norma IEC 60900"
+                ],
+                correct: 1,
+                explanation: "Perfetto! I DPI contro il rischio elettrico appartengono alla 3ª Categoria: le 4 cifre dopo il marchio CE identificano l'Organismo Notificato incaricato del controllo di qualità."
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const answered = userAnswers[qIdx] !== undefined;
+                const selectedOpt = userAnswers[qIdx];
+
+                const optionsHtml = item.options.map((optText, oIdx) => {
+                    let btnStyle = "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800";
+                    let icon = `<span class="w-5 h-5 rounded-full border border-slate-400 flex items-center justify-center text-xs font-mono shrink-0">${String.fromCharCode(65 + oIdx)}</span>`;
+
+                    if (answered) {
+                        if (oIdx === item.correct) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            icon = `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>`;
+                        } else if (oIdx === selectedOpt) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900";
+                            icon = `<span class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✕</span>`;
+                        } else {
+                            btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                        }
+                    }
+
+                    return `
+                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" ${answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 text-xs sm:text-sm ${btnStyle} ${answered ? 'cursor-default' : 'cursor-pointer'}">
+                            ${icon}
+                            <span>${optText}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const feedbackHtml = answered ? `
+                    <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${selectedOpt === item.correct ? 'bg-emerald-100/70 text-emerald-900 border border-emerald-300' : 'bg-amber-50 text-amber-900 border border-amber-300'}">
+                        <strong>${selectedOpt === item.correct ? 'Risposta esatta:' : 'Attenzione:'}</strong> ${item.explanation}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="pb-6 border-b border-slate-100 last:border-b-0 last:pb-0">
+                        <h4 class="font-bold text-tech-900 text-sm sm:text-base mb-3">${item.q}</h4>
+                        <div class="space-y-2">${optionsHtml}</div>
+                        ${feedbackHtml}
+                    </div>
+                `;
+            }).join('');
+
+            updateQuizScore();
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== undefined) return;
+            userAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            const totalAnswered = Object.keys(userAnswers).length;
+            let score = 0;
+            Object.keys(userAnswers).forEach(qIdx => {
+                if (userAnswers[qIdx] === quizQuestions[qIdx].correct) score++;
+            });
+
+            document.getElementById('quizScoreBadge').textContent = `${score}/5`;
+            const titleEl = document.getElementById('quizScoreTitle');
+            const subEl = document.getElementById('quizScoreSubtitle');
+
+            if (totalAnswered === 0) {
+                titleEl.textContent = "Risultato Test di Autovalutazione";
+                subEl.textContent = "Rispondi a tutte le 5 domande per completare la verifica.";
+            } else if (totalAnswered < 5) {
+                titleEl.textContent = `Hai risposto a ${totalAnswered} domande su 5`;
+                subEl.textContent = `Punteggio parziale: ${score} risposte corrette.`;
+            } else {
+                if (score === 5) {
+                    titleEl.textContent = "Eccellente! Preparazione Completa (5/5)";
+                    subEl.textContent = "Hai padroneggiato tutti i concetti della norma CEI 11-27 e del D.Lgs. 81/08.";
+                } else if (score >= 3) {
+                    titleEl.textContent = `Buon risultato (${score}/5)`;
+                    subEl.textContent = "Rivedi le spiegazioni delle domande sbagliate per fissare tutti i dettagli normativi.";
+                } else {
+                    titleEl.textContent = `Da ripassare (${score}/5)`;
+                    subEl.textContent = "Rileggi le sezioni della guida sopra e riprova il test!";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            renderQuiz();
+        }
+
+        // Inizializzazione al caricamento
+        window.addEventListener('DOMContentLoaded', () => {
+            verifyVoltageCategory();
+            updateMatrix();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
