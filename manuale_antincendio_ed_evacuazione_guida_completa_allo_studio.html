@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuale Antincendio ed Evacuazione - Guida Completa allo Studio</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Evidenziazione ricerca istantanea */
+    mark.search-hl {
+      background-color: #fde047;
+      color: #111827;
+      padding: 0.05rem 0.25rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+    }
+    .dark mark.search-hl {
+      background-color: #eab308;
+      color: #090d16;
+    }
+
+    /* Nascondi scrollbar orizzontale nei filtri mantenendo lo scorrimento */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ottimizzazione Stampa / Salva PDF */
+    @media print {
+      header.sticky-bar,
+      .no-print,
+      #quiz-section {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .study-section {
+        display: block !important;
+        break-inside: avoid-page;
+        margin-bottom: 1.5rem;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .card-box {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- BARRA SUPERIORE FISSA (STICKY) -->
+  <header class="sticky-bar sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Riga 1: Titolo, Ricerca e Azioni -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-white shadow-md shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Manuale Antincendio ed Evacuazione
+              </h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Guida Completa allo Studio • Kiker Edizioni (Agg. 2024 / Rist. 2025)
+              </p>
+            </div>
+          </div>
+
+          <!-- Pulsanti Tema e Stampa su mobile -->
+          <div class="flex md:hidden items-center gap-1.5">
+            <button id="theme-toggle-mobile" type="button" aria-label="Cambia tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              <span class="theme-icon">🌙</span>
+            </button>
+            <button onclick="window.print()" type="button" aria-label="Stampa o Salva PDF" class="p-2.5 rounded-xl bg-red-600 text-white hover:bg-red-700 transition">
+              🖨️
+            </button>
+          </div>
+        </div>
+
+        <!-- Campo Ricerca + Azioni Desktop -->
+        <div class="flex items-center gap-2 flex-1 md:max-w-xl">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Cerca nel manuale (es. flash-over, 45°, CO2, Art. 43, estintore)..."
+              class="w-full pl-9 pr-16 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+            />
+            <button id="clear-search" type="button" class="hidden absolute inset-y-0 right-2 px-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
+              Pulisci
+            </button>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 shrink-0">
+            <button id="theme-toggle-desktop" type="button" class="px-3 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+              <span class="theme-icon">🌙</span>
+              <span class="theme-label">Scuro</span>
+            </button>
+            <button onclick="window.print()" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition flex items-center gap-1.5">
+              <span>🖨️</span>
+              <span>Stampa / PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Riga 2: Filtri Rapidi Macro-Aree -->
+      <nav aria-label="Filtri sezioni" class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-red-600 text-white shadow-sm transition">
+          📚 Tutte le Sezioni
+        </button>
+        <button data-filter="sec-1" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          1. Combustione e Fuoco
+        </button>
+        <button data-filter="sec-2" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          2. Prodotti, Cause e Rischi
+        </button>
+        <button data-filter="sec-3" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          3. Estinguenti e Prevenzione
+        </button>
+        <button data-filter="sec-4" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          4. Impianti, Emergenze e Disabilità
+        </button>
+        <button data-filter="sec-5" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          5. Normativa e APVR
+        </button>
+        <button data-filter="sec-6" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition">
+          6. Quiz di Verifica (20 Domande)
+        </button>
+      </nav>
+      <div id="search-status" class="hidden mt-2 text-xs font-medium text-slate-600 dark:text-slate-300"></div>
+    </div>
+  </header>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <main id="manual-content" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+    <!-- Banner Introduttivo -->
+    <div class="rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-orange-600 text-white p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 mb-2">
+            Collana Prevenzione e Protezione • Kiker Edizioni
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Sicurezza Antincendio e Gestione delle Emergenze</h2>
+          <p class="text-sm sm:text-base text-red-100 mt-1 max-w-3xl">
+            "Sicurezza: dovere assoluto, diritto intoccabile." Sintesi schematica e completa per la preparazione degli addetti antincendio e l'aggiornamento periodico.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2 text-center shrink-0">
+          <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+            <div class="text-lg font-extrabold">112</div>
+            <div class="text-[11px] text-red-100">Numero Unico</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+            <div class="text-lg font-extrabold">115</div>
+            <div class="text-[11px] text-red-100">Vigili del Fuoco</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+            <div class="text-lg font-extrabold">118</div>
+            <div class="text-[11px] text-red-100">Pronto Soccorso</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+            <div class="text-lg font-extrabold">113</div>
+            <div class="text-[11px] text-red-100">Polizia di Stato</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SEZIONE 1: RICONOSCERE E GESTIRE UN'EMERGENZA & LA COMBUSTIONE
+    ====================================================================== -->
+    <section id="sec-1" class="study-section searchable-area bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="w-9 h-9 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 font-extrabold flex items-center justify-center text-base shrink-0">1</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Riconoscere e Gestire un'Emergenze &amp; La Combustione</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Principi di gestione del panico, chimica del fuoco, triangolo della combustione e temperature critiche</p>
+        </div>
+      </div>
+
+      <!-- Gestione Emergenza e Panico -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-red-700 dark:text-red-400 flex items-center gap-2">
+            <span>🚨</span> Riconoscere e Gestire un'Emergenza
+          </h3>
+          <p class="text-sm leading-relaxed">
+            Un'emergenza è una circostanza imprevista legata a rischi interni (incendi, esplosioni, rilasci tossici) o eventi esterni (terremoti, alluvioni) che mette a rischio l'incolumità delle persone.
+          </p>
+          <div class="rounded-lg bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 p-3 text-sm">
+            <strong class="text-amber-900 dark:text-amber-300">Gestione del panico:</strong> il panico genera ansia, timore, oppressione, comportamenti isterici e aggressività. Un piano d'azione organizzato consente di agire rapidamente e facilitare l'esodo.
+          </div>
+          <div class="space-y-1.5 text-sm">
+            <p class="font-semibold text-slate-900 dark:text-white">Compiti prioritari degli addetti designati (la tempestività è fondamentale):</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Ridurre i pericoli alle persone</strong>;</li>
+              <li><strong>Prestare soccorso alle persone coinvolte</strong>;</li>
+              <li><strong>Circoscrivere e contenere l'evento</strong> con adeguati equipaggiamenti (DPI, estintori, mezzi di salvataggio) collocati in luoghi protetti vicino alle zone a rischio.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 p-4 space-y-3">
+          <h3 class="text-base font-bold text-red-700 dark:text-red-400 flex items-center gap-2">
+            <span>📞</span> Chiamata Tempestiva ai Soccorsi Esterni
+          </h3>
+          <p class="text-sm">
+            Attivare immediatamente i soccorsi esterni. Durante la chiamata è indispensabile <strong>identificarsi</strong> e comunicare con precisione:
+          </p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm font-medium">
+            <li><strong>Il tipo di emergenza</strong> (incendio, fuga gas, crollo, infortunio, ecc.);</li>
+            <li><strong>Il luogo esatto e le dimensioni dell'evento</strong> (indirizzo, reparto, piano, percorso di accesso);</li>
+            <li><strong>Il numero di persone coinvolte</strong> o eventualmente intrappolate;</li>
+            <li><strong>L'eventuale coinvolgimento di sostanze pericolose</strong> (infiammabili, tossiche, bombole).</li>
+          </ol>
+          <p class="text-xs font-semibold uppercase tracking-wide text-red-800 dark:text-red-300 pt-1">
+            → Una volta arrivati i soccorritori, mettersi a loro completa disposizione.
+          </p>
+        </div>
+      </div>
+
+      <!-- Triangolo del Fuoco & Composizione Aria -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="card-box lg:col-span-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🔺 L'Incendio e il Triangolo del Fuoco</h3>
+          <p class="text-sm leading-relaxed">
+            L'<strong>incendio</strong> è una combustione non controllata che si sviluppa senza limitazioni nello spazio e nel tempo, con notevole sviluppo di fiamma, calore, fumo e gas caldi. La <strong>combustione</strong> è una rapida reazione chimica di ossidazione tra combustibile e comburente con sviluppo di luce e calore (con o senza fiamme).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold uppercase text-orange-600 dark:text-orange-400">1. Combustibile</div>
+              <p class="text-xs mt-1 leading-relaxed">Sostanza capace di bruciare all'aria fornendo calore: <strong>solidi</strong> naturali (legno, torba, lignite) e artificiali (carbone di legna, coke); <strong>liquidi</strong> naturali (petrolio, bitume) e artificiali (benzina, oli); <strong>gas</strong> naturali (metano, idrogeno) e artificiali (acetilene, gas d'alto forno). <em>Liquidi e gas bruciano solo con fiamma; i solidi anche senza fiamma (braci).</em></p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold uppercase text-sky-600 dark:text-sky-400">2. Comburente</div>
+              <p class="text-xs mt-1 leading-relaxed">Sostanza che aiuta o mantiene la combustione, generalmente l'<strong>ossigeno (O₂)</strong> presente nell'aria. La combustione avviene se la concentrazione di O₂ è <strong>almeno del 15%</strong> (fanno eccezione nitrati, clorati e perclorati che liberano ossigeno autonomamente).</p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold uppercase text-red-600 dark:text-red-400">3. Fonte d'Innesco</div>
+              <p class="text-xs mt-1 leading-relaxed">Sorgente di calore che avvia la reazione somministrando un'energia pari o superiore a quella minima di innesco. <strong>Al mancare di uno solo dei tre elementi, l'incendio non può svilupparsi.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/60 p-4 space-y-3">
+          <h3 class="text-base font-bold text-sky-900 dark:text-sky-300">🌬️ Composizione dell'Aria Atmosferica</h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex justify-between items-center border-b border-sky-200/70 dark:border-sky-800/60 pb-1">
+              <span>Azoto (N₂)</span>
+              <span class="font-bold">78,08%</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-sky-200/70 dark:border-sky-800/60 pb-1">
+              <span>Ossigeno (O₂)</span>
+              <span class="font-bold text-sky-700 dark:text-sky-300">20,93%</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-sky-200/70 dark:border-sky-800/60 pb-1">
+              <span>Argon (Ar)</span>
+              <span class="font-bold">0,93%</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-sky-200/70 dark:border-sky-800/60 pb-1">
+              <span>Anidride carbonica (CO₂)</span>
+              <span class="font-bold">0,04%</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>Altri gas</span>
+              <span class="font-bold">0,02%</span>
+            </li>
+          </ul>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-sky-200 dark:border-sky-800 text-xs leading-relaxed">
+            <strong>Campo di infiammabilità:</strong> intervallo di concentrazioni (% in volume) tra il <strong>Limite Inferiore (LII)</strong> e il <strong>Limite Superiore (LSI)</strong> di infiammabilità. Sotto il LII la miscela è <em>troppo povera</em>; sopra il LSI è <em>troppo ricca</em> (non brucia).
+          </div>
+        </div>
+      </div>
+
+      <!-- Origini e Categorie delle Fonti d'Innesco -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">⚡ Le 6 Origini degli Inneschi</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Elettrica:</strong> difetti elettrici, surriscaldamento conduttori, corto circuito.</li>
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Ottica:</strong> concentrazione radiante di raggi calorifici su un oggetto.</li>
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Chimica:</strong> reazione esotermica tra sostanze diverse con produzione di calore.</li>
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Biologica:</strong> calore prodotto dalla sostanza stessa (es. fermentazioni).</li>
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Termica:</strong> fiamma libera o corpo incandescente.</li>
+            <li class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>Meccanica:</strong> energia meccanica trasformata in calore per sfregamento.</li>
+          </ul>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🔥 Le 4 Categorie di Fonti d'Innesco</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><strong>1. Accensione diretta:</strong> contatto diretto tra fonte d'innesco e combustibile (fiamme libere, scintille da taglio/saldatura, mozziconi, resistenze, arco elettrico, fulmini).</li>
+            <li><strong>2. Accensione indiretta:</strong> trasmissione di calore tramite <em>convezione</em> (correnti d'aria calda nei vani scala), <em>conduzione</em> (elementi metallici strutturali) e <em>irraggiamento termico</em>.</li>
+            <li><strong>3. Attrito:</strong> sfregamento tra materiali (cuscinetti difettosi, motori, urti, rottura violenta di metalli).</li>
+            <li><strong>4. Autocombustione (riscaldamento spontaneo):</strong> calore generato internamente dal combustibile per lenti processi di ossidazione o azione biologica (cumuli di carbone, stracci imbevuti di olio di lino, polveri di ferro/nichel, vegetali in fermentazione).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Definizioni Temperature e Tabella -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <h4 class="font-bold text-red-700 dark:text-red-400">🌡️ Temperatura di Infiammabilità (Punto di infiammabilità)</h4>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+              Minima temperatura alla quale una sostanza liquida emette vapori in quantità sufficiente a formare con l'aria una miscela in grado di incendiarsi <strong>se viene a contatto con una fonte d'innesco</strong>. I liquidi con punto di infiammabilità inferiore alla temperatura ambiente (es. benzina a -21 °C) possono infiammarsi senza essere riscaldati.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold text-orange-700 dark:text-orange-400">💥 Temperatura di Accensione (o Autoaccensione)</h4>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+              Minima temperatura alla quale un combustibile (solido, liquido o gassoso) deve essere riscaldato per prendere fuoco e continuare a bruciare in miscela con l'aria <strong>in assenza di scintilla o fiamma</strong>. Varia per i solidi in base alla superficie esposta (polveri fini) e diminuisce in presenza di ossidanti (perossidi).
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-200/80 dark:bg-slate-800 text-slate-900 dark:text-white">
+                <th class="p-2.5 rounded-tl-lg font-bold">Stato</th>
+                <th class="p-2.5 font-bold">Combustibile</th>
+                <th class="p-2.5 font-bold">Temp. di Infiammabilità</th>
+                <th class="p-2.5 rounded-tr-lg font-bold">Temp. di Accensione (Autoaccensione)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+              <tr>
+                <td class="p-2.5 font-semibold text-amber-700 dark:text-amber-400" rowspan="2">Solidi</td>
+                <td class="p-2.5">Carta</td>
+                <td class="p-2.5 text-slate-400">—</td>
+                <td class="p-2.5 font-semibold">230 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Legno secco</td>
+                <td class="p-2.5 text-slate-400">—</td>
+                <td class="p-2.5 font-semibold">215 - 270 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-red-700 dark:text-red-400" rowspan="3">Liquidi</td>
+                <td class="p-2.5">Acetilene (valore manuale)</td>
+                <td class="p-2.5 font-semibold">17,8 °C</td>
+                <td class="p-2.5 font-semibold">335 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Benzina</td>
+                <td class="p-2.5 font-semibold text-red-600 dark:text-red-400">- 21 °C</td>
+                <td class="p-2.5 font-semibold">245 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Gasolio</td>
+                <td class="p-2.5 font-semibold">65 °C</td>
+                <td class="p-2.5 font-semibold">220 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-sky-700 dark:text-sky-400" rowspan="2">Gas</td>
+                <td class="p-2.5">Idrogeno</td>
+                <td class="p-2.5 text-slate-400">—</td>
+                <td class="p-2.5 font-semibold">560 °C</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">Metano</td>
+                <td class="p-2.5 text-slate-400">—</td>
+                <td class="p-2.5 font-semibold">537 °C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 2: PRODOTTI DELLA COMBUSTIONE, CAUSE, DINAMICA E RISCHI
+    ====================================================================== -->
+    <section id="sec-2" class="study-section searchable-area bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 font-extrabold flex items-center justify-center text-base shrink-0">2</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Prodotti della Combustione, Cause, Dinamica e Rischi alle Persone</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Gas tossici, fumi, curva temperatura-tempo (flash-over), temperature della fiamma e ustioni</p>
+        </div>
+      </div>
+
+      <!-- Principali prodotti della combustione -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">☁️ Principali Prodotti della Combustione (oltre al calore)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-slate-900 dark:text-white">Anidride Carbonica (CO₂)</div>
+            <p class="mt-1 leading-relaxed">Gas prodotto dalla combustione: a concentrazioni massime del <strong>10% è asfissiante</strong> e risulta <strong>letale</strong> se respirata per più di qualche minuto.</p>
+          </div>
+          <div class="rounded-xl bg-red-50/70 dark:bg-red-950/30 p-3.5 border border-red-200 dark:border-red-900/60">
+            <div class="font-bold text-red-700 dark:text-red-400">Ossido di Carbonio (CO)</div>
+            <p class="mt-1 leading-relaxed">Gas altamente tossico: in ambienti chiusi una concentrazione dell'<strong>1% causa svenimento e morte</strong> dopo pochi minuti. Si lega all'emoglobina formando <strong>carbossiemoglobina</strong>, bloccando il trasporto di ossigeno ai tessuti.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-slate-900 dark:text-white">Vapore Acqueo e Fumi</div>
+            <p class="mt-1 leading-relaxed">Sotto i <strong>100 °C</strong> il vapore condensa generando <strong>fumo bianco</strong>. Le particelle solide incombuste e ceneri (combustione in carenza di O₂) rendono il <strong>fumo di colore scuro</strong>, impedendo la visibilità.</p>
+          </div>
+          <div class="md:col-span-2 lg:col-span-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 p-3.5 border border-purple-200 dark:border-purple-900/60">
+            <div class="font-bold text-purple-800 dark:text-purple-300">Composti Intermedi Gassosi Tossici</div>
+            <p class="mt-1 leading-relaxed">
+              Si sviluppano per decomposizione di sostanze organiche: <strong>idrogeno solforato (H₂S)</strong>, <strong>anidride solforosa (SO₂)</strong> e solforica, <strong>acido cloridrico (HCl)</strong>, <strong>acido cianidrico (HCN)</strong>, ossido/perossido di azoto e <strong>fosgene</strong> (gas estremamente tossico liberato nella combustione di materie plastiche contenenti <strong>cloro</strong>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cause di incendio & Dinamica (4 fasi) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🔍 Classificazione delle Cause d'Incendio</h3>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-sky-700 dark:text-sky-400">1. Cause accidentali:</strong> eventi imprevedibili senza responsabilità umana neanche colposa (anomalie di macchine/impianti, cortocircuiti, surriscaldamento motori, scintille da utensili).
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-amber-700 dark:text-amber-400">2. Cause colpose:</strong> provocati da <em>imprudenza, imperizia o inosservanza delle norme</em> e negligenza (errata manipolazione di infiammabili, violazione divieto di fumo/fiamme libere, mozziconi gettati, fuochi di campeggiatori).
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-red-700 dark:text-red-400">3. Azioni dolose:</strong> atti intenzionali di malintenzionati su stoccaggi all'aperto, sterpaglie, speculazione edilizia o astio personale.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">📈 Dinamica dell'Incendio (Curva Temperatura - Tempo)</h3>
+          <p class="text-xs sm:text-sm">L'evoluzione di un incendio si articola in <strong>4 fasi</strong>:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">1) Fase di Ignizione</div>
+              <p class="mt-1">Temperature ancora basse. <strong>Massima probabilità di successo</strong> per l'intervento tempestivo degli addetti con estintori.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+              <div class="font-bold text-amber-800 dark:text-amber-300">2) Fase di Propagazione</div>
+              <p class="mt-1">Aumento progressivo di temperatura, produzione di fumi e gas caldi, coinvolgimento di altri combustibili.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900">
+              <div class="font-bold text-red-800 dark:text-red-300">3) Incendio Generalizzato (Flash-Over)</div>
+              <p class="mt-1">Punto critico di brusco innalzamento termico: tutti i materiali combustibili presenti nell'ambiente prendono fuoco contemporaneamente.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+              <div class="font-bold text-sky-800 dark:text-sky-300">4) Estinzione e Raffreddamento</div>
+              <p class="mt-1">Esaurimento del combustibile o azione dei mezzi di spegnimento con calo graduale delle temperature.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Rischi alle persone, Colore Fiamma e Ustioni -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="card-box lg:col-span-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">⚠️ I 4 Principali Rischi alle Persone</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>1. Anossia:</strong> riduzione del tasso di ossigeno nell'aria (mortalità prevalente insieme ai gas tossici).</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>2. Azione tossica dei gas:</strong> letali anche in piccole quantità (gas a 15 °C di riferimento).</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>3. Riduzione della visibilità:</strong> causata dai fumi, ostacola l'esodo e i soccorritori.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>4. Azione termica (Calore):</strong> disidratazione, blocco respiratorio e ustioni.</li>
+          </ul>
+          <div class="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-3 text-xs space-y-1">
+            <div><strong>Limiti termici per l'uomo:</strong></div>
+            <div>• <strong>~150 °C:</strong> massima temperatura dell'aria sopportabile sulla pelle per brevissimo tempo (solo se aria secca; si abbassa se umida).</div>
+            <div>• <strong>~60 °C:</strong> massima temperatura dell'aria respirabile per breve tempo.</div>
+          </div>
+        </div>
+
+        <div class="card-box lg:col-span-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🔥 Colore della Fiamma (Gas)</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-200/80 dark:bg-slate-800">
+                <th class="p-2 rounded-tl-lg font-bold">Colore Fiamma</th>
+                <th class="p-2 rounded-tr-lg font-bold">Temp. (°C)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-900 inline-block"></span>Rosso nascente</td><td class="p-2 font-bold">525 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-700 inline-block"></span>Rosso scuro</td><td class="p-2 font-bold">700 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>Rosso ciliegia</td><td class="p-2 font-bold">900 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>Giallo scuro</td><td class="p-2 font-bold">1100 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-300 inline-block"></span>Giallo chiaro</td><td class="p-2 font-bold">1200 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-100 border border-slate-400 inline-block"></span>Bianco</td><td class="p-2 font-bold">1300 °C</td></tr>
+              <tr><td class="p-2 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white ring-2 ring-amber-400 inline-block"></span>Bianco abbagliante</td><td class="p-2 font-bold">1500 °C</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-box lg:col-span-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🩹 Classificazione Ustioni</h3>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+              <strong class="text-amber-800 dark:text-amber-300">Ustioni di I grado:</strong><br />Superficiali, facilmente guaribili (arrossamento).
+            </div>
+            <div class="p-2.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900">
+              <strong class="text-orange-800 dark:text-orange-300">Ustioni di II grado:</strong><br />Formazione di bolle e vescicole. Richiede consultazione struttura sanitaria.
+            </div>
+            <div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900">
+              <strong class="text-red-800 dark:text-red-300">Ustioni di III grado:</strong><br />Profonde, urgente ospedalizzazione. <em>Possono non essere dolorose perché bruciano le terminazioni nervose.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 3: SPEGNIMENTO, ESTINGUENTI, CLASSI DI FUOCO E PREVENZIONE
+    ====================================================================== -->
+    <section id="sec-3" class="study-section searchable-area bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-extrabold flex items-center justify-center text-base shrink-0">3</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Spegnimento, Estinguenti, Classi di Fuoco e Prevenzione</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Azioni di spegnimento, Classi A-B-C-D-F (UNI EN 2), Rischio = F × M, Protezione Passiva/Attiva e Resistenza REI</p>
+        </div>
+      </div>
+
+      <!-- 4 Sistemi di spegnimento & Sostanze Estinguenti -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🧯 I 4 Sistemi di Spegnimento</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-sky-600 dark:text-sky-400">1. Raffreddamento:</strong> abbassare la temperatura del combustibile sotto il punto di infiammabilità.
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-indigo-600 dark:text-indigo-400">2. Soffocamento:</strong> impedire all'aria di alimentare il fuoco riducendo l'O₂ sotto la soglia necessaria.
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-amber-600 dark:text-amber-400">3. Sottrazione del combustibile:</strong> allontanare o intercettare il combustibile spegnendo il fuoco per esaurimento.
+            </div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <strong class="text-purple-600 dark:text-purple-400">4. Azione chimica (anticatalisi):</strong> inibizione chimica (catalisi negativa) che blocca la reazione dei prodotti volatili (es. polveri, halon).
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">💧 Le Sostanze Estinguenti</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><strong>Acqua:</strong> agisce per <em>raffreddamento</em>, <em>soffocamento</em> (vapore), <em>diluizione</em> e <em>imbevimento</em> dei solidi.</li>
+            <li><strong>Polveri:</strong> fini particelle solide; agiscono per <em>soffocamento</em> meccanico e <em>inibizione chimica (anticatalisi)</em>.</li>
+            <li><strong>Schiuma:</strong> soluzione di acqua e liquido schiumogeno; agisce per <em>soffocamento</em> (isolamento) e <em>raffreddamento</em>. Vietata su impianti elettrici in tensione (salvo omologazioni specifiche), magnesio, zinco, alluminio, sodio, potassio e carburo di calcio.</li>
+            <li><strong>Anidride Carbonica (CO₂):</strong> gas liquefatto sotto pressione che espandendosi raffredda sotto zero e <em>soffoca</em> riducendo l'O₂.</li>
+            <li><strong>Estinguenti alogenati (Clean Agent):</strong> soffocamento, raffreddamento e catalisi negativa. Vietati sui metalli.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Classificazione dei Fuochi UNI EN 2:2005 e UNI EN 3-7:2008 -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">🔥 Classificazione dei Fuochi (UNI EN 2:2005 e UNI EN 3-7:2008)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-emerald-600 shadow-xs">
+            <div class="font-extrabold text-emerald-700 dark:text-emerald-400">CLASSE A — Combustibili Solidi</div>
+            <p class="mt-1">Legno, carta, tessuti, carboni, trucioli, pelli, gomma (forma e volume proprio, combustione con <strong>braci</strong>).</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: Acqua (migliore per raffreddamento), schiuma, polveri.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-red-600 shadow-xs">
+            <div class="font-extrabold text-red-700 dark:text-red-400">CLASSE B — Liquidi Infiammabili</div>
+            <p class="mt-1">Benzina, gasolio, alcol, solventi (volume proprio, ma non forma propria).</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: Schiuma (migliore per soffocamento), CO₂, polveri. <span class="text-red-600 dark:text-red-400">NO acqua a getto pieno</span> (ammessa solo nebulizzata/frazionata).</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-sky-600 shadow-xs">
+            <div class="font-extrabold text-sky-700 dark:text-sky-400">CLASSE C — Gas Infiammabili</div>
+            <p class="mt-1">Metano, GPL, idrogeno, acetilene, butano, propano (né forma né volume proprio).</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: Polveri chimiche. <span class="text-amber-700 dark:text-amber-400">Priorità: chiudere la valvola del gas</span> (rischio esplosione se si spegne la fiamma prima di chiudere il flusso). Acqua nebulizzata solo per raffreddare tubi/bombole.</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-amber-600 shadow-xs">
+            <div class="font-extrabold text-amber-700 dark:text-amber-400">CLASSE D — Metalli Infiammabili</div>
+            <p class="mt-1">Alluminio (in polvere fine), magnesio, potassio, sodio, litio, manganese, perossidi/clorati.</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: <strong>Polveri chimiche speciali</strong> (es. cloruro di sodio per Al e Mg) con personale addestrato. <span class="text-red-600 dark:text-red-400">Vietata l'acqua</span> (esplosioni/gas tossici).</p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-orange-600 shadow-xs">
+            <div class="font-extrabold text-orange-700 dark:text-orange-400">CLASSE F — Oli e Grassi da Cucina</div>
+            <p class="mt-1">Oli combustibili vegetali e/o animali in apparecchi di cottura.</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: Schiume specifiche, <strong>PROKF</strong> (catalisi negativa, prova dielettrica punto 9 UNI EN 3-7). <span class="text-red-600 dark:text-red-400">Pericolosi polvere e CO₂.</span></p>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-3.5 border-l-4 border-purple-600 shadow-xs">
+            <div class="font-extrabold text-purple-700 dark:text-purple-400">ex CLASSE E — Apparecchiature Elettriche</div>
+            <p class="mt-1">Non contemplata come classe autonoma (riconducibile a A o B sotto tensione).</p>
+            <p class="mt-1.5 font-semibold">Estinguenti: <strong>CO₂</strong>, polveri dielettriche. Estintori idrici/schiuma di nuova generazione idonei <strong>fino a 1000 Volt a 1 metro di distanza</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formula del Rischio & 5 Requisiti Direttiva 89/106/CEE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">⚖️ Prevenzione Incendi e Formula del Rischio</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            Prevenzione (ridurre le occasioni di rischio) e Protezione (contenere le conseguenze) sono <strong>complementari</strong>.
+          </p>
+          <div class="rounded-xl bg-red-600 text-white p-3.5 text-center font-extrabold text-base sm:text-lg shadow-xs">
+            Rischio = Frequenza × Magnitudo
+          </div>
+          <ul class="text-xs sm:text-sm space-y-1">
+            <li>• <strong>Frequenza:</strong> probabilità che l'evento si verifichi in un dato intervallo di tempo.</li>
+            <li>• <strong>Magnitudo:</strong> entità delle possibili perdite e dei danni conseguenti.</li>
+          </ul>
+          <div class="pt-1 text-xs sm:text-sm">
+            <strong>5 Requisiti Essenziali dell'opera (Direttiva 89/106/CEE):</strong>
+            <ol class="list-decimal pl-5 mt-1 space-y-0.5 text-xs">
+              <li>Stabilità delle strutture portanti per il tempo utile al soccorso;</li>
+              <li>Limitata produzione di fuoco e fumi all'interno;</li>
+              <li>Limitata propagazione del fuoco alle opere vicine;</li>
+              <li>Possibilità per gli occupanti di lasciare l'opera indenni o essere soccorsi;</li>
+              <li>Possibilità per le squadre di soccorso di operare in sicurezza.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🛡️ Misure Preventive e Piano di Emergenza</h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div><strong>Misure tecniche:</strong> impianti elettrici a regola d'arte (CEI), messa a terra, parafulmini, dispositivi di sicurezza (termostati, allarmi), ventilazione, materiali incombustibili, pavimenti/attrezzi antiscintilla, segnaletica.</div>
+            <div><strong>Misure organizzative/gestionali:</strong> squadre antincendio aziendali, predisposizione del Piano di Emergenza.</div>
+            <div><strong>Misure precauzionali:</strong> analisi cause comuni, informazione/formazione, controlli e manutenzione ordinaria/straordinaria.</div>
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+            <strong class="text-red-700 dark:text-red-400">Obiettivi del Piano di Emergenza (in ordine di priorità):</strong>
+            <p>1) Salvaguardia ed evacuazione delle persone (obiettivo primario); 2) Messa in sicurezza impianti; 3) Confinamento incendio; 4) Protezione beni/attrezzature; 5) Tentare l'estinzione.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protezione Passiva vs Attiva -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">🏗️ Protezione Antincendio: Passiva (Statica) vs Attiva (Dinamica)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm mb-1.5">PROTEZIONE PASSIVA (Statica)</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Non richiede l'intervento di un operatore né l'azionamento di un impianto. Obiettivo: limitare gli effetti nello spazio e nel tempo.</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Barriere antincendio (isolamento, distanze di sicurezza interne/esterne, muri tagliafuoco);</li>
+              <li>Strutture con resistenza al fuoco commisurata al carico d'incendio;</li>
+              <li>Materiali classificati alla reazione al fuoco;</li>
+              <li>Sistemi di ventilazione naturale;</li>
+              <li>Sistema di vie d'uscita commisurate al massimo affollamento ipotizzabile.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-red-700 dark:text-red-400 text-sm mb-1.5">PROTEZIONE ATTIVA (Dinamica)</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Richiede l'intervento umano o l'azionamento automatico di un impianto. Obiettivo: rilevazione precoce, segnalazione e spegnimento.</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Estintori portatili e carrellati;</li>
+              <li>Rete idrica antincendio (idranti e naspi);</li>
+              <li>Impianti di rivelazione automatica d'incendio;</li>
+              <li>Impianti di spegnimento automatici (sprinkler, schiuma, gas, polvere);</li>
+              <li>Dispositivi di segnalazione e allarme;</li>
+              <li>Evacuatori di fumo e calore (EFC).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabella Resistenza al Fuoco e Vie d'Uscita -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">🧱 Resistenza al Fuoco, Compartimentazione (D.M. 03/08/2015 - EN 13501) e Vie d'Uscita</h3>
+        <p class="text-xs sm:text-sm">
+          La <strong>resistenza al fuoco</strong> è l'intervallo di tempo (in minuti) durante il quale un elemento costruttivo conserva i requisiti progettuali sotto esposizione al fuoco.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-200/80 dark:bg-slate-800">
+                <th class="p-2 rounded-tl-lg font-bold w-24">Simbolo</th>
+                <th class="p-2 font-bold w-48">Prestazione</th>
+                <th class="p-2 rounded-tr-lg font-bold">Descrizione</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+              <tr><td class="p-2 font-extrabold text-red-600 dark:text-red-400">R</td><td class="p-2 font-semibold">Capacità portante</td><td class="p-2">Capacità di portare i carichi presenti in condizioni di incendio normalizzato per un certo tempo.</td></tr>
+              <tr><td class="p-2 font-extrabold text-red-600 dark:text-red-400">E</td><td class="p-2 font-semibold">Tenuta</td><td class="p-2">Impedire il passaggio di fiamme, fumi e gas caldi.</td></tr>
+              <tr><td class="p-2 font-extrabold text-red-600 dark:text-red-400">I</td><td class="p-2 font-semibold">Isolamento</td><td class="p-2">Impedire il passaggio di calore (si specializza in I₁ o I₂; l'assenza di pedice sottintende I₂).</td></tr>
+              <tr><td class="p-2 font-extrabold">W</td><td class="p-2 font-semibold">Irraggiamento</td><td class="p-2">Limitare l'irraggiamento termico dalla superficie non esposta.</td></tr>
+              <tr><td class="p-2 font-extrabold">M</td><td class="p-2 font-semibold">Azione meccanica</td><td class="p-2">Resistere all'impatto da parte di altri elementi senza perdere i requisiti.</td></tr>
+              <tr><td class="p-2 font-extrabold">C</td><td class="p-2 font-semibold">Dispositivo automatico di chiusura</td><td class="p-2">Capacità di chiusura di un varco in condizioni normalizzate di incendio e sollecitazione meccanica.</td></tr>
+              <tr><td class="p-2 font-extrabold">S (Sₐ / S₂₀₀)</td><td class="p-2 font-semibold">Tenuta al fumo</td><td class="p-2"><strong>Sₐ:</strong> tenuta a temperatura ambiente; <strong>Sₘ (o S₂₀₀):</strong> tenuta sia a temperatura ambiente che a 200 °C.</td></tr>
+              <tr><td class="p-2 font-extrabold">P o PH</td><td class="p-2 font-semibold">Continuità di corrente / segnalazione</td><td class="p-2">Funzionamento di un cavo percorso da corrente durante l'incendio.</td></tr>
+              <tr><td class="p-2 font-extrabold">G</td><td class="p-2 font-semibold">Resistenza incendio fuliggine</td><td class="p-2">Capacità di un condotto fumario di resistere all'incendio di fuliggine mantenendo tenuta e isolamento.</td></tr>
+              <tr><td class="p-2 font-extrabold">K</td><td class="p-2 font-semibold">Capacità di protezione al fuoco</td><td class="p-2">Rivestimenti a parete/soffitto che proteggono i materiali sottostanti da carbonizzazione/accensione.</td></tr>
+              <tr><td class="p-2 font-extrabold">D / DH</td><td class="p-2 font-semibold">Stabilità barriere al fumo</td><td class="p-2"><strong>D:</strong> durata stabilità a temperatura costante; <strong>DH:</strong> lungo la curva standard tempo-temperatura.</td></tr>
+              <tr><td class="p-2 font-extrabold">F / B</td><td class="p-2 font-semibold">Funzionalità evacuatori fumo</td><td class="p-2"><strong>F:</strong> evacuatori motorizzati di fumo e calore; <strong>B:</strong> evacuatori naturali di fumo e calore.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 p-3 text-xs sm:text-sm">
+          <strong>Sistema di Vie d'Uscita:</strong> percorso senza ostacoli verso un luogo sicuro. Le <strong>porte delle uscite di sicurezza</strong> devono aprirsi <strong>nel senso dell'esodo a semplice spinta</strong> senza ostruire corridoi o pianerottoli (mai direttamente sulle rampe delle scale). Le <strong>porte scorrevoli automatiche</strong> sono ammesse solo se apribili a spinta verso l'esterno (dispositivo segnalato) e se restano aperte in assenza di elettricità.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 4: ATTREZZATURE, IMPIANTI, BUONA CONDOTTA ED EMERGENZE
+    ====================================================================== -->
+    <section id="sec-4" class="study-section searchable-area bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center text-base shrink-0">4</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Attrezzature, Impianti, Buona Condotta ed Emergenze</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Estintori, idranti/naspi, impianti automatici, 8 regole prevenzione, procedure operative, disabilità e segnaletica</p>
+        </div>
+      </div>
+
+      <!-- Estintori e Rete Idrica -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🧯 Estintori Portatili e Carrellati</h3>
+          <p class="text-xs sm:text-sm">
+            Mezzi di primo intervento (inefficaci su incendi avanzati). Si dividono in <strong>portatili</strong> (massa complessiva <strong>≤ 20 kg</strong>) e <strong>carrellati</strong> (massa <strong>&gt; 20 kg</strong>, carica fino a 150 kg).
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-200/80 dark:bg-slate-800">
+                  <th class="p-2 rounded-tl-lg font-bold">Portatile (DM 20/12/82)<br /><span class="font-normal text-xs">massa 1 - 20 kg (cariche kg)</span></th>
+                  <th class="p-2 font-bold">Tipo di Estinguente</th>
+                  <th class="p-2 rounded-tr-lg font-bold">Carrellato (DM 6/3/92)<br /><span class="font-normal text-xs">massa &gt; 20 kg (cariche kg)</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                <tr><td class="p-2">1, 2, 3, 4, 6, 9, 12</td><td class="p-2 font-bold">Polvere</td><td class="p-2">30, 60, 100, 150</td></tr>
+                <tr><td class="p-2">2, 5</td><td class="p-2 font-bold">CO₂</td><td class="p-2">18, 27, 54</td></tr>
+                <tr><td class="p-2">1, 2, 4, 6</td><td class="p-2 font-bold">Idrocarburi alogenati</td><td class="p-2">30, 50</td></tr>
+                <tr><td class="p-2">6, 9</td><td class="p-2 font-bold">Schiuma</td><td class="p-2">50, 100, 150</td></tr>
+                <tr><td class="p-2">6, 9</td><td class="p-2 font-bold">Acqua</td><td class="p-2">50, 100, 150</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🚰 Idranti, Naspi, Impianti Automatici ed EFC</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><strong>Idrante a muro:</strong> cassetta/portello, supporto tubazione, valvola manuale, tubazione flessibile con raccordi e lancia.</li>
+            <li><strong>Naspi:</strong> bobina mobile con tubazione semirigida e lancia; utilizzabile anche da personale non addestrato (prestazioni inferiori agli idranti).</li>
+            <li><strong>Idrante a colonna:</strong> valvola interrata manovrata da albero verticale con attacchi filettati <strong>UNI 45 e UNI 70</strong>.</li>
+            <li><strong>Impianti automatici:</strong> <em>Sprinkler</em> (ad umido, a secco, alternativi, a preallarme); <em>a diluvio</em> (erogazione immediata su tutta l'area a rischio grave); <em>a schiuma</em>; <em>a gas</em> (CO₂, Argon, Azoto in locali senza presenza di personale); <em>a polvere</em> (bicarbonato di sodio).</li>
+            <li><strong>Rivelazione/Allarme ed EFC:</strong> gli <strong>Evacuatori di Fumo e Calore (EFC)</strong> sfruttano la spinta verso l'alto dei gas caldi per mantenere libero da fumo lo strato basso, agevolare l'esodo/soccorsi, proteggere le strutture e ritardare/evitare il <em>flash-over</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8 Regole di Buona Condotta -->
+      <div class="card-box rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/60 p-4 space-y-3">
+        <h3 class="text-base font-bold text-emerald-900 dark:text-emerald-300">✅ Le 8 Regole di Buona Condotta per Prevenire le Cause d'Incendio</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>1° Ordine:</strong> tenere in ordine il luogo di lavoro e segregare i materiali infiammabili.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>2° Vie sgombre:</strong> mantenere sempre libere vie di fuga, uscite di emergenza e presidi antincendio.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>3° Segnaletica:</strong> rispettare la segnaletica senza danneggiarla né rimuoverla.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>4° Fumo:</strong> fumare solo nei luoghi consentiti e spegnere completamente mozziconi e fiammiferi nei posacenere.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>5° Versamenti:</strong> bloccare subito fuoriuscite di liquidi infiammabili e raccogliere i residui in contenitori specifici.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>6° Impianti elettrici:</strong> non sovraccaricare le prese (evitare ciabatte/prese multiple/cavi volanti) e spegnere a fine lavoro.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>7° Fiamme libere:</strong> adottare precauzioni e farsi assistere da un addetto munito di estintore.</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800"><strong>8° Segnalazioni:</strong> segnalare prontamente anomalie, malfunzionamenti e comportamenti pericolosi.</div>
+        </div>
+      </div>
+
+      <!-- Procedure operative in emergenza -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-box rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 p-4 space-y-2.5">
+          <h3 class="text-base font-bold text-red-800 dark:text-red-300">🔥 Principio d'Incendio e Uso dell'Estintore</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li>• Dare l'allarme al Responsabile Aziendale e al <strong>115 / 112</strong>; togliere corrente elettrica a monte se coinvolti impianti elettrici.</li>
+            <li>• <strong>Uso corretto dell'estintore:</strong> togliere lo spinotto di sicurezza; operare <strong>sopravento</strong>; dirigere il getto <strong>alla base delle fiamme</strong> partendo dal fronte del fuoco; tenere l'estintore <strong>in posizione verticale</strong>.</li>
+            <li>• Avere sempre una <strong>via di fuga sicura alle spalle</strong> e non voltare mai le spalle all'incendio.</li>
+            <li>• Durata erogazione estintore portatile: <strong>circa 14 - 18 secondi</strong>.</li>
+            <li>• <strong>DIVIETI ASSOLUTI:</strong> <strong>non usare acqua</strong> su apparecchiature elettriche in tensione, liquidi infiammabili o sostanze tossiche. <strong>Non dirigere mai il getto dell'estintore contro le persone</strong> avvolte dalle fiamme (usare coperte, indumenti non sintetici o acqua).</li>
+          </ul>
+        </div>
+
+        <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🏃 Evacuazione Incendio, Infortunio, Terremoto e Alluvione</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><strong>Incendio / Fumo:</strong> chiudere porte e finestre; usare le scale (<strong>mai ascensori/montacarichi</strong>); se c'è fumo <strong>camminare chini vicino al pavimento</strong> con un fazzoletto umido su naso e bocca; proteggere i capelli con <strong>indumenti di lana</strong> (mai sintetici). Se bloccati in un locale: chiudersi dentro, <strong>sigillare le fessure</strong> e segnalare la presenza.</li>
+            <li><strong>Infortunio (118 / 112):</strong> valutare la scena, <strong>non spostare l'infortunato</strong> salvo pericolo imminente; valutare coscienza, respiro e battito; allontanare i curiosi.</li>
+            <li><strong>Terremoto:</strong> <em>al chiuso</em> ripararsi sotto stipite porta, angolo muro portante o tavolo robusto; lontano da vetri/armadi; non precipitarsi sulle scale né usare ascensori; chiudere gas e luce; uscire all'aperto solo a scossa finita. <em>All'aperto</em> allontanarsi da edifici, pali alta tensione, ponti e cavalcavia; non usare l'auto.</li>
+            <li><strong>Alluvione:</strong> chiudere gas e contatore luce; sigillare fessure porte con sacchetti di terra/sabbia; salire ai <strong>piani alti</strong> senza ascensore; all'esterno non attraversare zone inondate né sostare su argini, ponti o sottopassi; non riaccendere impianti bagnati prima del controllo tecnico.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Evacuazione di persone diversamente abili -->
+      <div class="card-box rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 p-4 space-y-3">
+        <h3 class="text-base font-bold text-indigo-900 dark:text-indigo-300">♿ Evacuazione di Persone Diversamente Abili</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800">
+            <strong class="text-indigo-700 dark:text-indigo-400">Disabilità Motoria</strong>
+            <p class="mt-1">Scegliere percorsi senza ostacoli e coinvolgere attivamente la persona. <strong>Sulle scale con sedia a rotelle:</strong> porsi dietro, afferrare le impugnature, <strong>inclinare la sedia all'indietro di circa 45°</strong> fino a bilanciarla e scendere gradualmente sulle ruote posteriori guardando avanti. Se occorre sollevarla, privilegiare il <strong>sollevamento in braccio</strong>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800">
+            <strong class="text-indigo-700 dark:text-indigo-400">Disabilità Visiva</strong>
+            <p class="mt-1">Annunciare la propria presenza con voce comprensibile <strong>senza gridare</strong>; descrivere pericolo e azioni; lasciare che dica di cosa ha bisogno; farla aggrappare al <strong>braccio o alla spalla</strong> annunciando gli ostacoli (se più persone, farle tenere per mano). Non lasciarla sola al punto sicuro.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800">
+            <strong class="text-indigo-700 dark:text-indigo-400">Disabilità Uditiva</strong>
+            <p class="mt-1">Facilitare la <strong>lettura labiale</strong>: distanza ottimale, tenere fermo il viso, scandire le parole a velocità moderata, usare <strong>frasi corte</strong> mettendo in risalto la parola principale ed espressioni del viso coerenti (senza tono infantile).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800">
+            <strong class="text-indigo-700 dark:text-indigo-400">Disabilità Cognitiva</strong>
+            <p class="mt-1">La persona potrebbe non riconoscere il pericolo o rifiutare il soccorso. Mantenere la calma, agire con lucidità, parlare con <strong>voce rassicurante</strong> descrivendo le operazioni da effettuare, mai con tono di sufficienza.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segnaletica di Sicurezza -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">🪧 Segnaletica di Sicurezza (UNI EN ISO 7010:2012, CLP e ADR)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong>Cartelli UNI EN ISO 7010:</strong>
+            <ul class="mt-1 space-y-1">
+              <li>🔴 <strong>Divieto (cerchio rosso):</strong> vietato fumare, vietato fumare/fiamme libere, divieto pedoni, acqua non potabile.</li>
+              <li>🟡 <strong>Avvertimento (triangolo giallo):</strong> pericolo generico, esplosivo, laser, campo magnetico, radiazioni ionizzanti.</li>
+              <li>🔵 <strong>Obbligo (cerchio blu):</strong> leggere istruzioni, messa a terra, proteggere occhi/udito.</li>
+              <li>🟢 <strong>Evacuazione/Soccorso (verde):</strong> uscita emergenza, direzione, telefono emergenza, primo soccorso, doccia.</li>
+              <li>🟥 <strong>Antincendio (quadrato rosso):</strong> estintore, lancia, naspo, pulsante allarme, attrezzature, scala antincendio.</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong>Pittogrammi di Pericolo CLP (Reg. CE 1272/2008):</strong>
+            <p class="mt-1 leading-relaxed">Sostituiscono i vecchi simboli arancioni (Dir. 67/548/CEE obsoleta) con rombi bianchi bordati di rosso: esplosivo, infiammabile, comburente, gas sotto pressione (bombole), corrosivo, tossico, nocivo/irritante, pericolo grave per la salute, pericoloso per l'ambiente.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong>Etichette Trasporto Merci Pericolose (Accordo ADR):</strong>
+            <p class="mt-1 leading-relaxed">Segnalano le classi di rischio su strada: pericolo esplosione, gas compressi/infiammabili, liquidi infiammabili, solidi infiammabili, prodotti autoinfiammabili, prodotti che emanano gas infiammabili a contatto con l'acqua, comburenti/perossidi, tossici, infettivi, radioattivi, corrosivi, rischi diversi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 5: RIFERIMENTI NORMATIVI E CENNI SUGLI APVR
+    ====================================================================== -->
+    <section id="sec-5" class="study-section searchable-area bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center text-base shrink-0">5</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Riferimenti Normativi e Cenni sugli APVR</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">D.Lgs. 81/08, Decreti 1-2-3 Settembre 2021 (Controlli, GSA, Minicodice), DPR 151/2011, Codice 2015 e APVR</p>
+        </div>
+      </div>
+
+      <!-- D.Lgs. 81/08 -->
+      <div class="card-box rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">⚖️ D.Lgs. 81/2008 (Testo Unico Sicurezza sul Lavoro)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 20 — Obblighi dei lavoratori</strong>
+            <p class="mt-1">Prendersi cura della salute/sicurezza propria e altrui; osservare istruzioni; usare correttamente attrezzature e DPI; segnalare immediatamente deficienze e pericoli adoperandosi in urgenza; <strong>non rimuovere dispositivi di sicurezza</strong>; non compiere manovre non di competenza; partecipare alla formazione e ai controlli sanitari (previste sanzioni penali Art. 59).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 36 — Informazione ai lavoratori</strong>
+            <p class="mt-1">Il datore di lavoro informa ciascun lavoratore su: rischi aziendali; procedure di primo soccorso, lotta antincendio ed evacuazione; nominativi degli addetti antincendio/primo soccorso, RSPP, ASPP e Medico Competente.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 37 — Formazione dei lavoratori</strong>
+            <p class="mt-1">Formazione sufficiente e adeguata (anche rispetto alle conoscenze linguistiche). Comma 9: gli addetti antincendio, evacuazione, salvataggio e primo soccorso devono ricevere <strong>formazione specifica e aggiornamento periodico</strong>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 43 — Gestione delle emergenze</strong>
+            <p class="mt-1">Il datore organizza rapporti con i servizi pubblici, designa preventivamente la squadra d'emergenza e garantisce mezzi di estinzione idonei. <strong>Comma 3: i lavoratori non possono rifiutare la designazione se non per giustificato motivo</strong> (sanzione penale Art. 59).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 44 — Pericolo grave e immediato</strong>
+            <p class="mt-1">Il lavoratore che in caso di pericolo grave, immediato e inevitabile si allontana dal posto di lavoro <strong>non può subire alcun pregiudizio</strong> (così come chi interviene nell'impossibilità di contattare il superiore, salvo grave negligenza).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <strong class="text-purple-700 dark:text-purple-400">Art. 46 — Prevenzione incendi</strong>
+            <p class="mt-1">Funzione di preminente interesse pubblico e competenza statuale. Demanda ai decreti interministeriali (Interno e Lavoro) la definizione dei criteri di prevenzione, controllo, manutenzione, gestione emergenze e formazione addetti.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- I Tre Decreti del Settembre 2021 (in vigore 2022) -->
+      <div class="card-box rounded-xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/60 p-4 space-y-3">
+        <h3 class="text-base font-bold text-amber-900 dark:text-amber-300">📜 I Tre Decreti del Settembre 2021 (Sostitutivi del D.M. 10/03/1998)</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 space-y-1.5">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">1. D.M. 1 Settembre 2021 (Decreto Controlli)</div>
+            <p>• <strong>Allegato I (Manutenzione e Sorveglianza):</strong> obbligo del <strong>Registro dei controlli</strong>; manutenzione periodica affidata a <strong>tecnici manutentori qualificati</strong>; <strong>sorveglianza regolare</strong> dei presidi svolta dai lavoratori istruiti tramite <strong>check list</strong> e annotazione con data precisa (gg/mm/aa).</p>
+            <p>• <strong>Allegato II:</strong> requisiti, formazione e qualifica dei tecnici manutentori.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 space-y-1.5">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">2. D.M. 2 Settembre 2021 (Decreto GSA)</div>
+            <p>• Rischio valutato rispetto agli <strong>occupanti a qualsiasi titolo</strong> (non solo lavoratori). Se non obbligati al Piano di Emergenza, le misure vanno nel DVR.</p>
+            <p>• Corsi per livelli di rischio <strong>1, 2 e 3</strong>; teoria ammessa anche in <strong>FAD sincrona</strong>; <strong>aggiornamento obbligatorio ogni 5 anni</strong> per tutti i livelli; prove pratiche anche con manichette da 45/70 mm; informazione sugli <strong>APVR già dal Livello 2</strong>; attestato di idoneità tecnica VV.F. per attività specifiche; requisiti per i docenti (All. V).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 space-y-1.5">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">3. D.M. 3 Settembre 2021 (Minicodice)</div>
+            <p>• Progettazione per luoghi di lavoro a <strong>basso rischio d'incendio</strong> (non soggetti a CPI e privi di RTV) con tutti i requisiti: <strong>≤ 100 occupanti</strong>, superficie lorda <strong>≤ 1000 m²</strong>, quota piani tra <strong>-5 m e +24 m</strong>, assenza di quantità significative di combustibili/sostanze pericolose e lavorazioni pericolose.</p>
+            <p>• <strong>8 misure della strategia:</strong> compartimentazione, esodo, GSA, controllo incendio, rivelazione/allarme, controllo fumi/calore, operatività antincendio, sicurezza impianti.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DPR 151/2011 e Nuovo Codice D.M. 3/8/2015 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="card-box lg:col-span-8 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">🏢 DPR 151/2011 — Categorie A, B, C e Principio di Proporzionalità</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300">CATEGORIA A (Basso rischio)</div>
+              <p class="mt-1 text-xs">Dotate di regola tecnica, limitata complessità. <strong>NO valutazione progetto</strong>; invio <strong>SCIA</strong>; controlli VV.F. a campione.</p>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300"><em>Esempi:</em> alberghi 25-50 posti letto; aziende/uffici 300-500 persone; autorimesse 300-1.000 m²; edifici civili h 24-32 m; centrali termiche 116-350 kW.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+              <div class="font-extrabold text-amber-800 dark:text-amber-300">CATEGORIA B (Medio rischio)</div>
+              <p class="mt-1 text-xs">Maggiore complessità o prive di regola tecnica. <strong>Valutazione progetto entro 60 gg</strong>; invio <strong>SCIA</strong>; controlli a campione.</p>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300"><em>Esempi:</em> piccole strutture sanitarie 25-50 posti letto; teatri/studi max 25 persone; alberghi/sanità 50-100 posti letto; negozi 600-1.500 m²; uffici 500-800 persone; autorimesse 1.000-3.000 m²; edifici h 32-54 m.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/80 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+              <div class="font-extrabold text-red-800 dark:text-red-300">CATEGORIA C (Alto rischio)</div>
+              <p class="mt-1 text-xs">Elevata complessità. <strong>Valutazione progetto entro 60 gg</strong>; invio <strong>SCIA</strong>; <strong>visita obbligatoria VV.F. per rilascio CPI</strong>.</p>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300"><em>Esempi:</em> centrali termoelettriche; teatri/studi &gt; 100 persone; sanità/alberghi &gt; 100 posti letto; uffici &gt; 800 persone; edifici h &gt; 54 m; stazioni ferroviarie e metropolitane.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box lg:col-span-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">📘 Nuovo Codice (D.M. 03/08/2015) &amp; APVR</h3>
+          <div class="text-xs sm:text-sm space-y-2">
+            <p><strong>Nuovo Codice Prevenzione Incendi:</strong> supera il vecchio sistema rigido prescrittivo introducendo un <strong>approccio prestazionale</strong> flessibile, organico e allineato agli standard internazionali per le attività dell'Allegato I del DPR 151/11.</p>
+            <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 space-y-1">
+              <strong class="text-sky-900 dark:text-sky-300">Cenni sugli APVR (DPI di III Categoria):</strong>
+              <p>• <strong>Autorespiratori (autonomi e non autonomi):</strong> totalmente indipendenti dall'aria esterna. A <em>ciclo aperto</em> (bombole ad aria compressa) o a <em>ciclo chiuso</em> (bombole ad ossigeno).</p>
+              <p>• <strong>Maschere a filtro:</strong> totalmente dipendenti dall'aria esterna; richiedono di conoscere l'inquinante, il grado di protezione del filtro e che la quantità di <strong>ossigeno nell'aria sia minimo del 17%</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 6: QUIZ INTERATTIVO DI AUTOVALUTAZIONE (20 DOMANDE)
+    ====================================================================== -->
+    <section id="sec-6" class="study-section bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-extrabold flex items-center justify-center text-base shrink-0">6</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Quiz di Autovalutazione (20 Domande)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Verifica la tua preparazione sui contenuti del manuale con feedback immediato</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="quiz-score-badge" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+            Punteggio: <span id="score-val" class="text-red-600 dark:text-red-400">0</span> / 20
+          </div>
+          <button id="reset-quiz-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white transition">
+            🔄 Ricomincia Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Riepilogo Finale Quiz -->
+      <div id="quiz-summary" class="hidden rounded-xl p-4 border text-sm"></div>
+
+      <!-- Contenitore Domande -->
+      <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
+    Sintesi didattica basata su <em>Manuale Antincendio ed Evacuazione</em> — Kiker Edizioni (Aggiornamento 2024 / Ristampa 2025). Ottimizzato per consultazione su PC, tablet e smartphone.
+  </footer>
+
+  <!-- JAVASCRIPT AUTOCONTENUTO -->
+  <script>
+    (function () {
+      /* =====================================================================
+         1. GESTIONE TEMA CHIARO / SCURO (localStorage)
+      ===================================================================== */
+      const htmlEl = document.documentElement;
+      const themeBtns = [
+        document.getElementById('theme-toggle-desktop'),
+        document.getElementById('theme-toggle-mobile'),
+      ];
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+        document.querySelectorAll('.theme-icon').forEach((el) => {
+          el.textContent = theme === 'dark' ? '☀️' : '🌙';
+        });
+        document.querySelectorAll('.theme-label').forEach((el) => {
+          el.textContent = theme === 'dark' ? 'Chiaro' : 'Scuro';
+        });
+      }
+
+      const savedTheme = localStorage.getItem('antincendio_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      themeBtns.forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const isDark = htmlEl.classList.contains('dark');
+          const next = isDark ? 'light' : 'dark';
+          localStorage.setItem('antincendio_theme', next);
+          applyTheme(next);
+        });
+      });
+
+      /* =====================================================================
+         2. FILTRI RAPIDI MACRO-AREE
+      ===================================================================== */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('.study-section');
+      let currentFilter = 'all';
+
+      function setFilter(filterId) {
+        currentFilter = filterId;
+        filterBtns.forEach((b) => {
+          const isTarget = b.dataset.filter === filterId;
+          if (isTarget) {
+            b.className = 'filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-red-600 text-white shadow-sm transition';
+          } else if (b.dataset.filter === 'sec-6') {
+            b.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition';
+          } else {
+            b.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+          }
+        });
+
+        sections.forEach((sec) => {
+          if (filterId === 'all' || sec.id === filterId) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setFilter(btn.dataset.filter);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* =====================================================================
+         3. RICERCA ISTANTANEA CON EVIDENZIAZIONE (HIGHLIGHT)
+      ===================================================================== */
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const searchStatus = document.getElementById('search-status');
+      const searchableAreas = document.querySelectorAll('.searchable-area');
+
+      // Salva l'HTML originale delle sezioni per ripristino pulito
+      const originalHTMLMap = new Map();
+      searchableAreas.forEach((area) => {
+        originalHTMLMap.set(area, area.innerHTML);
+      });
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function highlightTextNodes(rootElement, regex) {
+        let count = 0;
+        const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parentTag = node.parentNode ? node.parentNode.nodeName : '';
+            if (['SCRIPT', 'STYLE', 'MARK', 'INPUT', 'TEXTAREA'].includes(parentTag)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          },
+        });
+
+        const nodesToReplace = [];
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+          nodesToReplace.push(currentNode);
+        }
+
+        nodesToReplace.forEach((textNode) => {
+          const text = textNode.nodeValue;
+          regex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-hl';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            lastIdx = match.index + match[0].length;
+            count++;
+          }
+
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+
+        return count;
+      }
+
+      function performSearch() {
+        const query = searchInput.value.trim();
+
+        // Ripristina contenuto originale
+        searchableAreas.forEach((area) => {
+          area.innerHTML = originalHTMLMap.get(area);
+        });
+
+        if (query.length < 2) {
+          clearSearchBtn.classList.add('hidden');
+          searchStatus.classList.add('hidden');
+          setFilter(currentFilter);
+          return;
+        }
+
+        clearSearchBtn.classList.remove('hidden');
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        let totalMatches = 0;
+        let firstMatchEl = null;
+
+        searchableAreas.forEach((area) => {
+          const matchesInArea = highlightTextNodes(area, regex);
+          totalMatches += matchesInArea;
+          if (matchesInArea > 0) {
+            area.classList.remove('hidden');
+            if (!firstMatchEl) {
+              firstMatchEl = area.querySelector('mark.search-hl');
+            }
+          } else {
+            area.classList.add('hidden');
+          }
+        });
+
+        // Nascondi il quiz durante una ricerca testuale sul manuale
+        const quizSec = document.getElementById('sec-6');
+        if (quizSec) quizSec.classList.add('hidden');
+
+        searchStatus.classList.remove('hidden');
+        if (totalMatches > 0) {
+          searchStatus.textContent = `Trovate ${totalMatches} corrispondenze per "${query}".`;
+          if (firstMatchEl) {
+            firstMatchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else {
+          searchStatus.textContent = `Nessun risultato trovato per "${query}".`;
+        }
+      }
+
+      let searchTimer;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(performSearch, 180);
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch();
+        searchInput.focus();
+      });
+
+      /* =====================================================================
+         4. QUIZ DI AUTOVALUTAZIONE (20 DOMANDE DAL MANUALE)
+      ===================================================================== */
+      const quizData = [
+        {
+          q: "1. Qual è la percentuale minima di ossigeno nell'aria generalmente necessaria affinché avvenga la combustione?",
+          options: ["Almeno il 10%", "Almeno il 15%", "Almeno il 21%"],
+          answer: 1,
+          explanation: "La combustione richiede generalmente almeno il 15% di ossigeno nell'aria (fanno eccezione nitrati, clorati e perclorati che liberano ossigeno autonomamente)."
+        },
+        {
+          q: "2. Cosa accade in una miscela aria-vapore al di sotto del Limite Inferiore di Infiammabilità (LII)?",
+          options: ["La combustione non si sviluppa perché la miscela è troppo povera di combustibile", "La combustione esplode immediatamente", "La combustione non si sviluppa perché la miscela è troppo ricca"],
+          answer: 0,
+          explanation: "Sotto il LII la miscela è troppo povera di combustibile; sopra il Limite Superiore (LSI) è invece troppo ricca."
+        },
+        {
+          q: "3. Qual è la temperatura di infiammabilità della benzina riportata nel manuale?",
+          options: ["65 °C", "-21 °C", "245 °C"],
+          answer: 1,
+          explanation: "La benzina ha una temperatura di infiammabilità di -21 °C (quindi emette vapori infiammabili anche a temperatura ambiente) e una temperatura di autoaccensione di 245 °C."
+        },
+        {
+          q: "4. Perché l'ossido di carbonio (CO) è estremamente pericoloso negli ambienti chiusi?",
+          options: ["Al 10% provoca ustioni di III grado", "All'1% provoca svenimento e morte formando carbossiemoglobina nel sangue", "Rende il fumo bianco sotto i 100 °C"],
+          answer: 1,
+          explanation: "Una concentrazione dell'1% di CO in ambienti chiusi causa svenimento e morte in pochi minuti perché forma carbossiemoglobina, impedendo il trasporto di ossigeno."
+        },
+        {
+          q: "5. Quale gas altamente tossico si sviluppa negli incendi che coinvolgono materie plastiche contenenti cloro?",
+          options: ["Fosgene", "Azoto", "Argon"],
+          answer: 0,
+          explanation: "Il fosgene è un gas altamente tossico presente in tutti gli incendi in cui bruciano materiali contenenti cloro (es. alcune materie plastiche)."
+        },
+        {
+          q: "6. Nella curva temperatura-tempo dell'incendio, cos'è il 'flash-over'?",
+          options: ["La fase iniziale a bassa temperatura", "Il passaggio all'incendio generalizzato con brusco aumento termico", "La fase finale di raffreddamento"],
+          answer: 1,
+          explanation: "Il flash-over segna il passaggio alla 3ª fase (incendio generalizzato), in cui tutti i combustibili presenti nell'ambiente prendono fuoco contemporaneamente."
+        },
+        {
+          q: "7. Qual è la temperatura massima dell'aria respirabile dall'uomo per breve tempo?",
+          options: ["Circa 60 °C", "Circa 150 °C", "Circa 230 °C"],
+          answer: 0,
+          explanation: "Circa 60 °C è la massima temperatura dell'aria respirabile per breve tempo; circa 150 °C è la massima sopportabile sulla pelle solo se l'aria è secca."
+        },
+        {
+          q: "8. Perché le ustioni di III grado possono non risultare dolorose nell'immediato?",
+          options: ["Perché interessano solo l'epidermide", "Perché arrivano a compromettere le terminazioni nervose", "Perché provocano solo piccole bolle"],
+          answer: 1,
+          explanation: "Le ustioni di III grado sono profonde, richiedono urgente ospedalizzazione e possono non essere dolorose perché distruggono le terminazioni nervose."
+        },
+        {
+          q: "9. Qual è l'azione estinguente principale della schiuma nei fuochi di Classe B (liquidi infiammabili)?",
+          options: ["Catalisi negativa", "Soffocamento (separazione tra combustibile e comburente) e raffreddamento", "Sottrazione meccanica del combustibile"],
+          answer: 1,
+          explanation: "La schiuma isola il combustibile liquido dal comburente (soffocamento) combinando anche un effetto raffreddante."
+        },
+        {
+          q: "10. Cosa bisogna fare prioritariamente in caso di incendio di Classe C (gas infiammabili)?",
+          options: ["Spegnere subito la fiamma con acqua a getto pieno", "Bloccare il flusso chiudendo la valvola di intercettazione prima di spegnere la fiamma", "Usare schiuma ad alta espansione"],
+          answer: 1,
+          explanation: "Estinguere un incendio di gas prima di intercettare la perdita crea un grave rischio di esplosione per accumulo di gas incombusto."
+        },
+        {
+          q: "11. Quali estinguenti sono considerati PERICOLOSI sui fuochi di Classe F (oli e grassi da cucina)?",
+          options: ["Estintori a polvere e estintori a CO₂", "Estintori specifici PROKF", "Schiume specifiche conformi alla UNI EN 3-7"],
+          answer: 0,
+          explanation: "Contro i fuochi di Classe F (oli vegetali/animali in cottura) l'uso di estintori a polvere e a CO₂ è pericoloso; si usano estintori specifici (es. PROKF)."
+        },
+        {
+          q: "12. Fino a quale tensione e a quale distanza sono idonei gli estintori idrici/schiuma di nuova generazione su apparecchiature elettriche?",
+          options: ["Fino a 1000 Volt a 1 metro di distanza", "Fino a 380 Volt a 5 metri di distanza", "Fino a 10.000 Volt a 50 cm di distanza"],
+          answer: 0,
+          explanation: "Gli estintori idrici/schiuma di nuova generazione hanno l'idoneità all'uso su apparecchiature elettriche in tensione fino a 1000 Volt ad 1 metro di distanza."
+        },
+        {
+          q: "13. Nella resistenza al fuoco (D.M. 03/08/2015), cosa indicano le sigle R, E, I?",
+          options: ["Raffreddamento, Estinzione, Isolamento", "Capacità portante (R), Tenuta (E), Isolamento termico (I)", "Resistenza chimica, Evacuazione, Irraggiamento"],
+          answer: 1,
+          explanation: "R = Capacità portante; E = Tenuta al passaggio di fumi e gas caldi; I = Isolamento termico."
+        },
+        {
+          q: "14. Qual è la massa complessiva massima di un estintore portatile?",
+          options: ["Inferiore o uguale a 12 kg", "Inferiore o uguale a 20 kg", "Superiore a 20 kg"],
+          answer: 1,
+          explanation: "Gli estintori portatili hanno massa complessiva ≤ 20 kg; oltre i 20 kg (fino a 150 kg di carica) sono estintori carrellati."
+        },
+        {
+          q: "15. Qual è la durata media di erogazione di un estintore portatile?",
+          options: ["Circa 14 - 18 secondi", "Circa 45 - 60 secondi", "Oltre 2 minuti"],
+          answer: 0,
+          explanation: "Un estintore portatile ha un'autonomia di erogazione di circa 14-18 secondi ed è efficace solo sui principi di incendio."
+        },
+        {
+          q: "16. Come si deve evacuare lungo una scala una persona su sedia a rotelle?",
+          options: ["Inclinando la sedia in avanti di 45°", "Porsi dietro, inclinare la sedia all'indietro di circa 45° fino a bilanciarla e scendere sulle ruote posteriori guardando avanti", "Usando l'ascensore di servizio"],
+          answer: 1,
+          explanation: "Bisogna porsi dietro la sedia a rotelle, afferrare le impugnature, inclinarla all'indietro di circa 45° fino a bilanciarla e scendere gradualmente guardando in avanti."
+        },
+        {
+          q: "17. Ai sensi dell'Art. 43 comma 3 del D.Lgs. 81/08, un lavoratore designato come addetto antincendio può rifiutare l'incarico?",
+          options: ["Sì, sempre a sua discrezione", "No, se non per giustificato motivo", "Solo se l'azienda ha meno di 15 dipendenti"],
+          answer: 1,
+          explanation: "I lavoratori non possono rifiutare la designazione nella squadra d'emergenza se non per giustificato motivo (sanzione penale ex Art. 59)."
+        },
+        {
+          q: "18. Ogni quanti anni è obbligatorio l'aggiornamento per gli addetti antincendio (Livelli 1, 2 e 3) secondo il D.M. 2 Settembre 2021?",
+          options: ["Ogni 3 anni", "Ogni 5 anni", "Ogni 10 anni"],
+          answer: 1,
+          explanation: "Il Decreto GSA (D.M. 2 settembre 2021) ha introdotto l'aggiornamento obbligatorio ogni 5 anni per tutti e tre i livelli di rischio."
+        },
+        {
+          q: "19. Quali sono i limiti dimensionali e di affollamento per rientrare nel 'Minicodice' (D.M. 3 Settembre 2021 - basso rischio)?",
+          options: ["≤ 100 occupanti, ≤ 1000 m² di superficie lorda e quota piani tra -5 m e +24 m", "≤ 300 occupanti e ≤ 3000 m²", "≤ 50 occupanti e un solo piano fuori terra"],
+          answer: 0,
+          explanation: "Il Minicodice si applica ai luoghi non soggetti a CPI con ≤ 100 occupanti, superficie lorda ≤ 1000 m² e piani compresi tra -5 m e +24 m."
+        },
+        {
+          q: "20. Qual è la percentuale minima di ossigeno nell'aria richiesta per poter utilizzare una maschera a filtro (APVR)?",
+          options: ["Minimo 15%", "Minimo 17%", "Minimo 20,93%"],
+          answer: 1,
+          explanation: "Le maschere a filtro sono dipendenti dall'aria esterna e richiedono che la concentrazione di ossigeno sia almeno del 17% (sotto tale soglia servono autorespiratori)."
+        }
+      ];
+
+      const quizContainer = document.getElementById('quiz-container');
+      const scoreValEl = document.getElementById('score-val');
+      const quizSummaryEl = document.getElementById('quiz-summary');
+      const resetQuizBtn = document.getElementById('reset-quiz-btn');
+
+      let userAnswers = new Array(quizData.length).fill(null);
+
+      function updateQuizScore() {
+        const correctCount = userAnswers.reduce((acc, val, idx) => {
+          return acc + (val === quizData[idx].answer ? 1 : 0);
+        }, 0);
+        const answeredCount = userAnswers.filter((v) => v !== null).length;
+
+        scoreValEl.textContent = correctCount;
+
+        if (answeredCount === quizData.length) {
+          quizSummaryEl.classList.remove('hidden');
+          const pct = Math.round((correctCount / quizData.length) * 100);
+          if (pct >= 80) {
+            quizSummaryEl.className = 'rounded-xl p-4 border text-sm bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+            quizSummaryEl.innerHTML = `<strong>🎉 Ottimo risultato!</strong> Hai risposto correttamente a <strong>${correctCount} su ${quizData.length}</strong> domande (${pct}%). La tua preparazione sul manuale è eccellente.`;
+          } else if (pct >= 60) {
+            quizSummaryEl.className = 'rounded-xl p-4 border text-sm bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200';
+            quizSummaryEl.innerHTML = `<strong>👍 Buon risultato!</strong> Hai totalizzato <strong>${correctCount} su ${quizData.length}</strong> (${pct}%). Ripassa le schede evidenziate in rosso per consolidare i dettagli tecnici.`;
+          } else {
+            quizSummaryEl.className = 'rounded-xl p-4 border text-sm bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-900 dark:text-red-200';
+            quizSummaryEl.innerHTML = `<strong>📖 Da ripassare:</strong> hai totalizzato <strong>${correctCount} su ${quizData.length}</strong> (${pct}%). Rileggi le sezioni del manuale e riprova il test!`;
+          }
+        } else {
+          quizSummaryEl.classList.add('hidden');
+        }
+      }
+
+      function renderQuiz() {
+        quizContainer.innerHTML = '';
+        quizData.forEach((item, qIndex) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 flex flex-col justify-between space-y-3';
+
+          const qTitle = document.createElement('p');
+          qTitle.className = 'text-sm font-bold text-slate-900 dark:text-white leading-snug';
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optsList = document.createElement('div');
+          optsList.className = 'space-y-2';
+
+          const feedbackBox = document.createElement('div');
+          feedbackBox.className = 'hidden rounded-lg p-2.5 text-xs leading-relaxed';
+
+          item.options.forEach((optText, optIndex) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-red-400 dark:hover:border-red-500 transition flex items-start gap-2';
+            btn.innerHTML = `<span class="font-bold text-slate-400">${String.fromCharCode(65 + optIndex)}.</span><span>${optText}</span>`;
+
+            btn.addEventListener('click', () => {
+              if (userAnswers[qIndex] !== null) return; // Già risposta
+              userAnswers[qIndex] = optIndex;
+
+              const allBtns = optsList.querySelectorAll('button');
+              allBtns.forEach((b, bIdx) => {
+                b.disabled = true;
+                b.classList.remove('hover:border-red-400', 'dark:hover:border-red-500');
+                if (bIdx === item.answer) {
+                  b.className = 'w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold flex items-start gap-2';
+                } else if (bIdx === optIndex && optIndex !== item.answer) {
+                  b.className = 'w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm border-2 border-red-500 bg-red-50 dark:bg-red-950/50 text-red-900 dark:text-red-200 flex items-start gap-2';
+                } else {
+                  b.className = 'w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 text-slate-400 flex items-start gap-2';
+                }
+              });
+
+              feedbackBox.classList.remove('hidden');
+              if (optIndex === item.answer) {
+                feedbackBox.className = 'rounded-lg p-2.5 text-xs leading-relaxed bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800';
+                feedbackBox.innerHTML = `<strong>✅ Corretto!</strong> ${item.explanation}`;
+              } else {
+                feedbackBox.className = 'rounded-lg p-2.5 text-xs leading-relaxed bg-red-100/80 dark:bg-red-950/60 text-red-900 dark:text-red-200 border border-red-300 dark:border-red-800';
+                feedbackBox.innerHTML = `<strong>❌ Risposta errata.</strong> ${item.explanation}`;
+              }
+
+              updateQuizScore();
+            });
+
+            optsList.appendChild(btn);
+          });
+
+          card.appendChild(optsList);
+          card.appendChild(feedbackBox);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      resetQuizBtn.addEventListener('click', () => {
+        userAnswers = new Array(quizData.length).fill(null);
+        updateQuizScore();
+        renderQuiz();
+      });
+
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
