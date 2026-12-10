@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corso Antincendio Livello 3 (3-FOR) - Modulo 1</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --primary-light: #fef2f2;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-light: #eff6ff;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* Barra di navigazione superiore fissa */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-width: 240px;
+    }
+
+    .btn-nav {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-nav:hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-nav.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Container principale */
+    .container {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Strumenti rapidi (Ricerca + Indice) */
+    .tools-bar {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .toc-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid #fecaca;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .toc-links a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Card dei paragrafi */
+    section.module-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      scroll-margin-top: 85px;
+    }
+
+    section.module-card.hidden-by-search {
+      display: none;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    ul, ol {
+      margin: 0.5rem 0 1rem 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Box evidenziati */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .callout.warning {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .callout.info {
+      border-left-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .callout.success {
+      border-left-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Griglie a 2 o 3 colonne */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: #f8fafc;
+    }
+
+    .mini-box strong.box-head {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    /* Tabelle */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+
+    /* Badge classi e colori */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #fff;
+    }
+    .b-red { background: #dc2626; }
+    .b-amber { background: #d97706; }
+    .b-blue { background: #2563eb; }
+    .b-green { background: #16a34a; }
+    .b-dark { background: #334155; }
+
+    /* Schema visivo Triangolo del fuoco */
+    .triangle-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      padding: 0 1rem;
+    }
+
+    @media print {
+      .topbar, .tools-bar {
+        display: none;
+      }
+      section.module-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DI NAVIGAZIONE E SELEZIONE CORSI / MODULI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">VVF • 3-FOR</span>
+        <h1>Corso Antincendio Livello 3 — Modulo 1</h1>
+      </div>
+
+      <nav class="nav-controls" aria-label="Selezione moduli del corso">
+        <a href="#" class="btn-nav disabled" title="Sei al primo modulo">← Prec</a>
+
+        <select id="courseSelector" class="course-select" aria-label="Seleziona il modulo del corso" onchange="cambiaModulo(this.value)">
+          <option value="modulo1.html" selected>1. L'incendio e la prevenzione (Attuale)</option>
+          <option value="modulo2.html">2. Strategia antincendio — Parte I </option>
+          <option value="modulo3.html">3. Strategia antincendio — Parte II </option>
+          <option value="modulo4.html">4. Esercitazioni pratiche </option>
+        </select>
+
+        <a href="modulo2.html" class="btn-nav" title="Vai al Modulo 2">Succ →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BARRA RICERCA E INDICE RAPIDO -->
+    <div class="tools-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Filtra argomenti (es. flash-over, CO, schiuma, D.M. 1/9/2021, Rvita...)" onkeyup="filtraSezioni()">
+      </div>
+      <div class="toc-links">
+        <a href="#normativa">Normativa</a>
+        <a href="#sec1-1">1.1 Combustione</a>
+        <a href="#sec1-1-2">1.1.2 Parametri</a>
+        <a href="#sec1-1-5">1.1.5 Calore/Inneschi</a>
+        <a href="#sec1-2">1.2 Cause</a>
+        <a href="#sec1-3">1.3 Estinguenti</a>
+        <a href="#sec1-4">1.4 Rischi & Dinamica</a>
+        <a href="#sec1-5">1.5-1.6 Misure</a>
+        <a href="#sec1-7">1.7-1.8 Controlli/Segnali</a>
+        <a href="#sec1-9">1.9 Manutenzioni</a>
+      </div>
+    </div>
+
+    <!-- RIFERIMENTI NORMATIVI -->
+    <section id="normativa" class="module-card">
+      <h2>Riferimenti Normativi Fondamentali</h2>
+      <p>Supporti didattici del <strong>Corpo Nazionale dei Vigili del Fuoco</strong> per corsi addetti antincendio di tipo <strong>3-FOR</strong>:</p>
+      <ul>
+        <li><strong>D.Lgs. 9 aprile 2008, n. 81:</strong> Testo Unico sulla Salute e Sicurezza sul Lavoro (art. 46 prevenzione incendi; art. 163 segnaletica).</li>
+        <li><strong>D.M. 3 agosto 2015:</strong> <em>Codice di prevenzione incendi</em> (norme tecniche di prevenzione incendi).</li>
+        <li><strong>D.M. 1 settembre 2021 (Decreto Controlli):</strong> Criteri per il controllo e la manutenzione dei presidi antincendio e qualificazione dei tecnici manutentori.</li>
+        <li><strong>D.M. 2 settembre 2021 (Decreto GSA):</strong> Gestione dei luoghi di lavoro in esercizio ed in emergenza e formazione degli addetti antincendio.</li>
+        <li><strong>D.M. 3 settembre 2021 (Decreto Minicodice):</strong> Criteri generali di progettazione, realizzazione ed esercizio per luoghi di lavoro a basso rischio.</li>
+      </ul>
+    </section>
+
+    <!-- 1.1 PRINCIPI SULLA COMBUSTIONE -->
+    <section id="sec1-1" class="module-card">
+      <h2>1.1 Principi sulla combustione e Classificazione Incendi</h2>
+      
+      <div class="grid-2">
+        <div>
+          <h3>Combustione vs Incendio</h3>
+          <ul>
+            <li><strong>Combustione:</strong> Reazione chimica di ossidazione di un combustibile con un comburente (solitamente l'ossigeno dell'aria; eccezioni: esplosivi e celluloide che contengono ossigeno nella molecola), <strong>controllata nello spazio e nel tempo</strong> (es. fornello a gas), con sviluppo di calore, fiamma, gas, fumo e luce. Può avvenire anche senza fiamma superficiale (es. braci).</li>
+            <li><strong>Incendio:</strong> Reazione di combustione <strong>incontrollata</strong> nello spazio e nel tempo con effetti indesiderati e pericolo per persone e beni.</li>
+          </ul>
+
+          <h3>Sistemi di Estinzione (Spegnimento)</h3>
+          <ol>
+            <li><strong>Esaurimento del combustibile:</strong> Allontanamento o separazione della sostanza combustibile dal focolaio.</li>
+            <li><strong>Soffocamento:</strong> Separazione del comburente o riduzione della concentrazione di ossigeno in aria.</li>
+            <li><strong>Raffreddamento:</strong> Sottrazione di calore fino a scendere sotto la temperatura necessaria al mantenimento della combustione.</li>
+            <li><strong>Inibizione chimica (anticatalisi):</strong> Uso di agenti chimici che bloccano la reazione a catena di ossidazione (non riconducibile ai 3 lati del triangolo).</li>
+          </ol>
+        </div>
+
+        <div class="triangle-diagram">
+          <svg width="240" height="205" viewBox="0 0 240 205" aria-label="Triangolo del fuoco">
+            <polygon points="120,18 22,185 218,185" fill="#fef2f2" stroke="#dc2626" stroke-width="6" stroke-linejoin="round"/>
+            <text x="120" y="95" text-anchor="middle" font-weight="bold" font-size="14" fill="#991b1b">TRIANGOLO</text>
+            <text x="120" y="113" text-anchor="middle" font-weight="bold" font-size="14" fill="#991b1b">DEL FUOCO</text>
+            <text x="120" y="133" text-anchor="middle" font-size="11" fill="#475569">Togliendo 1 lato,</text>
+            <text x="120" y="147" text-anchor="middle" font-size="11" fill="#475569">l'incendio si spegne</text>
+            <text x="58" y="98" text-anchor="middle" font-weight="bold" font-size="12" fill="#b91c1c" transform="rotate(-60 58,98)">COMBUSTIBILE</text>
+            <text x="182" y="98" text-anchor="middle" font-weight="bold" font-size="12" fill="#b91c1c" transform="rotate(60 182,98)">ENERGIA ATTIVAZIONE</text>
+            <text x="120" y="201" text-anchor="middle" font-weight="bold" font-size="12" fill="#b91c1c">COMBURENTE (O₂)</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3>1.1.1 Classificazione degli incendi (stato fisico del combustibile)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Classe</th>
+              <th>Tipologia di combustibile</th>
+              <th>Meccanismo di innesco / Caratteristiche</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-green">Classe A</span></td>
+              <td><strong>Materiali solidi</strong> (legno, carta, tessuti, gomma)</td>
+              <td>Avviene per <strong>pirolisi</strong> (decomposizione termochimica con rottura dei legami molecolari). Forma braci.</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-red">Classe B</span></td>
+              <td><strong>Liquidi infiammabili</strong> (benzina, gasolio, alcoli, solventi)</td>
+              <td>Avviene per <strong>evaporazione</strong>: a bruciare sono i vapori emessi sopra il pelo libero del liquido.</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">Classe C</span></td>
+              <td><strong>Gas infiammabili</strong> (metano, GPL, idrogeno, acetilene)</td>
+              <td>Già in fase gassosa (legami deboli): richiedono pochissima energia per l'attivazione.</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-dark">Classe D</span></td>
+              <td><strong>Metalli combustibili</strong> (sodio, potassio, magnesio, alluminio in polvere)</td>
+              <td>Reazioni ad altissima temperatura; richiedono polveri speciali (mai usare acqua!).</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">Classe F</span></td>
+              <td><strong>Mezzi di cottura</strong> (oli e grassi vegetali/animali)</td>
+              <td>In cucina/friggitrici; elevate temperature di autoaccensione e rischio riaccensione.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-title">Nota d'esame — Che fine ha fatto la Classe E?</span>
+        La vecchia <strong>Classe E</strong> (impianti/apparecchiature elettriche sotto tensione) <strong>non esiste più</strong> perché i materiali che li compongono appartengono alle classi A o B. Tuttavia resta fondamentale ricordare il rischio aggiuntivo di <strong>elettrocuzione</strong> per l'operatore.
+      </div>
+    </section>
+
+    <!-- 1.1.2 - 1.1.4 PARAMETRI FISICI E STATI DELLA MATERIA -->
+    <section id="sec1-1-2" class="module-card">
+      <h2>1.1.2 – 1.1.4 Parametri Fisici, Inerzia Termica e Stati della Materia</h2>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">Limiti di Infiammabilità (% in volume in aria)</strong>
+          <p>Validi <strong>solo per gas e vapori di liquidi</strong>:</p>
+          <ul>
+            <li><strong>Limite Inferiore (LII):</strong> Concentrazione minima sotto la quale la miscela è troppo povera di combustibile e non brucia.</li>
+            <li><strong>Limite Superiore (LSI):</strong> Concentrazione massima sopra la quale la miscela è troppo ricca (poco O₂) e la fiamma si spegne.</li>
+            <li><strong>Campo di infiammabilità:</strong> Differenza tra LSI e LII. Più è ampio, maggiore è la pericolosità. Aumenta al crescere di pressione e temperatura.</li>
+            <li><strong>Limiti di esplodibilità:</strong> Concetto analogo ma riferito a combustioni rapidissime con <strong>onde d'urto e sovrappressione</strong> (campo interno a quello di infiammabilità).</li>
+          </ul>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">Temperatura di Infiammabilità vs Autoaccensione</strong>
+          <ul>
+            <li><strong>Temperatura di infiammabilità (T<sub>i</sub>):</strong> Definita <strong>solo per i liquidi</strong>. È la minima temperatura a cui il liquido emette vapori sufficienti a bruciare <strong>SE INNASCATI</strong> (forma solo 2 lati del triangolo). Più è bassa, più il liquido è pericoloso.</li>
+            <li><strong>Temperatura di accensione / autoaccensione (T<sub>a</sub>):</strong> Definita per <strong>solidi, liquidi e gas</strong>. Temperatura minima alla quale il combustibile in aria brucia <strong>spontaneamente senza innesco esterno</strong>.</li>
+          </ul>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0;"><em>Esempio classico:</em> La benzina ha T<sub>i</sub> = -20 °C (bassissima), ma T<sub>a</sub> = 250 °C (più alta della carta che è 230 °C).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sostanza</th>
+              <th>Limiti Infiammabilità (LII - LSI %)</th>
+              <th>Temp. Infiammabilità T<sub>i</sub> (°C)</th>
+              <th>Categoria Liquido</th>
+              <th>Temp. Autoaccensione T<sub>a</sub> (°C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Benzina</strong></td><td>0,9% – 7,5%</td><td>-20 °C</td><td>Cat. A (&lt; 21 °C)</td><td>250 °C</td></tr>
+            <tr><td><strong>Acetone</strong></td><td>—</td><td>-18 °C</td><td>Cat. A (&lt; 21 °C)</td><td>540 °C</td></tr>
+            <tr><td><strong>Toluolo</strong></td><td>—</td><td>4 °C</td><td>Cat. A (&lt; 21 °C)</td><td>—</td></tr>
+            <tr><td><strong>Alcool metilico</strong></td><td>—</td><td>11 °C</td><td>Cat. A (&lt; 21 °C)</td><td>455 °C</td></tr>
+            <tr><td><strong>Alcool etilico</strong></td><td>—</td><td>13 °C</td><td>Cat. A (&lt; 21 °C)</td><td>—</td></tr>
+            <tr><td><strong>Gasolio</strong></td><td>1,0% – 6,0%</td><td>65 °C</td><td>Cat. C (65–125 °C)</td><td>220 °C</td></tr>
+            <tr><td><strong>Olio lubrificante</strong></td><td>—</td><td>149 °C</td><td>Cat. C (&gt; 65 °C)</td><td>—</td></tr>
+            <tr><td><strong>Metano</strong></td><td>5,0% – 15,0%</td><td>— (Gas)</td><td>—</td><td>537 °C</td></tr>
+            <tr><td><strong>Gas naturale / Butano</strong></td><td>3–15% / 1,5–8,5%</td><td>— (Gas)</td><td>—</td><td>—</td></tr>
+            <tr><td><strong>Idrogeno</strong></td><td>—</td><td>— (Gas)</td><td>—</td><td>560 °C</td></tr>
+            <tr><td><strong>Legno / Carta</strong></td><td>—</td><td>— (Solido)</td><td>—</td><td>220–250 °C / 230 °C</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Dinamica iniziale, Inerzia termica e Caratteristiche dei Gas</h3>
+      <ul>
+        <li><strong>Plume (pennacchio):</strong> I gas caldi prodotti dalla combustione salgono verso l'alto perché meno densi dell'aria, aspirando ossigeno fresco alla base delle fiamme.</li>
+        <li><strong>Inerzia termica:</strong> Resistenza di un corpo a scaldarsi e bruciare. <strong>Aumenta</strong> con il <em>calore specifico</em> (es. Acqua = 4180 J/kg·°C; Ferro = 450; Piombo = 129) e con la <em>massa</em>; <strong>diminuisce</strong> con la <em>conducibilità termica</em>.</li>
+        <li><strong>Pezzatura dei solidi:</strong> Rapporto volume/superficie. A parità di massa, una pezzatura minuta (polvere di legno, trucioli) ha maggiore superficie esposta all'ossigeno e brucia molto più velocemente.</li>
+        <li><strong>Classificazione dei Gas:</strong>
+          <ul>
+            <li><em>Per densità rispetto all'aria:</em> <strong>Leggeri</strong> (densità &lt; 0,8 es. metano, idrogeno → stratificano in alto); <strong>Pesanti</strong> (densità &gt; 0,8 es. GPL, acetilene → ristagnano in basso e nei cunicoli).</li>
+            <li><em>Per conservazione:</em> <strong>Compressi</strong> (gassosi in pressione in bombole/reti), <strong>Liquefatti</strong> (liquidi a temp. ambiente sotto pressione; 1 L sviluppa fino a 800 L di gas; obbligo del <em>grado di riempimento</em>), <strong>Refrigerati</strong> (liquidi a bassa T e pressione quasi atmosferica), <strong>Disciolti</strong> (es. acetilene in acetone).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1.1.5 - 1.1.7 TRASMISSIONE CALORE, INNESCO E PRODOTTI COMBUSTIONE -->
+    <section id="sec1-1-5" class="module-card">
+      <h2>1.1.5 – 1.1.7 Trasmissione del Calore, Sorgenti d'Innesco e Prodotti</h2>
+
+      <div class="grid-3">
+        <div class="mini-box">
+          <strong class="box-head">1. Conduzione</strong>
+          Trasmissione del calore attraverso corpi solidi o per contatto diretto, dalle zone più calde a quelle più fredde.
+        </div>
+        <div class="mini-box">
+          <strong class="box-head">2. Convezione</strong>
+          Trasmissione nei fluidi (aria, fumi caldi, acqua) per moti ascensionali legati alla spinta di Archimede (trasporto di materia).
+        </div>
+        <div class="mini-box">
+          <strong class="box-head">3. Irraggiamento</strong>
+          Radiazione elettromagnetica emessa da ogni corpo caldo; si propaga <strong>anche nel vuoto</strong> ed è la causa principale della propagazione negli ambienti chiusi.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Effetti dell'Irraggiamento Termico</th></tr>
+              <tr><th>Flusso (kW/m²)</th><th>Effetto su persone e strutture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1,0 – 1,5</td><td>Irraggiamento solare</td></tr>
+              <tr><td>3,0</td><td>Lesioni reversibili</td></tr>
+              <tr><td>5,0</td><td>Danni per operatori con DPI (lunghe esposizioni)</td></tr>
+              <tr><td>9,5</td><td>Dolore tollerabile per pochi secondi</td></tr>
+              <tr><td>12,5</td><td>Fusione elementi plastici — Elevata letalità</td></tr>
+              <tr><td><strong>20,0 – 25,0</strong></td><td><strong>Flash-over (20 kW/m²)</strong> / Ignizione legno senza fiamma pilota (25)</td></tr>
+              <tr><td>40,0 / 60,0</td><td>Danni strutture acciaio (40) / calcestruzzo (60)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Potenze Termiche &amp; Colore Fiamma Gas</th></tr>
+              <tr><th>Sorgente / Colore Fiamma</th><th>Potenza / Temp.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sigaretta / Fiammifero / Candela</td><td>5 W / 50 W / 50–80 W</td></tr>
+              <tr><td>Cestino / Poltrona / Camera da letto</td><td>50–150 kW / 350–750 kW / 3–10 MW</td></tr>
+              <tr><td>Rosso nascente / scuro / ciliegia</td><td>525 °C / 700 °C / 900 °C</td></tr>
+              <tr><td>Giallo scuro / Giallo chiaro</td><td>1100 °C / 1200 °C</td></tr>
+              <tr><td>Bianco / Bianco abbagliante</td><td>1300 °C / 1500 °C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Sorgenti di attivazione (Innesco) e Prodotti della combustione</h3>
+      <ul>
+        <li><strong>Sorgenti di innesco:</strong> Piccole fiamme (calore diretto verso l'alto), scintille (particelle solide incandescenti) e archi elettrici (scariche di durata variabile), superfici calde, <strong>attrito</strong> (cuscinetti non lubrificati, nastri trasportatori bloccati), radiazione termica (lenti/vetri), <strong>autocombustione</strong> (ossidazione interna senza sorgente esterna in cumuli di fieno, carbone attivo, stracci unti di olio/candeggina), <strong>reazioni chimiche esotermiche</strong> (acidi/basi/ossidanti come cloro per piscine), sigarette (combustione covante: pericolosa su cellulosa/imbottiture, non innesca pozze di liquidi), apparecchi elettrici (resistenze fino a 600 °C, lampade ad incandescenza 70–270 °C).</li>
+        <li><strong>4 Prodotti della combustione:</strong>
+          <ol>
+            <li><strong>Gas di combustione:</strong> Restano gassosi anche raffreddati a 15 °C (CO, CO₂, H₂S, SO₂, NH₃, HCN, HCl, NO₂, aldeide acrilica, fosgene). <em>Nota: il vapore acqueo condensa sotto 100 °C, quindi non è un gas di combustione.</em></li>
+            <li><strong>Fiamme:</strong> Emissione luminosa dei gas in combustione.</li>
+            <li><strong>Fumi:</strong> Particelle solide incombuste/ceneri (fumo <strong>scuro</strong>, carenza di O₂) + vapore acqueo condensato (fumo <strong>bianco</strong>). Riducono la visibilità ostacolando esodo e soccorsi.</li>
+            <li><strong>Calore:</strong> Causa principale di propagazione e danni materiali.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1.2 PRINCIPALI CAUSE DI INCENDIO -->
+    <section id="sec1-2" class="module-card">
+      <h2>1.2 Principali Cause di Incendio nei Luoghi di Lavoro</h2>
+      <p>Il livello di rischio non dipende solo dai quantitativi di combustibile presenti, ma soprattutto dall'<strong>organizzazione</strong> e dai <strong>comportamenti</strong>. Le cause più frequenti sono:</p>
+      <div class="grid-2">
+        <ul>
+          <li>Deposito o manipolazione non idonea di sostanze infiammabili;</li>
+          <li>Accumulo di rifiuti, carta o scarti combustibili;</li>
+          <li>Negligenza nell'uso di fiamme libere e generatori di calore;</li>
+          <li>Inadeguata pulizia delle aree di lavoro e scarsa manutenzione;</li>
+          <li>Negligenze di appaltatori o addetti alla manutenzione;</li>
+        </ul>
+        <ul>
+          <li>Impianti elettrici difettosi, sovraccaricati o non protetti;</li>
+          <li>Riparazioni/modifiche elettriche eseguite da persone non qualificate;</li>
+          <li>Apparecchiature elettriche lasciate sotto tensione inutilmente;</li>
+          <li>Ostruzione della ventilazione di macchinari, stufe e apparecchi;</li>
+          <li>Fumare in aree vietate o svuotare posacenere nei rifiuti comuni.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1.3 SOSTANZE ESTINGUENTI -->
+    <section id="sec1-3" class="module-card">
+      <h2>1.3 Le Sostanze Estinguenti</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estinguente</th>
+              <th>Azione Estinguente</th>
+              <th>Classi Fuoco</th>
+              <th>Caratteristiche, Vantaggi e Divieti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Acqua</strong></td>
+              <td><strong>Raffreddamento</strong> (evaporazione assorbe 2260 kJ/kg, 6 volte i 376 kJ/kg per scaldarla da 10° a 100°C), <strong>soffocamento</strong> (vapore espande 1670 volte), diluizione, imbibimento.</td>
+              <td><span class="badge b-green">A</span></td>
+              <td>Getto frazionato/nebulizzato aumenta lo scambio termico. <strong>Vietata</strong> su metalli alcalini (sodio, potassio → libera H₂) e a getto pieno su impianti elettrici (estintori ad acqua nebulizzata ok fino a 1000 V a 1 m).</td>
+            </tr>
+            <tr>
+              <td><strong>Schiuma</strong></td>
+              <td><strong>Separazione / Soffocamento</strong> e raffreddamento. Composta da 90–95% acqua + 5–10% schiumogeno + aria/gas inerte.</td>
+              <td><span class="badge b-red">B</span> <span class="badge b-green">A</span></td>
+              <td>Espansione: Bassa (&lt;1:20), Media (1:20–1:200), Alta (&gt;1:200). Tipi: fluoro-proteinici, sintetici, AFFF, per alcoli. Restrizioni ambientali su PFOS/fluoro (Dir. 2006/122/CE).</td>
+            </tr>
+            <tr>
+              <td><strong>Polveri</strong></td>
+              <td><strong>Inibizione chimica (anticatalisi)</strong>, soffocamento e raffreddamento per decomposizione termica (bicarbonati, fosfati).</td>
+              <td><span class="badge b-green">A</span> <span class="badge b-red">B</span> <span class="badge b-blue">C</span><br>(Speciali: <span class="badge b-dark">D</span>)</td>
+              <td>Dielettriche (ok su impianti elettrici), ma poco efficaci sulle braci, danneggiano macchinari/elettronica e irritano le vie respiratorie.</td>
+            </tr>
+            <tr>
+              <td><strong>Gas Inerti<br>(CO₂ e N₂)</strong></td>
+              <td><strong>Soffocamento</strong> (riduzione O₂). La CO₂ aggiunge <strong>raffreddamento</strong> espandendosi da 55–60 bar a -78 °C ("neve carbonica").</td>
+              <td><span class="badge b-red">B</span><br>(Quadri elettrici)</td>
+              <td>CO₂ più pesante dell'aria, dielettrica, non lascia residui. Azoto (N₂) usato come propellente o in impianti fissi a deplezione di O₂ (archivi, beni culturali — pericolo asfissia).</td>
+            </tr>
+            <tr>
+              <td><strong>Agenti Alternativi (Clean Agents)</strong></td>
+              <td><strong>Inibizione chimica</strong> (catalisi negativa).</td>
+              <td><span class="badge b-green">A</span> <span class="badge b-red">B</span> <span class="badge b-blue">C</span></td>
+              <td>Sostituiscono gli <strong>HALON</strong> (vietati perché tossici e lesivi per lo strato di ozono). Hanno ODP (impoverimento ozono) prossimo a zero.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 1.4 RISCHI ALLE PERSONE, DINAMICA E TOSSICOLOGIA -->
+    <section id="sec1-4" class="module-card">
+      <h2>1.4 I Rischi alle Persone e all'Ambiente, Dinamica ed Effetti</h2>
+
+      <h3>1.4.1 Formula del Rischio, Protezione e Profilo R<sub>vita</sub></h3>
+      <p><strong>Rischio = Frequenza (F) × Magnitudo (M)</strong>. Non essendo possibile azzerare il rischio, si porta il rischio residuo a livello accettabile agendo prioritariamente sulla <strong>Prevenzione</strong> (riduce la Frequenza) e poi sulla <strong>Protezione</strong> (riduce la Magnitudo):</p>
+      <ul>
+        <li><strong>Protezione Passiva (non richiede azione umana o impianti):</strong> Compartimentazione antincendio (strutture REI e distanze di sicurezza), materiali classificati per reazione al fuoco, sistemi di esodo.</li>
+        <li><strong>Protezione Attiva (richiede intervento umano o attivazione impianto):</strong> Estintori, rete idranti, impianti di rivelazione e allarme (IRAI), impianti di spegnimento automatici (sprinkler), segnalazione/allarme, evacuatori di fumo e calore (EFC).</li>
+      </ul>
+
+      <div class="callout info">
+        <span class="callout-title">Profilo di Rischio Vita (R<sub>vita</sub>) — Codice Prevenzione Incendi</span>
+        Combina la <strong>caratteristica prevalente degli occupanti (δ<sub>occ</sub>)</strong> con la <strong>velocità caratteristica di crescita dell'incendio (δ<sub>α</sub></strong>, tempo t<sub>α</sub> per raggiungere 1000 kW):
+        <ul style="margin-bottom:0;">
+          <li><strong>δ<sub>occ</sub>:</strong> <strong>A</strong> (vegli e familiari con l'edificio, es. uffici/industrie), <strong>B</strong> (vegli ma non familiari, es. negozi/teatri), <strong>C</strong> (possono dormire: Ci abitazioni, Cii dormitori/residenze, Ciii alberghi), <strong>D</strong> (ricevono cure mediche, es. ospedali), <strong>E</strong> (in transito, es. stazioni/aeroporti).</li>
+          <li><strong>δ<sub>α</sub>:</strong> <strong>1</strong> (lenta), <strong>2</strong> (media), <strong>3</strong> (rapida, es. plastiche/impilamenti 3–5 m), <strong>4</strong> (ultrarapida, es. impilamenti &gt; 5 m o sostanze pericolose).</li>
+        </ul>
+      </div>
+
+      <h3>1.4.2 Dinamica dell'incendio in ambiente confinato (Curva Temperatura-Tempo)</h3>
+      <ol>
+        <li><strong>Fase di ignizione:</strong> Fase iniziale, focolaio localizzato.</li>
+        <li><strong>Fase di propagazione:</strong> Aumento fumi, gas tossici, temperature e irraggiamento.</li>
+        <li><strong>Incendio generalizzato (Flash-over):</strong> <em>Punto di non ritorno</em> (T = <strong>500–600 °C</strong>, irraggiamento al pavimento = <strong>15–20 kW/m²</strong>). Tutti i combustibili presenti nel locale si autoaccendono istantaneamente.</li>
+        <li><strong>Estinzione e raffreddamento:</strong> Calo termico per esaurimento del combustibile o carenza di O₂.</li>
+      </ol>
+
+      <div class="callout">
+        <span class="callout-title">Pericolo Critico — Ritorno di fiamma (Backdraft)</span>
+        Se un incendio in ambiente chiuso si arresta per esaurimento dell'ossigeno ma il locale resta saturo di gas caldi incombusti, l'apertura improvvisa di una porta o finestra fa entrare aria fresca provocando una violenta riaccensione esplosiva.
+      </div>
+
+      <h3>1.4.3 Effetti dell'incendio sull'uomo (Anossia, Gas Tossici, Calore)</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">Monossido di Carbonio (CO)</strong>
+          <p>Incolore, inodore, non irritante; si forma in carenza di O₂. Ha un'affinità con l'emoglobina <strong>220 volte superiore all'ossigeno</strong> (forma carbossiemoglobina).</p>
+          <ul>
+            <li>100 ppm: sintomi dopo ore (cefalea, nausea)</li>
+            <li>200 ppm: affanno forte, vertigini</li>
+            <li>600 ppm: pericolo di vita / 1000 ppm: morte in ~90 min</li>
+            <li><em>In incendio reale (con stress e calore):</em> 500 ppm (max 240 s), 1000 ppm (120 s), 2500 ppm (48 s), 5000 ppm (24 s), 10000 ppm (12 s).</li>
+          </ul>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">Altri Gas Tossici &amp; Effetti Termici</strong>
+          <ul>
+            <li><strong>Anidride carbonica (CO₂):</strong> Asfissiante (se riduce O₂ sotto il <strong>17%</strong>); stimola il respiro (+50% al 2% di CO₂; +100% al 3%).</li>
+            <li><strong>Acido cianidrico (HCN):</strong> Da lana, seta, resine; odore mandorle amare; blocca la respirazione cellulare.</li>
+            <li><strong>Fosgene (COCl₂):</strong> Da plastiche clorurate (PVC); con acqua/umidità genera <strong>acido cloridrico (HCl)</strong> caustico.</li>
+            <li><strong>Calore e Ustioni:</strong> Aria secca sopportabile su pelle max <strong>150 °C</strong>; aria umida respirabile max <strong>60 °C</strong>. Ustioni: I grado (superficiali), II grado (bolle/vescicole), III grado (profonde, ospedalizzazione urgente).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 - 1.6 MISURE DI PREVENZIONE E COMPORTAMENTI -->
+    <section id="sec1-5" class="module-card">
+      <h2>1.5 – 1.6 Misure Tecniche (D.M. 3/8/2015) e Accorgimenti Comportamentali</h2>
+      <ul>
+        <li><strong>Azioni elementari di prevenzione (S.5.5):</strong> Pulizia e ordine (es. carta in armadi metallici), riduzione inneschi, riduzione carico d'incendio, sostituzione combustibili rapidi, manutenzione presidi, controllo accessi senza bloccare l'esodo, gestione lavori di manutenzione/modifica (permessi lavori a caldo, disattivazioni temporanee impianti), formazione e segnaletica.</li>
+        <li><strong>Impianti tecnologici e di servizio:</strong> Elettrici, scariche atmosferiche, sollevamento, trasporto/deposito combustibili e comburenti, climatizzazione/HVAC. Devono essere disattivabili da <strong>posizioni protette, segnalate e facilmente raggiungibili</strong> previste nel Piano di Emergenza.</li>
+        <li><strong>6 Regole Comportamentali (1.6):</strong>
+          <ol>
+            <li><em>Infiammabili:</em> Tenere solo il quantitativo strettamente necessario al lavoro giornaliero, lontano dalle vie d'esodo; preferire prodotti a base acquosa.</li>
+            <li><em>Fonti di calore:</em> Pulire regolarmente filtri/condotti aspirazione; controllare aree saldatura; garantire aerazione con apparecchi a gas.</li>
+            <li><em>Impianti elettrici:</em> Non sovraccaricare prese multiple; cavi provvisori corti e protetti; riparazioni solo da personale qualificato; attenzione al calore delle lampade.</li>
+            <li><em>Fumo:</em> Rispettare i divieti; svuotare i posacenere in contenitori non combustibili separati dai rifiuti comuni.</li>
+            <li><em>Rifiuti e scarti:</em> Mai depositarli (nemmeno temporaneamente) lungo le vie d'esodo; rimozione giornaliera all'esterno.</li>
+            <li><em>Aree non frequentate (cantine, depositi):</em> Libere da materiali combustibili inutili e protette contro accessi non autorizzati.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1.7 - 1.8 CONTROLLI AMBIENTI E SEGNALETICA -->
+    <section id="sec1-7" class="module-card">
+      <h2>1.7 – 1.8 Controllo Ambienti di Lavoro e Segnaletica (D.Lgs. 81/08)</h2>
+
+      <h3>1.7 Valutazione del Rischio e Controlli di Esercizio</h3>
+      <p>La valutazione del rischio comprende 6 punti: pericoli, contesto/ambiente, occupanti esposti, beni esposti, valutazione conseguenze e misure preventive. I controlli quotidiani verificano: <strong>fruibilità delle vie d'esodo</strong>, apertura porte d'emergenza, dispositivi di autochiusura delle porte tagliafuoco, regolare esercizio degli impianti, rispetto dei limiti di deposito infiammabili e controllo accessi.</p>
+
+      <h3>1.8 Segnaletica di Sicurezza (Art. 163 e Allegati XXIV–XXXII D.Lgs. 81/08)</h3>
+      <div class="grid-3">
+        <div class="mini-box" style="border-top: 4px solid #dc2626;">
+          <strong class="box-head">Segnali di Divieto</strong>
+          <p><strong>Forma rotonda</strong>, pittogramma nero su fondo bianco, bordo e banda trasversale rossi.</p>
+          <p style="font-size:0.88rem; margin:0;">Es.: Vietato fumare, vietato usare fiamme libere, divieto di spegnere con acqua, acqua non potabile, vietato accesso ai non autorizzati, non toccare.</p>
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #eab308;">
+          <strong class="box-head">Segnali di Avvertimento</strong>
+          <p><strong>Forma triangolare</strong>, pittogramma nero su fondo giallo, bordo nero.</p>
+          <p style="font-size:0.88rem; margin:0;">Es.: Materiale infiammabile/alta T, esplosivo, velenoso, corrosivo, tensione elettrica pericolosa, materiale comburente, raggi laser, pericolo generico.</p>
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #2563eb;">
+          <strong class="box-head">Segnali di Prescrizione</strong>
+          <p><strong>Forma rotonda</strong>, pittogramma bianco su fondo azzurro.</p>
+          <p style="font-size:0.88rem; margin:0;">Es.: Protezione obbligatoria occhi, casco, udito, vie respiratorie, calzature, guanti, corpo, viso, anticaduta, passaggio obbligatorio pedoni.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.9 VERIFICHE E MANUTENZIONI PRESIDI ANTINCENDIO -->
+    <section id="sec1-9" class="module-card">
+      <h2>1.9 Verifiche e Manutenzioni sui Presidi Antincendio (D.M. 1/9/2021)</h2>
+      <p>Il <strong>D.M. 1 settembre 2021</strong> introduce l'obbligo della qualificazione per i <strong>Tecnici Manutentori Qualificati</strong> (formazione specifica + esame presso commissione VVF, Allegato II) per tutti i presidi antincendio (estintori, idranti, sprinkler, IRAI, EVAC, EFC, porte/finestre REI, impianti a gas/schiuma/polvere/water mist).</p>
+
+      <div class="callout success">
+        <span class="callout-title">Domanda classica d'esame: Controllo Periodico vs Sorveglianza</span>
+        <ul style="margin-bottom:0;">
+          <li><strong>Manutenzione:</strong> Operazione/intervento per mantenere in efficienza e buono stato i presidi antincendio.</li>
+          <li><strong>Controllo periodico (D.M. 1/9/2021):</strong> Insieme di operazioni eseguite con frequenza normativa da un <strong>Tecnico Manutentore Qualificato</strong> per verificare la completa e corretta funzionalità del presidio.</li>
+          <li><strong>Sorveglianza (D.M. 2/9/2021):</strong> Controlli visivi effettuati nell'intervallo tra due controlli periodici <strong>anche dai lavoratori normalmente presenti</strong> (dopo adeguate istruzioni), per verificare che i presidi siano nelle normali condizioni operative, facilmente fruibili e privi di danni materiali evidenti.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Riassunto didattico Corso Antincendio Livello 3 (3-FOR) • Modulo 1 — Riferimento: Allegato 4 Dip. VVF
+  </footer>
+
+  <script>
+    // Navigazione dal menù a tendina verso gli altri 3 moduli
+    function cambiaModulo(urlPagina) {
+      if (urlPagina && urlPagina !== "modulo1.html") {
+        window.location.href = urlPagina;
+      }
+    }
+
+    // Filtro rapido di ricerca tra le sezioni del capitolo
+    function filtraSezioni() {
+      const filtro = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sezioni = document.querySelectorAll("section.module-card");
+
+      sezioni.forEach(sec => {
+        const testo = sec.innerText.toLowerCase();
+        if (!filtro || testo.includes(filtro)) {
+          sec.classList.remove("hidden-by-search");
+        } else {
+          sec.classList.add("hidden-by-search");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corso Antincendio Livello 3 (3-FOR) - Modulo 4</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --primary-light: #fef2f2;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-light: #eff6ff;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* Barra di navigazione superiore fissa */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-width: 260px;
+    }
+
+    .btn-nav {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-nav:hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-nav.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Container principale */
+    .container {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Strumenti rapidi (Ricerca + Indice) */
+    .tools-bar {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .toc-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid #fecaca;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .toc-links a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Card dei paragrafi */
+    section.module-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      scroll-margin-top: 85px;
+    }
+
+    section.module-card.hidden-by-search {
+      display: none;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    ul, ol {
+      margin: 0.5rem 0 1rem 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Box evidenziati */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .callout.warning {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .callout.info {
+      border-left-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .callout.success {
+      border-left-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Griglie a 2 o 3 colonne */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: #f8fafc;
+    }
+
+    .mini-box strong.box-head {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    /* Tabelle */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #fff;
+    }
+    .b-red { background: #dc2626; }
+    .b-amber { background: #d97706; }
+    .b-blue { background: #2563eb; }
+    .b-green { background: #16a34a; }
+    .b-dark { background: #334155; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      padding: 0 1rem;
+    }
+
+    @media print {
+      .topbar, .tools-bar {
+        display: none;
+      }
+      section.module-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DI NAVIGAZIONE E SELEZIONE CORSI / MODULI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">VVF • 3-FOR</span>
+        <h1>Corso Antincendio Livello 3 — Modulo 4</h1>
+      </div>
+
+      <nav class="nav-controls" aria-label="Selezione moduli del corso">
+        <a href="modulo3.html" class="btn-nav" title="Torna al Modulo 3">← Prec</a>
+
+        <select id="courseSelector" class="course-select" aria-label="Seleziona il modulo del corso" onchange="cambiaModulo(this.value)">
+          <option value="modulo1.html">1. L'incendio e la prevenzione</option>
+          <option value="modulo2.html">2. Strategia antincendio — Parte I</option>
+          <option value="modulo3.html">3. Strategia antincendio — Parte II</option>
+          <option value="modulo4.html" selected>4. Esercitazioni pratiche (Attuale)</option>
+        </select>
+
+        <span class="btn-nav disabled" aria-disabled="true">Succ →</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BARRA RICERCA E INDICE RAPIDO -->
+    <div class="tools-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Filtra argomenti (es. sopra vento, 90°, naspo, UNI 45, soprasuolo, sottosuolo, clapet, APVR, P3, 300 bar...)" onkeyup="filtraSezioni()">
+      </div>
+      <div class="toc-links">
+        <a href="#sec4-1">4.1 Estintori</a>
+        <a href="#sec4-2-1">4.2.1 Naspi</a>
+        <a href="#sec4-2-2">4.2.2 Idrante UNI 45</a>
+        <a href="#sec4-2-3">4.2.3 Soprasuolo &amp; Sottosuolo</a>
+        <a href="#sec4-2-5">4.2.5 Attacco Autopompa</a>
+        <a href="#sec4-3">4.3 Protezione Vie Respiratorie</a>
+        <a href="#sec4-4">4.4 Registro &amp; Sorveglianza</a>
+      </div>
+    </div>
+
+    <!-- 4.1 ESTINTORI PORTATILI -->
+    <section id="sec4-1" class="module-card">
+      <h2>4.1 Estintori Portatili — Regole Operative d'Impiego</h2>
+      <p>Gli estintori portatili sono i presidi di primo intervento più diffusi per la rapidità d'azione: sui piccoli focolai bastano <strong>1 o al massimo 2 estintori</strong> per estinguere; negli incendi più gravi servono a rallentare la propagazione in attesa di mezzi più potenti.</p>
+
+      <div class="grid-2">
+        <div class="mini-box" style="border-top: 4px solid #dc2626;">
+          <strong class="box-head">Tecnica di Attacco al Fuoco</strong>
+          <ul style="margin-bottom:0;">
+            <li>Azionare alla <strong>giusta distanza</strong> per massimizzare l'efficacia del getto compatibilmente con il calore irradiato;</li>
+            <li>Dirigere il getto <strong>alla base della fiamma</strong>;</li>
+            <li>Agire <strong>in progressione</strong>: dalle fiamme più vicine verso quelle più distanti;</li>
+            <li>Durante l'erogazione muovere l'estintore <strong>leggermente a ventaglio</strong>;</li>
+            <li><strong>Incendi di liquidi:</strong> non proiettare il liquido infiammato fuori dal recipiente per evitare la propagazione.</li>
+          </ul>
+        </div>
+
+        <div class="mini-box" style="border-top: 4px solid #2563eb;">
+          <strong class="box-head">Sicurezza degli Operatori</strong>
+          <ul style="margin-bottom:0;">
+            <li>Operare sempre <strong>sopra vento</strong> rispetto al focolare;</li>
+            <li><strong>Impiego simultaneo di 2+ estintori:</strong> mai in posizione contrapposta; muoversi nella stessa direzione o formare un angolo <strong>≤ 90°</strong> rispetto al fuoco;</li>
+            <li>Indossare i <strong>DPI prescritti</strong> ed evitare terreni cosparsi di sostanze combustibili;</li>
+            <li>In <strong>locali chiusi</strong>: assicurarsi a una <strong>corda di recupero</strong> e avanzare nella <strong>posizione più bassa possibile</strong> per sfuggire ai fumi;</li>
+            <li>Non usare ascensori (salvo antincendio/soccorso); verificare il completo spegnimento prima di allontanarsi e uscire appena possibile.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.2.1 NASPI ANTINCENDIO -->
+    <section id="sec4-2-1" class="module-card">
+      <h2>4.2.1 Naspi Antincendio (Manovra a 1 Operatore)</h2>
+      <p>Installati principalmente in edifici civili (scuole, alberghi, ospedali, uffici, centri commerciali) vicino alle uscite di sicurezza. La cassetta deve avere un portello apribile di <strong>almeno 170°</strong>, privo di spigoli taglienti, con tubazione semirigida già collegata sia al rubinetto sia alla lancia.</p>
+
+      <ol>
+        <li><strong>Apertura:</strong> Aprire il portello metallico della cassetta e ruotare lateralmente il naspo aprendolo a compasso.</li>
+        <li><strong>Messa in pressione:</strong> Aprire la saracinesca a leva o il rubinetto per mettere in pressione la tubazione.</li>
+        <li><strong>Avanzamento:</strong> Impugnare la tubazione con la <strong>mano destra in prossimità della lancia</strong> e con la sinistra poco più avanti; dirigersi verso l'incendio mantenendo la tubazione sul lato destro.</li>
+        <li><strong>Erogazione:</strong> Giunti alla distanza utile di gittata (<strong>5–6 m</strong>), fermarsi in sicurezza e aprire la leva o ruotare la ghiera della lancia.</li>
+      </ol>
+    </section>
+
+    <!-- 4.2.2 CASSETTA IDRANTE UNI 45 -->
+    <section id="sec4-2-2" class="module-card">
+      <h2>4.2.2 Cassetta Idrante UNI 45 (Manovra a 1 Operatore)</h2>
+      <p>Installate a muro o su piedistallo a protezione di attività produttive. Contengono rubinetto, lancia (raccordo femmina) e manichetta flessibile da <strong>45 mm</strong> (o 70 mm) <strong>avvolta in doppio</strong> già collegata alle due estremità. Nella stesa, il <strong>raccordo maschio</strong> è sempre diretto verso l'incendio.</p>
+
+      <ol>
+        <li><strong>Estrazione:</strong> Aprire il portello metallico (o rompere il policarbonato), estrarre la tubazione già avvitata all'idrante e appoggiarla a terra orizzontalmente.</li>
+        <li><strong>Stendimento:</strong> Impugnare la lancia chiusa con mano destra vicino alla leva e sinistra più avanti; avanzare verso l'incendio mantenendo la tubazione sul lato destro.</li>
+        <li><strong>Controllo e apertura valvola:</strong> A completa estensione, girarsi indietro per verificare l'assenza di <strong>spire o strozzature</strong> (ruotando il tubo se necessario), tornare alla cassetta e aprire la valvola.</li>
+        <li><strong>Erogazione:</strong> Verificato che la condotta sia piena e in pressione, tornare alla lancia e azionare la leva modulando tra <strong>getto pieno e getto frazionato</strong>.</li>
+      </ol>
+    </section>
+
+    <!-- 4.2.3 & 4.2.4 IDRANTI SOPRASUOLO E SOTTOSUOLO -->
+    <section id="sec4-2-3" class="module-card">
+      <h2>4.2.3 – 4.2.4 Idranti Soprasuolo e Sottosuolo (Manovra a 2 Operatori)</h2>
+      <p>Utilizzati per la protezione esterna degli edifici con tubazioni (manichette) e lance regolabili da <strong>70 mm</strong>. Durante tutte le fasi, i due operatori devono mantenersi a una distanza tale da <strong>restare sempre a vista</strong>.</p>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">4.2.3 Idrante Soprasuolo (DN 70)</strong>
+          <p><strong>Dotazione:</strong> Lancia regolabile 70 mm, idrante uscita 70 mm, chiave per idranti, manichetta 70 mm.</p>
+          <ol style="margin-bottom:0; font-size:0.92rem;">
+            <li><strong>Op. 1</strong> si posiziona a <strong>0,5 m</strong> dal bocchettone (lancia verticale a terra, manichetta orizzontale a dx), toglie il tappo e avvita il <strong>raccordo femmina</strong> all'idrante;</li>
+            <li>Raccoglie la lancia con la mano sx e il <strong>raccordo maschio</strong> con la dx, avvita la lancia e corre avanti tenendo la manichetta a dx;</li>
+            <li>Verifica l'assenza di strozzature, controlla che la lancia sia chiusa e dà il consenso all'apertura;</li>
+            <li><strong>Op. 2</strong> apre gradualmente l'idrante con l'apposita chiave;</li>
+            <li><strong>Op. 1</strong> apre la lancia ed eroga; a fine intervento chiude la lancia, avvisa il collega e raccoglie la manichetta.</li>
+          </ol>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">4.2.4 Idrante Sottosuolo (DN 70)</strong>
+          <p><strong>Segnalazione e dotazione:</strong> Chiusino ovale con scritta "IDRANTE", cartello a <strong>~2 m</strong> d'altezza con distanze; chiave idranti, manichetta 70 mm, <strong>collo di cigno con saracinesca 70 mm</strong>, lancia 70 mm, <strong>chiave a "T"</strong>, 2 chiavi apri-chiusini.</p>
+          <ol style="margin-bottom:0; font-size:0.92rem;">
+            <li>Battere con martello sul chiusino per liberare i sedimenti e sollevarlo con le apposite chiavi;</li>
+            <li>Togliere il tappo cieco, aprire con la chiave a "T" per spurgare un po' d'acqua e richiudere;</li>
+            <li>Avvitare la colonnina (collo di cigno) tramite le leve orizzontali e collegare la manichetta da 70 mm (se la saracinesca è esterna, aprire il chiusino adiacente);</li>
+            <li>Eseguire lo stendimento e la messa in pressione a 2 operatori con la stessa sequenza dell'idrante soprasuolo.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.2.5 ATTACCO DI MANDATA PER AUTOPOMPA -->
+    <section id="sec4-2-5" class="module-card">
+      <h2>4.2.5 Attacco di Mandata per Motopompa o Autopompa</h2>
+      <p>Dispositivo collegato alla rete idranti che consente ai Vigili del Fuoco (APS, APB) di alimentare e pressurizzare l'impianto antincendio in emergenza.</p>
+
+      <ul>
+        <li><strong>4 Componenti principali:</strong>
+          <ol>
+            <li><strong>Saracinesca</strong> in ottone o ghisa;</li>
+            <li><strong>Valvola di non ritorno ("valvola a clapet")</strong>: permette il flusso nell'unica direzione indicata dalla freccia verso l'impianto;</li>
+            <li><strong>Valvola di sicurezza</strong> in ottone: scarica l'acqua in eccesso evitando sovrappressioni dannose all'anello idrico;</li>
+            <li><strong>Rubinetto idrante con attacco femmina girello UNI 70</strong> per il collegamento dei mezzi VVF.</li>
+          </ol>
+        </li>
+        <li><strong>6 Requisiti di installazione:</strong> <strong>1)</strong> facilmente accessibile ai mezzi VVF senza causare strozzature alle tubazioni; <strong>2)</strong> se sottosuolo, pozzetto agevolmente apribile; <strong>3)</strong> scarico di sovrapressione orientato in modo da <strong>non investire l'operatore</strong>; <strong>4)</strong> protetto da urti meccanici e dal gelo; <strong>5)</strong> ancorato stabilmente al suolo o fabbricati; <strong>6)</strong> contrassegnato con cartello indicante la specifica dell'impianto alimentato.</li>
+      </ul>
+    </section>
+
+    <!-- 4.3 DISPOSITIVI DI PROTEZIONE PER LE VIE RESPIRATORIE -->
+    <section id="sec4-3" class="module-card">
+      <h2>4.3 Dispositivi di Protezione delle Vie Respiratorie (APVR)</h2>
+      <p>Tutti gli APVR sono <strong>DPI di III Categoria</strong>: richiedono obbligatoriamente formazione e addestramento pratico. Si dividono in <strong>Respiratori a filtro</strong> (dipendenti dall'atmosfera ambiente) e <strong>Respiratori isolanti</strong> (indipendenti dall'atmosfera ambiente).</p>
+
+      <div class="callout">
+        <span class="callout-title">Quando è Obbligatorio il Respiratore Isolante (Divieto Uso Filtri)</span>
+        I respiratori a filtro trattengono gli inquinanti ma non forniscono ossigeno; sono <strong>vietati</strong> (e si devono usare respiratori isolanti) quando:
+        <ul style="margin-bottom:0; margin-top:0.35rem;">
+          <li>La percentuale di ossigeno nell'aria è <strong>inferiore al 17%</strong> (valore limite CEN; in generale <strong>&lt; 17%–19%</strong> negli ambienti chiusi);</li>
+          <li>La concentrazione dei contaminanti supera i limiti di utilizzo del filtro;</li>
+          <li>Sono presenti gas/vapori inodori o con soglia olfattiva superiore al TLV/TWA, oppure non si conoscono natura e concentrazione dei contaminanti.</li>
+        </ul>
+      </div>
+
+      <h3>4.3.2 Respiratori a Filtro (Antipolvere, Antigas, Combinati)</h3>
+      <p>I filtri antigas utilizzano <strong>carbone attivo trattato</strong> per trattenere specifici gas/vapori per assorbimento chimico o fisico; i filtri antipolvere trattengono particelle solide/liquide secondo 3 classi:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Livello Efficienza</th>
+              <th>Classe Filtro</th>
+              <th>Marcatura Apparecchio</th>
+              <th>Efficienza Minima</th>
+              <th>Protezione da</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-blue">Bassa</span></td>
+              <td><strong>P1</strong></td>
+              <td>FFP1, THP1, TMP1</td>
+              <td><strong>78%</strong></td>
+              <td>Polveri e aerosol nocivi</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">Media</span></td>
+              <td><strong>P2</strong></td>
+              <td>FFP2, THP2, TMP2</td>
+              <td><strong>92%</strong></td>
+              <td>Polveri, fumi e aerosol a bassa tossicità</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-red">Alta</span></td>
+              <td><strong>P3</strong></td>
+              <td>FFP3, THP3, TMP3</td>
+              <td><strong>98%</strong></td>
+              <td>Polveri, fumi e aerosol tossici</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted);"><em>Legenda sigle:</em> <strong>FFP</strong> = facciale filtrante antipolvere; <strong>THP</strong> = elettrorespiratore con cappuccio/elmetto; <strong>TMP</strong> = elettrorespiratore con maschera.</p>
+
+      <h3>4.3.3 Respiratori Isolanti (Autorespiratori — A.R.)</h3>
+      <div class="grid-2">
+        <div class="mini-box" style="border-top: 4px solid #334155;">
+          <strong class="box-head">Autorespiratore a Circuito Chiuso</strong>
+          <ul style="margin-bottom:0; font-size:0.92rem;">
+            <li><strong>Principio:</strong> Nessuno scambio con l'esterno. L'aria espirata attraversa una <strong>cartuccia alcalina</strong> (fissa CO₂ e vapore acqueo), passa nel <strong>sacco polmone</strong> dove viene arricchita con ossigeno puro (bombola 2 L a 200 bar, dosaggio costante <strong>1,5 L/min</strong>) e raffreddata con ghiaccio prima della re-inspirazione;</li>
+            <li><strong>Prestazioni:</strong> Autonomia fino a <strong>4 ore</strong> (ideale per gallerie), peso ~<strong>13 kg</strong>, costi d'acquisto (~7.000 €) e manutenzione elevati.</li>
+          </ul>
+        </div>
+
+        <div class="mini-box" style="border-top: 4px solid #16a34a;">
+          <strong class="box-head">Autorespiratore a Circuito Aperto</strong>
+          <ul style="margin-bottom:0; font-size:0.92rem;">
+            <li><strong>Principio:</strong> Alimentato da riserva di aria respirabile compressa con scarico dell'espirazione all'esterno tramite valvola d'esalazione;</li>
+            <li><strong>1. Bombola:</strong> Acciaio (200 bar) o composito (es. 7 L a <strong>300 bar</strong>), ogiva verniciata a <strong>spicchi alternati bianchi e neri</strong>;</li>
+            <li><strong>2. Schienalino:</strong> Supporto anatomico con fascia e bardature;</li>
+            <li><strong>3. Riduttore di pressione (1° stadio):</strong> Riduce da 200–300 bar a <strong>6–9 bar</strong> (media pressione); dotato di valvola di sicurezza e <strong>segnalatore acustico (sibilo)</strong> di riserva;</li>
+            <li><strong>4. Gruppo maschera/erogatore (2° stadio):</strong> Normalmente con funzionamento a <strong>sovrapressione</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.4 REGISTRO ANTINCENDIO E SORVEGLIANZA -->
+    <section id="sec4-4" class="module-card">
+      <h2>4.4 Registro Antincendio ed Esercitazione sulla Sorveglianza</h2>
+      <p>Il modulo pratico si conclude con la presa visione del <strong>Registro dei controlli antincendio</strong> e con l'esercitazione pratica sull'attività di <strong>sorveglianza visiva</strong> dei presidi antincendio (estintori, idranti, porte tagliafuoco, vie di esodo, segnaletica e illuminazione di emergenza), secondo i criteri illustrati nei paragrafi <strong>1.7 – 1.9</strong> (Modulo 1) e <strong>3.1.4</strong> (Modulo 3).</p>
+    </section>
+
+  </main>
+
+  <footer>
+    Riassunto didattico Corso Antincendio Livello 3 (3-FOR) • Modulo 4 — Riferimento: Allegato 4 Dip. VVF
+  </footer>
+
+  <script>
+    // Navigazione dal menù a tendina verso gli altri moduli
+    function cambiaModulo(urlPagina) {
+      if (urlPagina && urlPagina !== "modulo4.html") {
+        window.location.href = urlPagina;
+      }
+    }
+
+    // Filtro rapido di ricerca tra le sezioni del capitolo
+    function filtraSezioni() {
+      const filtro = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sezioni = document.querySelectorAll("section.module-card");
+
+      sezioni.forEach(sec => {
+        const testo = sec.innerText.toLowerCase();
+        if (!filtro || testo.includes(filtro)) {
+          sec.classList.remove("hidden-by-search");
+        } else {
+          sec.classList.add("hidden-by-search");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

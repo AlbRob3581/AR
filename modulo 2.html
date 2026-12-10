@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corso Antincendio Livello 3 (3-FOR) - Modulo 2</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --primary-light: #fef2f2;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-light: #eff6ff;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* Barra di navigazione superiore fissa */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-width: 260px;
+    }
+
+    .btn-nav {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-nav:hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-nav.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Container principale */
+    .container {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Strumenti rapidi (Ricerca + Indice) */
+    .tools-bar {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .toc-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid #fecaca;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .toc-links a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Card dei paragrafi */
+    section.module-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      scroll-margin-top: 85px;
+    }
+
+    section.module-card.hidden-by-search {
+      display: none;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    ul, ol {
+      margin: 0.5rem 0 1rem 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Box evidenziati */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .callout.warning {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .callout.info {
+      border-left-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .callout.success {
+      border-left-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Griglie a 2 o 3 colonne */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: #f8fafc;
+    }
+
+    .mini-box strong.box-head {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    /* Tabelle */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #fff;
+    }
+    .b-red { background: #dc2626; }
+    .b-amber { background: #d97706; }
+    .b-blue { background: #2563eb; }
+    .b-green { background: #16a34a; }
+    .b-dark { background: #334155; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      padding: 0 1rem;
+    }
+
+    @media print {
+      .topbar, .tools-bar {
+        display: none;
+      }
+      section.module-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DI NAVIGAZIONE E SELEZIONE CORSI / MODULI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">VVF • 3-FOR</span>
+        <h1>Corso Antincendio Livello 3 — Modulo 2</h1>
+      </div>
+
+      <nav class="nav-controls" aria-label="Selezione moduli del corso">
+        <a href="modulo1.html" class="btn-nav" title="Torna al Modulo 1">← Prec</a>
+
+        <select id="courseSelector" class="course-select" aria-label="Seleziona il modulo del corso" onchange="cambiaModulo(this.value)">
+          <option value="modulo1.html">1. L'incendio e la prevenzione </option>
+          <option value="modulo2.html" selected>2. Strategia antincendio — Parte I (Attuale)</option>
+          <option value="modulo3.html">3. Strategia antincendio — Parte II </option>
+          <option value="modulo4.html">4. Esercitazioni pratiche </option>
+        </select>
+
+        <a href="modulo3.html" class="btn-nav" title="Vai al Modulo 3">Succ →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BARRA RICERCA E INDICE RAPIDO -->
+    <div class="tools-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Filtra argomenti (es. ATEX, LEL, REI, carico incendio, filtro, IRAI, SEFC...)" onkeyup="filtraSezioni()">
+      </div>
+      <div class="toc-links">
+        <a href="#sec2-1">2.1 Aree Rischio Specifico</a>
+        <a href="#sec2-2">2.2 Esplosioni (ATEX)</a>
+        <a href="#sec2-3-1">2.3.1 Reazione al fuoco</a>
+        <a href="#sec2-3-2">2.3.2 Resistenza al fuoco</a>
+        <a href="#sec2-3-3">2.3.3 Compartimentazione</a>
+        <a href="#sec2-3-4">2.3.4 Esodo</a>
+        <a href="#sec2-3-5">2.3.5 Rivelazione (IRAI)</a>
+        <a href="#sec2-3-6">2.3.6 Fumo e Calore</a>
+      </div>
+    </div>
+
+    <!-- 2.1 LE AREE A RISCHIO SPECIFICO -->
+    <section id="sec2-1" class="module-card">
+      <h2>2.1 Le Aree a Rischio Specifico (D.M. 3/8/2015 — G.1.16)</h2>
+      <p>Un'<strong>area a rischio specifico</strong> è un ambito dell'attività caratterizzato da un rischio di incendio <strong>sostanzialmente differente</strong> rispetto a quello tipico del resto dell'attività. Individuarle consente di concentrare misure progettuali e gestionali mirate solo dove serve.</p>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">8 Criteri di Individuazione</strong>
+          <ol style="margin-bottom:0;">
+            <li>Detenzione/trattamento di sostanze o miscele pericolose o combustibili in quantità significative;</li>
+            <li>Lavorazioni pericolose ai fini dell'incendio (es. taglio/ossitaglio, saldatura);</li>
+            <li>Impianti o componenti rilevanti (produzione/trasformazione elettrica, centrali termiche);</li>
+            <li>Carico di incendio specifico <strong>q<sub>f</sub> &gt; 1200 MJ/m²</strong> in aree non occupate o con presenza occasionale;</li>
+            <li>Impianti/attrezzature con fluidi di processo in pressione o ad alta temperatura;</li>
+            <li>Superfici esposte ad elevate temperature o fiamme libere;</li>
+            <li>Reazioni chimiche pericolose ai fini dell'incendio;</li>
+            <li>Ambiti con rischio ambiente significativo.</li>
+          </ol>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">Principali Misure di Mitigazione</strong>
+          <ul style="margin-bottom:0;">
+            <li><strong>Compartimentazione distinta</strong>, interposizione di distanze di separazione, ubicazione fuori terra o poco interrata;</li>
+            <li><strong>Controllo incendio:</strong> almeno impianti manuali (naspi/idranti) o impianti automatici a bordo macchina;</li>
+            <li><strong>Rivelazione e allarme (IRAI)</strong> localizzati e sistemi di blocco automatico di alimentazione elettrica e fluidi pericolosi in caso di anomalia;</li>
+            <li><strong>Valutazione rischio esplosione (ATEX)</strong> in presenza di sostanze infiammabili;</li>
+            <li><strong>Contenimento rilasci:</strong> bacini di contenimento, assorbenti, valvole di eccesso di flusso, tubazioni incamiciate;</li>
+            <li><strong>Gestione e formazione:</strong> procedure di avvio/fermo in sicurezza, addestramento specifico, DPI e attrezzature di soccorso.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.2 LA PROTEZIONE CONTRO LE ESPLOSIONI -->
+    <section id="sec2-2" class="module-card">
+      <h2>2.2 La Protezione contro le Esplosioni (D.Lgs. 81/08 — Titolo XI)</h2>
+      <p>L'<strong>esplosione</strong> è una rapida espansione di gas dovuta a una reazione di combustione con produzione di calore, onda d'urto e picco di pressione (in ambiente chiuso fino a <strong>8 volte</strong> la pressione iniziale). Si distingue in:</p>
+      <ul>
+        <li><strong>Deflagrazione:</strong> La reazione si propaga nella miscela incombusta a velocità <strong>minore di quella del suono</strong>.</li>
+        <li><strong>Detonazione:</strong> La reazione procede a velocità <strong>superiore a quella del suono</strong> (effetti molto più distruttivi).</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">Condizioni e Parametri (LEL / UEL / MIE)</strong>
+          <p>Devono coesistere 4 fattori: <strong>1)</strong> sostanza infiammabile (gas, vapore, nebbia o polvere), <strong>2)</strong> ossigeno (aria), <strong>3)</strong> sorgente d'innesco efficace (energia ≥ <strong>MIE</strong>, <em>Minimum Ignition Energy</em>), <strong>4)</strong> concentrazione nel campo di esplosività:</p>
+          <ul style="margin-bottom:0;">
+            <li><strong>LEL (Lower Explosion Limit):</strong> Limite inferiore sotto il quale la miscela è troppo povera e non esplode.</li>
+            <li><strong>UEL (Upper Explosion Limit):</strong> Limite superiore sopra il quale la miscela è troppo ricca e non esplode.</li>
+          </ul>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">11 Possibili Sorgenti di Innesco</strong>
+          <p style="font-size:0.9rem; margin-bottom:0;">
+            <strong>1.</strong> Scariche elettriche (interruttori, relè, motori) • 
+            <strong>2.</strong> Scariche elettrostatiche (strofinio su plastica/indumenti isolanti, travaso fluidi/polveri: decine di mJ e kV) • 
+            <strong>3.</strong> Scariche atmosferiche (fulmini) • 
+            <strong>4.</strong> Scintille meccaniche (attrito/urto, anche metalli leggeri su ruggine) • 
+            <strong>5.</strong> Superfici calde • 
+            <strong>6.</strong> Reazioni esotermiche (fermentazione farine, incrostazioni piroforiche) • 
+            <strong>7.</strong> Fiamme libere • 
+            <strong>8.</strong> Impulsi di pressione (compressione adiabatica) • 
+            <strong>9.</strong> Onde elettromagnetiche • 
+            <strong>10.</strong> Radiazioni ionizzanti • 
+            <strong>11.</strong> Ultrasuoni.
+          </p>
+        </div>
+      </div>
+
+      <h3>Gerarchia degli Obiettivi e Classificazione Zone ATEX</h3>
+      <p>Il Datore di Lavoro redige il <strong>Documento sulla protezione contro le esplosioni</strong> e applica le misure secondo 3 priorità decrescenti: <strong>1° Prevenire</strong> la formazione di atmosfere esplosive (ventilazione, inertizzazione, sostituzione); <strong>2° Evitare l'accensione</strong> (eliminazione sorgenti o apparecchiature idonee alla zona); <strong>3° Attenuare i danni</strong> (apparecchi resistenti alla pressione, sfogo/scarico dell'esplosione, soppressione, isolamento con barriere antifiamma e valvole).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Gas, Vapori, Nebbie</th>
+              <th>Polveri Combustibili</th>
+              <th>Presenza di atmosfera esplosiva</th>
+              <th>Frequenza annua (P)</th>
+              <th>Durata annua</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-red">Zona 0</span></td>
+              <td><span class="badge b-red">Zona 20</span></td>
+              <td>Continua, per lunghi periodi o frequente</td>
+              <td>P &gt; 10⁻¹</td>
+              <td>&gt; 1000 ore/anno</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">Zona 1</span></td>
+              <td><span class="badge b-amber">Zona 21</span></td>
+              <td>Occasionale / periodica durante le normali attività</td>
+              <td>10⁻¹ &gt; P &gt; 10⁻³</td>
+              <td>10 – 1000 ore/anno</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">Zona 2</span></td>
+              <td><span class="badge b-blue">Zona 22</span></td>
+              <td>Non probabile in attività normale; solo per breve durata</td>
+              <td>10⁻³ &gt; P &gt; 10⁻⁵</td>
+              <td>0,1 – 10 ore/anno</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-title">Segnaletica Obbligatoria Aree ATEX</span>
+        Le aree a rischio esplosione devono essere segnalate con il cartello triangolare giallo bordo nero con scritta <strong>EX</strong> e dicitura sottostante: <strong>"PERICOLO ESPLOSIONE / DANGER EXPLOSION"</strong>.
+      </div>
+    </section>
+
+    <!-- 2.3.1 REAZIONE AL FUOCO -->
+    <section id="sec2-3-1" class="module-card">
+      <h2>2.3.1 Reazione al Fuoco (Protezione Passiva — Fase Pre-Flashover)</h2>
+      <p>Esprime il comportamento al fuoco di un materiale che, decomponendosi, partecipa alla combustione nelle <strong>effettive condizioni d'uso finali (End-use condition)</strong> (orientamento, substrato, metodo di fissaggio). Limita l'innesco e la propagazione iniziale.</p>
+
+      <div class="grid-3">
+        <div class="mini-box">
+          <strong class="box-head">Classi Europee (Marcatura CE)</strong>
+          <p>Per prodotti da costruzione (pareti, soffitti, rivestimenti):</p>
+          <p style="margin-bottom:0;"><strong>A1, A2</strong> (incombustibili / contributo trascurabile) → <strong>B, C, D, E</strong> (partecipazione crescente) → <strong>F</strong> (nessuna prestazione determinata).</p>
+        </div>
+        <div class="mini-box">
+          <strong class="box-head">Classi Italiane (Omologazione MI)</strong>
+          <p>Per prodotti non ancora soggetti a marcatura CE:</p>
+          <p style="margin-bottom:0;"><strong>Classe 0</strong> (materiali incombustibili) → <strong>1, 2, 3, 4, 5</strong> (al crescere della partecipazione al fuoco).</p>
+        </div>
+        <div class="mini-box">
+          <strong class="box-head">Mobili Imbottiti</strong>
+          <p>Per poltrone, sedute teatri, materassi ospedalieri:</p>
+          <p style="margin-bottom:0;"><strong>1IM</strong> (migliore prestazione), <strong>2IM</strong>, <strong>3IM</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3.2 RESISTENZA AL FUOCO -->
+    <section id="sec2-3-2" class="module-card">
+      <h2>2.3.2 Resistenza al Fuoco (Protezione Passiva Strutturale)</h2>
+      <p>Garantisce la <strong>capacità portante</strong> delle strutture e la <strong>capacità di compartimentazione</strong> per un intervallo di tempo espresso in minuti (es. 15, 30, 45, 60, 90, 120, 180, 240) riferito a una curva d'incendio nominale.</p>
+
+      <div class="grid-3">
+        <div class="mini-box" style="border-top: 4px solid #dc2626;">
+          <strong class="box-head">R — Capacità Portante</strong>
+          Attitudine di un elemento strutturale (es. pilastro, trave, solaio) a conservare resistenza meccanica sotto l'azione del fuoco.
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #d97706;">
+          <strong class="box-head">E — Tenuta</strong>
+          Attitudine di un elemento costruttivo a impedire il passaggio di fiamme, fumi e gas caldi della combustione.
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #2563eb;">
+          <strong class="box-head">I — Isolamento Termico</strong>
+          Attitudine a impedire la trasmissione del calore verso il lato non esposto (si distingue in I₁ e I₂; assenza pedice = I₂).
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);"><em>Altri simboli:</em> <strong>W</strong> (irraggiamento), <strong>M</strong> (azione meccanica), <strong>C</strong> (dispositivo chiusura automatica), <strong>S</strong> (tenuta ai fumi freddi, es. S<sub>a</sub>), <strong>P/PH</strong> (continuità corrente), <strong>G</strong> (incendio fuliggine), <strong>K</strong> (protezione al fuoco), <strong>F/B</strong> (evacuatori fumo motorizzati/naturali).</p>
+
+      <h3>Livelli di Prestazione e Carico d'Incendio Specifico di Progetto (q<sub>f,d</sub>)</h3>
+      <ul>
+        <li><strong>5 Livelli di Prestazione:</strong> <strong>I</strong> (nessuna conseguenza esterna per collasso; solo attività senza occupanti), <strong>II</strong> (tempo sufficiente all'evacuazione), <strong>III</strong> (periodo congruo con l'intera durata dell'incendio — minimo per attività ≠ A), <strong>IV</strong> (limitato danneggiamento post-incendio), <strong>V</strong> (totale funzionalità post-incendio).</li>
+        <li><strong>Carico di incendio:</strong> Potenziale termico netto in <strong>MJ</strong> (<strong>1 MJ = 0,057 kg di legna equivalente</strong>). Diviso per la superficie lorda dà il <em>carico d'incendio specifico</em> (<strong>q<sub>f</sub></strong> in MJ/m²); corretto per rischio e misure antincendio dà il <em>carico d'incendio specifico di progetto</em> (<strong>q<sub>f,d</sub></strong>).</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Classe Minima Resistenza al Fuoco (Liv. III)</th></tr>
+              <tr><th>q<sub>f,d</sub> (MJ/m²)</th><th>Classe Minima (minuti)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>≤ 200</td><td>Nessun requisito</td></tr>
+              <tr><td>≤ 300 / ≤ 450</td><td><strong>15</strong> / <strong>30</strong></td></tr>
+              <tr><td>≤ 600 / ≤ 900</td><td><strong>45</strong> / <strong>60</strong></td></tr>
+              <tr><td>≤ 1200 / ≤ 1800</td><td><strong>90</strong> / <strong>120</strong></td></tr>
+              <tr><td>≤ 2400 / &gt; 2400</td><td><strong>180</strong> / <strong>240</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Valori Medi di Riferimento q<sub>f</sub></th></tr>
+              <tr><th>Destinazione d'uso</th><th>q<sub>f</sub> medio (MJ/m²)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Trasporti (spazio pubblico) / Ospedali (stanza)</td><td>100 / 230</td></tr>
+              <tr><td>Scuole / Teatri (cinema) / Alberghi (stanza)</td><td>285 / 300 / 310</td></tr>
+              <tr><td>Uffici / Centri commerciali</td><td>420 / 600</td></tr>
+              <tr><td>Civili abitazioni</td><td>780</td></tr>
+              <tr><td>Biblioteche</td><td>1500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3.3 COMPARTIMENTAZIONE -->
+    <section id="sec2-3-3" class="module-card">
+      <h2>2.3.3 Compartimentazione</h2>
+      <p>Limita la propagazione dell'incendio verso altre attività o all'interno della stessa tramite <strong>compartimenti antincendio</strong> (delimitati da strutture REI/EI, porte tagliafuoco e sigillature attraversamenti) o <strong>distanze di separazione "d"</strong> su spazio a cielo libero (contro irraggiamento da piastra radiante).</p>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="box-head">Spazio Scoperto</strong>
+          <p>Spazio a cielo libero o grigliato superiormente, delimitato su tutti i lati, avente contemporaneamente:</p>
+          <ul style="margin-bottom:0;">
+            <li>Superficie minima in pianta <strong>S ≥ 3 × H₁</strong> (H₁ = altezza parete più bassa);</li>
+            <li>Distanza tra strutture verticali <strong>≥ 3,50 m</strong>.</li>
+            <li><em>Nota:</em> Non è un compartimento e <strong>non è a priori un luogo sicuro</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="mini-box">
+          <strong class="box-head">Filtro e Filtro a Prova di Fumo</strong>
+          <ul>
+            <li><strong>Filtro:</strong> Compartimento con probabilità d'innesco trascurabile: resistenza al fuoco <strong>≥ 30 min</strong>, 2+ chiusure almeno <strong>E 30-S<sub>a</sub></strong>, carico incendio <strong>q<sub>f</sub> ≤ 50 MJ/m²</strong>, assenza di sostanze/lavorazioni pericolose.</li>
+            <li><strong>Filtro a prova di fumo:</strong> Filtro in cui è impedito l'ingresso di fumo (chiusure <strong>E 30</strong>) realizzato in uno dei 3 modi:
+              <ol style="margin-bottom:0;">
+                <li><strong>Sovrappressione ≥ 30 Pa</strong> in emergenza (UNI EN 12101-6);</li>
+                <li>Camino di smaltimento fumi e ripresa aria esterna con sezione <strong>≥ 0,10 m²</strong>;</li>
+                <li>Aerazione diretta verso l'esterno con apertura utile <strong>≥ 1,00 m²</strong> (senza condotti).</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-title">Porte Tagliafuoco e Propagazione Verticale</span>
+        Le porte tagliafuoco devono restare <strong>normalmente chiuse</strong> (o dotate di fermo elettromagnetico asservito a IRAI) ed essere segnalate su entrambi i lati con cartello <strong>UNI EN ISO 7010-F007</strong>. Attenzione alle <strong>facciate ventilate</strong> e ai <strong>cavedi tecnici</strong> non compartimentati tra i piani, che fungono da camino di propagazione verticale.
+      </div>
+    </section>
+
+    <!-- 2.3.4 ESODO -->
+    <section id="sec2-3-4" class="module-card">
+      <h2>2.3.4 Sistema d'Esodo</h2>
+      <p>Deve consentire agli occupanti di raggiungere un luogo sicuro <strong>prima che l'incendio determini condizioni incapacitanti</strong>, a prescindere dall'intervento dei Vigili del Fuoco. Le 4 modalità sono: <strong>esodo simultaneo</strong>, <strong>esodo per fasi</strong> (edifici alti, centri commerciali), <strong>esodo orizzontale progressivo</strong> (ospedali/degenze) e <strong>protezione sul posto</strong> (mall, aerostazioni).</p>
+
+      <ul>
+        <li><strong>Definizioni chiave:</strong> <strong>Luogo sicuro</strong> (pubblica via o spazio a cielo libero collegato senza pericolo di fumo/calore/crolli); <strong>Luogo sicuro temporaneo</strong> (compartimento adiacente o spazio scoperto attraversabile); <strong>Spazio calmo</strong> (luogo sicuro temporaneo ove attendere assistenza per disabili).</li>
+        <li><strong>Pendenze e percorsi:</strong> Via d'esodo orizzontale (pendenza <strong>≤ 5%</strong>); via d'esodo verticale (pendenza <strong>&gt; 5%</strong>; rampe <strong>&gt; 20% non ammesse</strong>; <strong>&gt; 8%</strong> non percorribili autonomamente da disabili). Scale portatili e ascensori non sono vie d'esodo. Altezza minima percorsi: <strong>2,00 m</strong>.</li>
+        <li><strong>Lunghezze massime:</strong> Lunghezza d'esodo <strong>20 – 70 m</strong>; <strong>corridoio cieco</strong> (percorso unidirezionale) <strong>10 – 45 m</strong>.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Densità di Affollamento (D.M. 3/8/2015)</th></tr>
+              <tr><th>Tipologia di attività</th><th>Valore / Criterio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Spettacolo senza posti a sedere (aperto o chiuso q<sub>f</sub> ≤ 50)</td><td><strong>2,0</strong> pers/m²</td></tr>
+              <tr><td>Mostre, esposizioni, spettacolo con arredi (q<sub>f</sub> &gt; 50)</td><td><strong>1,2</strong> pers/m²</td></tr>
+              <tr><td>Ristorazione</td><td><strong>0,7</strong> pers/m²</td></tr>
+              <tr><td>Scuole, laboratori senza sedute, sale attesa, uffici, piccoli negozi alimentari</td><td><strong>0,4</strong> pers/m²</td></tr>
+              <tr><td>Medi/grandi negozi alimentari, negozi non alimentari, biblioteche/archivi</td><td><strong>0,2</strong> pers/m²</td></tr>
+              <tr><td>Ambulatori, vendita all'ingrosso / Civile abitazione</td><td><strong>0,1</strong> / <strong>0,05</strong> pers/m²</td></tr>
+              <tr><td>Autorimesse pubbliche / private</td><td>2 / 1 pers. per veicolo</td></tr>
+              <tr><td>Degenza ospedaliera</td><td>1 degente + 2 accomp. + addetti</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th colspan="2">Larghezze Minime Vie d'Esodo</th></tr>
+              <tr><th>Larghezza</th><th>Criterio di applicazione</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>≥ 1200 mm</strong></td><td>Affollamento &gt; 1000 occupanti (oppure &gt; 200 in piedi con densità &gt; 0,7 pers/m²)</td></tr>
+              <tr><td><strong>≥ 1000 mm</strong></td><td>Affollamento &gt; 300 occupanti</td></tr>
+              <tr><td><strong>≥ 900 mm</strong></td><td>Affollamento ≤ 300 occupanti (idonea ad ausili per movimento)</td></tr>
+              <tr><td><strong>≥ 800 mm</strong></td><td>Varchi orizzontali con affollamento ≤ 50 occupanti</td></tr>
+              <tr><td><strong>≥ 700 mm</strong></td><td>Varchi orizzontali con affollamento ≤ 10 occupanti (uffici, camere)</td></tr>
+              <tr><td><strong>≥ 600 mm</strong></td><td>Solo personale specificamente formato o presenza occasionale (locali tecnici)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p><strong>Segnaletica e Illuminazione:</strong> Planimetrie di orientamento ("Voi siete qui") ad ogni piano; cartelli verdi standard (E001 via d'esodo, E007 luogo sicuro, E024 spazio calmo, E060 sedia d'evacuazione); illuminazione di sicurezza lungo le vie d'esodo e segnapasso sui gradini in locali al buio (cinema/teatri).</p>
+    </section>
+
+    <!-- 2.3.5 RIVELAZIONE ED ALLARME (IRAI) -->
+    <section id="sec2-3-5" class="module-card">
+      <h2>2.3.5 Rivelazione ed Allarme Incendio (IRAI)</h2>
+      <p>Un impianto <strong>IRAI</strong> sorveglia gli ambienti, rivela precocemente il principio d'incendio (prima del flash-over) e diffonde l'allarme per attivare sia le <strong>misure protettive</strong> (spegnimento automatico, chiusura porte/serrande tagliafuoco, SEFC, sgancio elettrico/ascensori) sia le <strong>misure gestionali</strong> (piano d'emergenza ed esodo).</p>
+
+      <ul>
+        <li><strong>Componenti base:</strong> Rivelatori automatici, punti di segnalazione manuale (pulsanti), centrale di controllo e segnalazione, alimentazioni, dispositivi di allarme (ottici, acustici, EVAC).</li>
+        <li><strong>Pulsanti manuali:</strong> Percorso massimo per raggiungerli <strong>15 – 30 m</strong>; almeno 2 per zona e presso tutte le uscite di sicurezza; quota di installazione da terra <strong>1,00 – 1,60 m</strong> (il Codice consiglia <strong>~110 cm</strong> per accessibilità).</li>
+        <li><strong>Classificazione dei rivelatori:</strong>
+          <ul>
+            <li><em>Configurazione:</em> Puntiformi, a punti multipli, lineari.</li>
+            <li><em>Fenomeno rivelato:</em> Fumo (ottici, a ionizzazione, ad assorbimento), calore, gas (elettrochimici, catalitici, semiconduttore, ottici), fiamme (infrarossi IR, ultravioletti UV).</li>
+            <li><em>Metodo di risposta:</em> <strong>Statici</strong> (soglia fissa superata), <strong>differenziali</strong> (differenza tra due punti), <strong>velocimetrici</strong> (rapidità di variazione nel tempo).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2.3.6 CONTROLLO DI FUMO E CALORE -->
+    <section id="sec2-3-6" class="module-card">
+      <h2>2.3.6 Controllo di Fumo e Calore</h2>
+      <div class="grid-3">
+        <div class="mini-box" style="border-top: 4px solid #64748b;">
+          <strong class="box-head">1. Aperture di Smaltimento d'Emergenza</strong>
+          <p>Hanno la <strong>sola funzione di facilitare l'intervento dei soccorritori</strong> (finestre, lucernari). Possono essere sempre aperte, automatiche, comandate da posizione protetta/non protetta o con chiusura bassofondente (policarbonato, PMMA).</p>
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #2563eb;">
+          <strong class="box-head">2. SVOF (Ventilazione Orizzontale Forzata)</strong>
+          <p>Usati spesso in autorimesse/tunnel: creano una corrente d'aria che spinge i fumi verso l'estrazione, garantendo un percorso libero ai soccorritori e proteggendo le vie d'esodo adiacenti.</p>
+        </div>
+        <div class="mini-box" style="border-top: 4px solid #16a34a;">
+          <strong class="box-head">3. SEFC (Evacuazione Fumo e Calore)</strong>
+          <p>Naturali (<strong>SENFC</strong>) o forzati (<strong>SEFFC</strong>). Mantengono uno <strong>strato libero da fumo ad altezza superiore a una persona</strong>, proteggono l'esodo e le strutture, e <strong>ritardano o prevengono il flash-over</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Riassunto didattico Corso Antincendio Livello 3 (3-FOR) • Modulo 2 — Riferimento: Allegato 4 Dip. VVF
+  </footer>
+
+  <script>
+    // Navigazione dal menù a tendina verso gli altri moduli
+    function cambiaModulo(urlPagina) {
+      if (urlPagina && urlPagina !== "modulo2.html") {
+        window.location.href = urlPagina;
+      }
+    }
+
+    // Filtro rapido di ricerca tra le sezioni del capitolo
+    function filtraSezioni() {
+      const filtro = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sezioni = document.querySelectorAll("section.module-card");
+
+      sezioni.forEach(sec => {
+        const testo = sec.innerText.toLowerCase();
+        if (!filtro || testo.includes(filtro)) {
+          sec.classList.remove("hidden-by-search");
+        } else {
+          sec.classList.add("hidden-by-search");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
