@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it">
+<body style="font-family:sans-serif;padding:20px">
+  <input type="file" id="f" accept="image/*"><br><br>
+  <textarea id="out" rows="6" cols="70" placeholder="Qui comparirà il tag pronto da copiare..."></textarea>
+  <script>
+    document.getElementById('f').onchange = e => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        c.getContext('2d').drawImage(img, 0, 0, 32, 32);
+        document.getElementById('out').value =
+          `<link rel="icon" type="image/png" href="${c.toDataURL('image/png')}">`;
+      };
+      img.src = URL.createObjectURL(e.target.files[0]);
+    };
+  </script>
+</body>
+</html>
