@@ -2,11 +2,10 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strumenti Albiero Roberto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Strumenti</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
-        
         body{
             background:#3e3c3c;
             font-family:system-ui,sans-serif;
@@ -14,60 +13,175 @@
             display:flex;
             justify-content:center;
             align-items:flex-start;
-            padding:24px 24px 40px 24px;
+            padding:12px;
         }
-        
-        /* Imposta lo sfondo grigio chiaro direttamente su tutta la card #e2e8f0 al posto di #6494D9*/
         .card{
-            max-width:900px;
+            max-width:1800px;
             width:100%;
-            background:#6494D9; /* Cambia questo valore esadecimale per regolare la tonalità di grigio */
+            background:#e2e8f0; 
             border-radius:12px;
-            padding:40px;
+            padding:20px;
             box-shadow:0 20px 60px rgba(0,0,0,.15);
         }
-
-        h1{font-size:clamp(26px,4vw,42px);margin-bottom:15px}
+        h1{font-size:clamp(22px,6vw,42px);margin-bottom:12px;color:#1e293b;line-height:1.2;word-wrap:break-word}
         p{color:#555;margin-bottom:20px}
-        label.small{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block}
-        select{width:100%;padding:15px;border-radius:12px;border:2px solid #e5e7eb;font-weight:700;font-size:15px;background:#fff}
+        label.small{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block}
+        
+        .search-container{margin-bottom:16px}
+        .search-input{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:2px solid #cbd5e1;
+            font-size:16px; /* 16px evita lo zoom automatico su iPhone */
+            font-weight:600;
+            outline:none;
+            transition:.2s;
+            background:#fff;
+        }
+        .search-input:focus{border-color:#e60000;box-shadow:0 0 8px rgba(230,0,0,0.2)}
+        select{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:2px solid #cbd5e1;
+            font-weight:700;
+            font-size:16px;
+            background:#fff;
+            max-width:100%;
+        }
         select:focus{border-color:#e60000;outline:none}
-        .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-        .btn{padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:800;display:inline-block;transition:.18s;min-width:120px;text-align:center}
+        
+        .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:flex-start}
+        .btn-wrapper{flex:1 1 auto; min-width:0} 
+        .btn{
+            padding:14px 16px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:800;
+            display:block;
+            width:100%;
+            transition:.18s;
+            text-align:center;
+            font-size:15px;
+            line-height:1.3;
+            word-wrap:break-word;
+        }
         .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.15)}
+        .btn-wrapper img{
+            display:none;
+            margin-top:8px;
+            width:100%;
+            max-width:300px;
+            height:auto;
+            border-radius:8px;
+        }
+
+        /* --- FIX SMARTPHONE --- */
+        @media (max-width: 600px){
+            body{padding:8px}
+            .card{padding:16px;border-radius:10px}
+            .btns{flex-direction:column;gap:10px}
+            .btn-wrapper{width:100%;flex:none}
+            .btn{padding:16px 12px;font-size:16px}
+            .btn-wrapper img{max-width:100%}
+        }
+        @media (min-width: 601px){
+            .btn-wrapper{flex:1 1 220px; max-width:calc(50% - 6px)}
+            .btn{display:inline-block;width:100%}
+        }
     </style>
+
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+    
 </head>
 <body>
-    <div class="card">
-        <h1>Strumenti Albiero Roberto</h1>
-        <div>
-            <label class="small">Vai a:</label>
-            <select onchange="if(this.value) window.location.href=this.value">
-                <option value="">Albiero Roberto</option>
-                <option value="Matrix ha te.html">Matrix</option>
-                <option value="https://www.carloacutis.com/it/association">Carlo Acutis</option>
-                <option value="Bibbia.pdf">Bibbia</option>
-                <option value="u485installation.pdf">Driver USB-RS485</option>
-                <option value="MEC. - Contatti e orari.pdf">Comunicazione Salesiani</option>
-                <option value="Contatti Coca-Cola HBC.pdf">Comunicazione Coca-Cola HBC.pdf</option>
-            </select>
-        </div>
-        <div class="btns">
-            <a href="Configurazione Connessioni di Albiero Robertov0_2.html" class="btn" style="background:#e60000;color:#ffffff">Configurazione Connessioni con file batch</a>
-            <a href="calcolo tempo.HTML" class="btn" style="background:#ebee20;color:#0a0a0a">Calcolo tempo</a>
-            <a href="Crea pagine Web pulsanti e tendina.HTML" class="btn" style="background:#112aee;color:#f0eaea">Crea pagine Web pulsanti e tendina</a>
-            <a href="Bibbia.pdf" download class="btn" style="background:#4A8538;color:#0a0a0a">Bibbia</a>
-       <a href="#" class="btn" style="background:#4A8538;color:#0a0a0a" onclick="let i = document.getElementById('img1'); i.style.display = i.style.display === 'none' ? 'block' : 'none'; return false;">Dottore</a>
 
-<img id="img1" src="Luca_Fazion.jpg" style="display:none;" width="300">
+<div class="card">
+    <h1>Strumenti</h1>
 
-<br>
-
-<a href="#" class="btn" style="background:#4A8538;color:#0a0a0a" onclick="let i = document.getElementById('img2'); i.style.display = i.style.display === 'none' ? 'block' : 'none'; return false;">Scuola - Materie</a>
-
-<img id="img2" src="materie scolastiche.jpg" style="display:none;" width="300">
-<a href="MEC. - Contatti e orari.pdf" download class="btn" style="background:#36B3BA;color:#EB2617">Comunicazione Salesiani</a>
-        </div>
+    <div class="search-container">
+        <label class="small" for="searchInput">Cerca tra i pulsanti e il menù:</label>
+        <input type="text" id="searchInput" class="search-input" placeholder="Digita per filtrare..." oninput="filtrarContenuto()">
     </div>
+
+    <div>
+        <label class="small">Vai a:</label>
+        <select id="menuSelect" onchange="if(this.value) window.location.href=this.value">
+            <option value="">--------------</option>
+            <option value="https://drive.google.com/drive/folders/1p5gxTY4cczRXKAkClh05KEW4Br9SkWuI?usp=sharing">Salute Roberto</option>
+            <option value="Matrix ha te.html">Matrix</option>
+            <option value="copia appunti.html">CDC</option>
+            <option value="https://www.carloacutis.com/it/association">Carlo Acutis</option>
+            <option value="Bibbia.pdf">Bibbia</option>
+            <option value="INDIRIZZI IP LINEA10.pdf">INDIRIZZI IP LINEA10</option>
+            <option value="INDIRIZZI IP LINEA3.pdf">INDIRIZZI IP LINEA A3</option>
+            <option value="u485installation.pdf">Driver USB-RS485</option>
+            <option value="MEC. - Contatti e orari.pdf">Comunicazione Salesiani</option>
+            <option value="Contatti Coca-Cola HBC.pdf">Comunicazione Coca-Cola HBC.pdf</option>
+            <option value="https://www.coca-colahellenic.ethicspoint.com">Speak-up Coca-Cola HBC segnalazioni</option>
+            <option value="Contatti HR.pdf">Contatti Coca-Cola</option>
+            <option value="Numeri interni CCHBC.pdf">Numeri interni Coca-Cola</option>
+            <option value="https://cchellenic.sharepoint.com/_layouts/15/FileBrowser.aspx?view=0&id=%2Fsites%2Fmanutentorielettrici%2FShared%20Documents&listurl=%2Fsites%2Fmanutentorielettrici%2FShared%20Documents">Onedrive Coca-Cola</option>
+            <option value="https://www.vigilfuoco.it/sites/default/files/2023-10/dispensa%20for3%20finale.pdf">Corso antincendio liv3 - Coca-Cola</option>
+            <option value="portale_studio_antincendio_livello_3_3_for.html">Riassunto Corso antincendio liv3 - Coca-Cola</option>
+            <option value="modulo 1.html">Riassunto Corso Completo antincendio liv3 - Coca-Cola</option>
+            <option value="guida_interattiva_cei_11_27_e_sicurezza_elettrica (1).html">Corso PES-PAV</option>
+            <option value="https://drive.google.com/file/d/1e4THVme2jgkQWfhwvSEk3cRTHrLH56Rv/view?usp=sharing">Batch connessioni</option>
+        </select>
+    </div>
+
+    <div class="btns">
+        <div class="btn-wrapper"><a href="Configurazione Connessioni di Albiero Robertov0_2.html" class="btn" style="background:#e60000;color:#ffffff">Configurazione Connessioni con file batch</a></div>
+        <div class="btn-wrapper"><a href="calcolo tempo.HTML" class="btn" style="background:#ebee20;color:#0a0a0a">Calcolo tempo</a></div>
+        <div class="btn-wrapper"><a href="Crea pagine Web pulsanti e tendina.HTML" class="btn" style="background:#112aee;color:#f0eaea">Crea pagine Web pulsanti e tendina</a></div>
+        <div class="btn-wrapper"><a href="Bibbia.pdf" download class="btn" style="background:#4A8538;color:#0a0a0a">Bibbia</a></div>
+        <div class="btn-wrapper"><a href="Wi-Fi e EtherNet.txt" download class="btn" style="background:#14317D;color:#FFFFFF">Wi-Fi e EtherNet</a></div>
+        
+        <div class="btn-wrapper">
+            <a href="#" class="btn" style="background:#4A8538;color:#0a0a0a" onclick="let i = document.getElementById('img1'); i.style.display = i.style.display === 'none' || i.style.display === '' ? 'block' : 'none'; return false;">Dottore</a>
+            <img id="img1" src="Luca_Fazion.jpg">
+        </div>
+        
+        <div class="btn-wrapper">
+            <a href="#" class="btn" style="background:#4A8538;color:#0a0a0a" onclick="let i = document.getElementById('img2'); i.style.display = i.style.display === 'none' || i.style.display === '' ? 'block' : 'none'; return false;">Scuola - Materie</a>
+            <img id="img2" src="materie scolastiche.jpg">
+        </div>
+
+        <div class="btn-wrapper">
+            <a href="MEC. - Contatti e orari.pdf" class="btn" style="background:#36B3BA;color:#EB2617">Comunicazione Salesiani</a>
+        </div>
+         <div class="btn-wrapper"><a href="modulo 1.html" class="btn" style="background:#14317D;color:#FFFFFF">Corso completo antincendio</a></div>
+        <div class="btn-wrapper"><a href="convertitore icona base64.html" class="btn" style="background:#F2723A;color:#050505">Coverti in icona base64 </a></div>
+    </div>
+</div>
+
+<script>
+function filtrarContenuto() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const btnWrappers = document.querySelectorAll('.btn-wrapper');
+    btnWrappers.forEach(wrapper => {
+        const btns = wrapper.querySelectorAll('.btn');
+        let match = false;
+        btns.forEach(btn => {
+            if (btn.textContent.toLowerCase().includes(query)) match = true;
+        });
+        if (match) {
+            wrapper.style.display = '';
+        } else {
+            wrapper.style.display = 'none';
+            const img = wrapper.querySelector('img');
+            if(img) img.style.display = 'none';
+        }
+    });
+    const select = document.getElementById('menuSelect');
+    const options = select.querySelectorAll('option');
+    options.forEach((opt, index) => {
+        if (index === 0) return;
+        const text = opt.textContent.toLowerCase();
+        opt.style.display = text.includes(query) ? '' : 'none';
+    });
+}
+</script>
 </body>
 </html>
